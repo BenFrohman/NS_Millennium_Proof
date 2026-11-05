@@ -24,7 +24,9 @@ import NS_Millennium_Proof.Modules.AnalyticPipeline
 import NS_Millennium_Proof.Modules.ClosureBlueprint
 import NS_Millennium_Proof.Modules.IndependentMajorant
 import NS_Millennium_Proof.Modules.GlobalRegularity
+import NS_Millennium_Proof.Modules.HonestReduction
 import NS_Millennium_Proof.Definitions.FrohmanianTether
+import NS_Millennium_Proof.Modules.TrajectoryDistinction
 
 export FrohmanianTether (TetheredBracket TetherKernel kappa)
 export GlobalRegularity (frohmanian_tether_theorem)
