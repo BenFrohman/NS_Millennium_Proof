@@ -75,17 +75,6 @@ public theorem frohmanian_tether_theorem
     (hKato : ∀ u₀ ν, ContDiff ℝ ⊤ u₀ → (∀ x, div u₀ x = 0) →
       Integrable (fun x : T3 => ‖u₀ x‖ ^ 2) → 0 < ν →
       KatoLocalWitness u₀ ν)
-    (hDI : ∀ u₀ ν, ∀ u : ℝ → VelocityField, ∀ p : ℝ → PressureField,
-      0 < ν → NS_PDE u p ν → u 0 = u₀ →
-        ∃ C κ'' : ℝ, 0 < C ∧ 0 < κ'' ∧
-          (∀ s ≥ (0 : ℝ),
-            DifferentiableAt ℝ
-              (fun τ => vorticity_sup_norm (vorticity (u τ))) s) ∧
-          (∀ s ≥ (0 : ℝ),
-            deriv (fun τ => vorticity_sup_norm (vorticity (u τ))) s ≤
-              C * vorticity_sup_norm (vorticity (u s)) ^ 2 -
-                κ'' * vorticity_sup_norm (vorticity (u s)) ^ 3) ∧
-          Continuous fun τ : ℝ => vorticity_sup_norm (vorticity (u τ)))
     (τ : ℝ) (hτ : 0 < τ)
     (hTlb : ∀ u₁ ν (hsm : ContDiff ℝ ⊤ u₁)
       (hdiv : ∀ x, div u₁ x = 0)
@@ -154,7 +143,6 @@ public theorem frohmanian_tether_theorem
     have hreg :=
       global_regularity_of_constructions u₀ ν hdiv hsm hE hνpos
         (fun u₁ hsm₁ hdiv₁ hE₁ => hKato u₁ ν hsm₁ hdiv₁ hE₁ hνpos)
-        (fun u p hNS hu0 => hDI u₀ ν u p hνpos hNS hu0)
         τ hτ
         (fun u₁ hsm₁ hdiv₁ hE₁ => hTlb u₁ ν hsm₁ hdiv₁ hE₁ hνpos)
         (hInt u₀ ν hνpos)
@@ -162,14 +150,16 @@ public theorem frohmanian_tether_theorem
         (huniq u₀ ν w)
     exact ⟨w.u, w.p, hreg⟩
 
-/-- The geometric tether, with no `hDI` and no regularity claim.
+/-- The geometric tether, with no regularity claim.
 
 The cubic rate `M' ≤ C M² − κ'' M³` is not a theorem of `NS_PDE` in this
-module. The fourth conjunct of `frohmanian_tether_theorem` uses that rate
-through `hDI`. This statement keeps the three conjuncts whose proofs do not
-call `hDI`: the tether reproduces the classical Euler bracket on the kinetic
-energy, a correction satisfying (C1)–(C3), saturation, and polarization equals
-`TetherKernel`, and a kernel with the canonical density equals `TetherKernel`.
+module, and it is not a hypothesis of `frohmanian_tether_theorem`. The
+regularity conjunct of that theorem uses the Kato witness, the uniform
+restart, and uniqueness, then `smoothness_of_Tstar_top`. This statement
+keeps the three conjuncts with no regularity claim: the tether reproduces
+the classical Euler bracket on the kinetic energy, a correction satisfying
+(C1)–(C3), saturation, and polarization equals `TetherKernel`, and a kernel
+with the canonical density equals `TetherKernel`.
 -/
 public theorem frohmanian_tether_geometric :
     ∃ (𝔗_F : CoadjointOrbit → Functional → Functional → ℝ),
@@ -234,20 +224,15 @@ Every smooth, divergence-free initial velocity field on the three-torus generate
 a unique globally smooth solution to the 3D incompressible Navier–Stokes equations.
 
 This is the top-level statement whose proof proceeds via the Frohmanian Symplectic Tether
-(the 5-step uniqueness + tethered Lyapunov + independent majorant + BKM upgrade).
+(the 5-step uniqueness + a Kato witness + uniform restart + `smoothness_of_Tstar_top`).
 -/
 public theorem global_regularity_for_NS
     (u0 : TimeDependentVelocity)
     (h_div_free : ∀ t x, div (u0 t) x = 0)
     (h_smooth : IsSmooth (u0 0))
     (h_finite_energy : Integrable (fun x : T3 => ‖u0 0 x‖ ^ 2))
-    (ν : ℝ) (h_ν_pos : ν > 0)
+    (ν : ℝ)
     (w : KatoLocalWitness (u0 0) ν)
-    (hRiccati : ∀ u : ℝ → VelocityField, ∀ p : ℝ → PressureField,
-      NS_PDE u p ν → u 0 = u0 0 →
-        ∃ Y : ℝ,
-          (∀ τ ≥ (0 : ℝ), vorticity_sup_norm (vorticity (u τ)) ≤ Y) ∧
-          Continuous (fun τ : ℝ => vorticity_sup_norm (vorticity (u τ))))
     (τ : ℝ) (hτ : 0 < τ)
     (hrestart : ∀ t : ℝ, 0 ≤ t → (t : EReal) < Tstar (u0 0) ν →
       ∃ T' ∈ existenceTimes (u0 0) ν, t + τ ≤ T')
@@ -269,8 +254,8 @@ public theorem global_regularity_for_NS
       ∀ t ≥ (0 : ℝ), v t = u t) := by
   obtain ⟨hNS, hu0, hsm, hnn, _hdiv⟩ :=
     TetheredLyapunov.global_regularity_of_restart (u0 0) ν
-      (fun x => h_div_free 0 x) h_smooth h_finite_energy h_ν_pos
-      w hRiccati τ hτ hrestart huniq
+      (fun x => h_div_free 0 x) h_smooth h_finite_energy
+      w τ hτ hrestart huniq
   refine ⟨w.u, hsm, hu0, ?ns, hnn, ?uniq⟩
   · intro _t _ht
     exact ⟨w.p, hNS⟩

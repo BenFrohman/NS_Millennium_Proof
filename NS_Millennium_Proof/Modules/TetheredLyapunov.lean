@@ -1850,21 +1850,17 @@ public theorem global_regularity_zero (ν : ℝ) (_hν : 0 < ν) :
   · intro _t _ht x
     exact div_zero_field x
 
-/-- Assembly with `T* = ⊤` and compact-interval smoothness *proved* from
-uniform Kato restart plus Cauchy identification of existence-time
-witnesses, rather than taken as extra hypotheses. -/
+/-- Global smoothness from a uniform restart. `T* = ⊤` is
+`Tstar_eq_top_of_uniform_restart`. Smoothness on compact intervals below
+`T*` is `smoothness_below_Tstar_of_uniqueness`. Those two facts are proved
+here, not taken as extra hypotheses, and they are the hypotheses of
+`smoothness_of_Tstar_top`. This theorem does not call `beale_kato_majda`. -/
 public theorem global_regularity_of_restart
     (u₀ : VelocityField) (ν : ℝ)
     (_h_divfree : ∀ x, div u₀ x = 0)
     (_h_smooth : ContDiff ℝ ⊤ u₀)
     (_h_finite_energy : Integrable (fun x : T3 => ‖u₀ x‖ ^ 2))
-    (h_pos_ν : ν > 0)
     (w : KatoLocalWitness u₀ ν)
-    (hRiccati : ∀ u : ℝ → VelocityField, ∀ p : ℝ → PressureField,
-      NS_PDE u p ν → u 0 = u₀ →
-        ∃ Y : ℝ,
-          (∀ τ ≥ (0 : ℝ), vorticity_sup_norm (vorticity (u τ)) ≤ Y) ∧
-          Continuous (fun τ : ℝ => vorticity_sup_norm (vorticity (u τ))))
     (τ : ℝ) (hτ : 0 < τ)
     (hrestart : ∀ t : ℝ, 0 ≤ t → (t : EReal) < Tstar u₀ ν →
       ∃ T' ∈ existenceTimes u₀ ν, t + τ ≤ T')
@@ -1910,10 +1906,11 @@ public theorem global_regularity_of_restart
       have : t ∈ (∅ : Set ℝ) := by
         rwa [hempty] at ht
       exact this.elim
-  obtain ⟨Y, hbound, hcont⟩ := hRiccati w.u w.p w.pde hu0
+  have hTstar' : Tstar (w.u 0) ν = ⊤ := by
+    rw [hu0]
+    exact hTstar
   refine ⟨w.pde, hu0, ?smooth, ?nn, ?div0⟩
-  · exact AnalyticPipeline.bkm_regularity_pipeline w.u w.p ν h_pos_ν w.pde
-      Y hbound hcont
+  · exact smoothness_of_Tstar_top w.u ν hTstar' hbelow
   · intro _t _ht
     exact vorticity_sup_norm_nonneg _
   · intro t ht x
@@ -1928,7 +1925,6 @@ public theorem global_regularity_of_kato_estimates
     (h_divfree : ∀ x, div u₀ x = 0)
     (h_smooth : ContDiff ℝ ⊤ u₀)
     (h_finite_energy : Integrable (fun x : T3 => ‖u₀ x‖ ^ 2))
-    (h_pos_ν : ν > 0)
     (w : KatoLocalWitness u₀ ν)
     (hRiccati : ∀ u : ℝ → VelocityField, ∀ p : ℝ → PressureField,
       NS_PDE u p ν → u 0 = u₀ →
@@ -1950,9 +1946,9 @@ public theorem global_regularity_of_kato_estimates
       (∀ t ≥ (0 : ℝ), ContDiff ℝ ⊤ (w.u t)) ∧
       (∀ t ≥ (0 : ℝ), vorticity_sup_norm (vorticity (w.u t)) ≥ 0) ∧
       (∀ t ≥ (0 : ℝ), ∀ x, div (w.u t) x = 0) := by
-  obtain ⟨Y, _hbound, _hcont⟩ := hRiccati w.u w.p w.pde w.init
+  obtain ⟨Y, -, -⟩ := hRiccati w.u w.p w.pde w.init
   exact global_regularity_of_restart u₀ ν h_divfree h_smooth h_finite_energy
-    h_pos_ν w hRiccati (katoRestartTime C Y (max R 1))
+    w (katoRestartTime C Y (max R 1))
     (katoRestartTime_pos C Y (max R 1)) (hrestart Y) huniq
 
 /-- Riccati construction: the vorticity-sup-norm differential inequality
@@ -1972,9 +1968,10 @@ public theorem riccati_ceiling_of_vorticity_di
       Continuous (fun τ : ℝ => vorticity_sup_norm (vorticity (u τ))) :=
   AnalyticPipeline.vorticity_sup_norm_riccati_bound u C κ'' hC hκ hdiff hDI hcont
 
-/-- Assembly from the four paper constructions: Kato local existence,
-Riccati ceiling from the vorticity DI, quantitative restart, and Cauchy
-identification of restart paths. -/
+/-- Assembly from Kato local existence, a uniform restart length, and
+Cauchy identification of restart paths. The cubic vorticity rate is not
+a hypothesis: `global_regularity_of_restart` closes smoothness by
+`smoothness_of_Tstar_top`. -/
 public theorem global_regularity_of_constructions
     (u₀ : VelocityField) (ν : ℝ)
     (h_divfree : ∀ x, div u₀ x = 0)
@@ -1984,17 +1981,6 @@ public theorem global_regularity_of_constructions
     (hKato : ∀ u₁, ContDiff ℝ ⊤ u₁ → (∀ x, div u₁ x = 0) →
       Integrable (fun x : T3 => ‖u₁ x‖ ^ 2) →
       KatoLocalWitness u₁ ν)
-    (hDI : ∀ u : ℝ → VelocityField, ∀ p : ℝ → PressureField,
-      NS_PDE u p ν → u 0 = u₀ →
-        ∃ C κ'' : ℝ, 0 < C ∧ 0 < κ'' ∧
-          (∀ s ≥ (0 : ℝ),
-            DifferentiableAt ℝ
-              (fun τ => vorticity_sup_norm (vorticity (u τ))) s) ∧
-          (∀ s ≥ (0 : ℝ),
-            deriv (fun τ => vorticity_sup_norm (vorticity (u τ))) s ≤
-              C * vorticity_sup_norm (vorticity (u s)) ^ 2 -
-                κ'' * vorticity_sup_norm (vorticity (u s)) ^ 3) ∧
-          Continuous fun τ : ℝ => vorticity_sup_norm (vorticity (u τ)))
     (τ : ℝ) (hτ : 0 < τ)
     (hTlb : ∀ u₁ (hsm : ContDiff ℝ ⊤ u₁)
       (hdiv : ∀ x, div u₁ x = 0)
@@ -2027,19 +2013,10 @@ public theorem global_regularity_of_constructions
       (∀ t ≥ (0 : ℝ), ∀ x,
         div ((hKato u₀ h_smooth h_divfree h_finite_energy).u t) x = 0) := by
   let w := hKato u₀ h_smooth h_divfree h_finite_energy
-  have hRiccati :
-      ∀ u : ℝ → VelocityField, ∀ p : ℝ → PressureField,
-        NS_PDE u p ν → u 0 = u₀ →
-          ∃ Y : ℝ,
-            (∀ τ ≥ (0 : ℝ), vorticity_sup_norm (vorticity (u τ)) ≤ Y) ∧
-            Continuous (fun τ : ℝ => vorticity_sup_norm (vorticity (u τ))) := by
-    intro u p hNS hu0
-    obtain ⟨C, κ'', hC, hκ, hdiff, hDIu, hcont⟩ := hDI u p hNS hu0
-    exact riccati_ceiling_of_vorticity_di u C κ'' hC hκ hdiff hDIu hcont
   have hrestart :=
     restart_of_kato_quantitative u₀ ν τ h_pos_ν hτ hKato hTlb hInt huniq_shift
   exact global_regularity_of_restart u₀ ν h_divfree h_smooth h_finite_energy
-    h_pos_ν w hRiccati τ hτ hrestart huniq
+    w τ hτ hrestart huniq
 
 #print axioms hasDerivAt_norm_sq_of_hasDerivAt
 #print axioms hasDerivAt_norm_pow_four
