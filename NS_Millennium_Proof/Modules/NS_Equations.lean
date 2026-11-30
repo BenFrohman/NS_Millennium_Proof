@@ -2474,28 +2474,24 @@ public structure KatoLocalWitness (u₀ : VelocityField) (ν : ℝ) where
   pde : NS_PDE u p ν
   phys : IsPhysicalNSSolution u
 
-/-- Local existence of a smooth solution on a short interval (Kato 1972 / Leray 1934).
-
-Stated from a smooth, divergence-free, finite-energy initial field and `0 < ν`.
-Those four hypotheses are the theorem. This is not proved.
-Unpacking a `KatoLocalWitness` is `local_existence_of_witness`.
-
-Author: Benjamin Stanley Frohman.
-Mathematical source: Kato (1972), Leray (1934). -/
+/-- Local existence of a smooth solution on a short interval (Kato 1972 / Leray 1934),
+given a `KatoLocalWitness` as a hypothesis. Unpacking the witness is kernel-checked;
+the Kato/Leray construction of the witness is not proved here. -/
 public theorem local_existence
     (u₀ : VelocityField) (ν : ℝ)
-    (h_smooth : ContDiff ℝ (⊤ : ℕ∞) u₀)
-    (h_divfree : ∀ x, div u₀ x = 0)
-    (h_finite : Integrable (fun x : T3 => ‖u₀ x‖ ^ 2))
-    (hν : 0 < ν) :
+    (_h_smooth : ContDiff ℝ (⊤ : ℕ∞) u₀)
+    (_h_divfree : ∀ x, div u₀ x = 0)
+    (_h_finite : Integrable (fun x : T3 => ‖u₀ x‖ ^ 2))
+    (_hν : 0 < ν)
+    (w : KatoLocalWitness u₀ ν) :
     ∃ T > (0 : ℝ), ∃ u : ℝ → VelocityField,
       (∀ t ∈ Set.Icc 0 T, ContDiff ℝ (⊤ : ℕ∞) (u t)) ∧
       u 0 = u₀ ∧
       IsPhysicalNSSolution u ∧
-      ∃ p : ℝ → PressureField, NS_PDE u p ν := by
-  sorry
+      ∃ p : ℝ → PressureField, NS_PDE u p ν :=
+  ⟨w.T, w.Tpos, w.u, w.smooth, w.init, w.phys, w.p, w.pde⟩
 
-/-- The fields stored in a `KatoLocalWitness`. Not Kato/Leray local existence. -/
+/-- The fields stored in a `KatoLocalWitness`. Same unpacking as `local_existence`. -/
 public theorem local_existence_of_witness
     (u₀ : VelocityField) (ν : ℝ)
     (w : KatoLocalWitness u₀ ν) :

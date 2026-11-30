@@ -1,10 +1,19 @@
+/-
+Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Benjamin Stanley Frohman
+-/
+
 /-!
+# historical.top-level-stubs-2026-08-26.NS_Equations
+
 **Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.**
 
 **Original Author:** Benjamin Stanley Frohman (@Investor0x / Bit21)
 
 This file is part of the original Frohmanian Symplectic Tether framework for the Navier–Stokes Millennium Problem.
 -/
+
 /-!
 # Phase 0.1: Precise Navier-Stokes Setup (Foundations)
 

@@ -1,10 +1,19 @@
+/-
+Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Benjamin Stanley Frohman
+-/
+
 /-!
+# historical.top-level-stubs-2026-08-26.SymplecticTether
+
 **Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.**
 
 **Original Author:** Benjamin Stanley Frohman (@Investor0x / Bit21)
 
 This file is part of the original Frohmanian Symplectic Tether framework for the Navier–Stokes Millennium Problem.
 -/
+
 /-!
 # Frohmanian Symplectic Tether - Complete Geometric Layer (Phases 1.2-1.3)
 
