@@ -53,9 +53,7 @@ jobs:
       - name: sorry / admit / native_decide / axiom scan
         run: |
           set -o pipefail
-          # Fails on a hit in the live library. historical/, docs/, and
-          # scripts/truth-gate-tests/ are printed as excluded and do not pass
-          # the certificate.
+          # Fails on a hit in any tracked .lean file. There is no exclusion list.
           python3 certificates/tools/sorry_scan.py 2>&1 | tee cert-out/sorry-scan.txt
       - name: '#print axioms (collectAxioms) for every theorem in the built modules'
         run: |

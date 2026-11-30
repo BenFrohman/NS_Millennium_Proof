@@ -3,8 +3,9 @@
 These two Lean files came onto `main` with commit `15c2de6` / merge `067270c`
 ("Restore October source files", 2026-11-25 4:24 PM CT). Neither file was on `main`
 before that merge, and both had been taken off `main` earlier by merged pull requests.
-They are kept here unchanged (apart from the standard copyright header), with their
-original paths below this folder. Nothing was deleted.
+Neither builds, so on 2026-11-30 the `.lean` files were taken out of `main`'s tree. They are kept
+byte-identical, at their original paths, on the preserved branch
+`archive/historical-lean-20261130` (commit `b498e1cd468f49c08969c466dc2565368c8edd6b`). Nothing was deleted.
 
 | File (original path) | Taken off `main` by | Why it is here and not in the build |
 |---|---|---|
