@@ -122,49 +122,55 @@ lemma vecMulVec_mul_self (ξ : Fin 3 → ℝ) :
 lemma sub_mulVec' (A B : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) :
     (A - B).mulVec v = A.mulVec v - B.mulVec v := by
   ext i
-  simp [mulVec, sub_apply, Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]
+  simp only [mulVec, sub_apply, Pi.sub_apply, dotProduct, sub_mul]
+  exact Finset.sum_sub_distrib
 
 lemma smul_mulVec' (c : ℝ) (A : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) :
     (c • A).mulVec v = c • A.mulVec v := by
   ext i
-  simp only [mulVec, smul_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  simp only [mulVec, smul_apply, Pi.smul_apply, smul_eq_mul, dotProduct]
+  rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ => by ring
 
 lemma one_mulVec' (v : Fin 3 → ℝ) :
     (1 : Matrix (Fin 3) (Fin 3) ℝ).mulVec v = v := by
   ext i
-  simp [mulVec, one_apply, Finset.sum_ite_eq, Finset.mem_univ]
+  simp only [mulVec, one_apply, dotProduct]
+  simp [Finset.sum_ite_eq, Finset.mem_univ]
 
 lemma mulVec_smul' (A : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ) (v : Fin 3 → ℝ) :
     A.mulVec (c • v) = c • A.mulVec v := by
   ext i
-  simp only [mulVec, Pi.smul_apply, smul_eq_mul]
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => by ring
+  simp only [mulVec, Pi.smul_apply, smul_eq_mul, dotProduct]
+  calc
+    ∑ j, A i j * (c * v j) = ∑ j, c * (A i j * v j) :=
+      Finset.sum_congr rfl fun j _ => by ring
+    _ = c * ∑ j, A i j * v j := by
+      rw [Finset.mul_sum]
 
 lemma mulVec_mul' (A B : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) :
     (A * B).mulVec v = A.mulVec (B.mulVec v) := by
   ext i
-  simp only [mulVec, mul_apply]
-  have hsum :
-      ∑ j, (∑ k, A i k * B k j) * v j = ∑ k, ∑ j, A i k * B k j * v j := by
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Finset.sum_mul]
-    exact Finset.sum_congr rfl fun k _ => by ring
-  have hsum' :
-      ∑ k, A i k * ∑ j, B k j * v j = ∑ k, ∑ j, A i k * B k j * v j := by
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by ring
-  rw [hsum, Finset.sum_comm, hsum']
+  simp only [mulVec, mul_apply, dotProduct]
+  calc
+    ∑ j, (∑ k, A i k * B k j) * v j
+        = ∑ j, ∑ k, A i k * B k j * v j := by
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun k _ => by ring
+    _ = ∑ k, ∑ j, A i k * B k j * v j := by
+      rw [Finset.sum_comm]
+    _ = ∑ k, A i k * ∑ j, B k j * v j := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Finset.mul_sum]
+      exact Finset.sum_congr rfl fun j _ => by ring
 
 /-- `M = P − (2/3) • I`. -/
 theorem tracelessSymbol_eq_leraySymbol_sub (ξ : Fin 3 → ℝ) :
     tracelessSymbol ξ =
       leraySymbol ξ - (2 / 3 : ℝ) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   ext i j
-  rw [tracelessSymbol_apply, leraySymbol, sub_apply, sub_apply, entry_smul_one,
-    entry_vecMulVec]
+  rw [tracelessSymbol_apply, leraySymbol_apply, sub_apply, entry_smul_one]
   split_ifs <;> ring
 
 theorem tracelessSymbol_isSymm (ξ : Fin 3 → ℝ) : (tracelessSymbol ξ).IsSymm := by
@@ -255,11 +261,9 @@ lemma exists_orthogonal (ξ : Fin 3 → ℝ) (hξ : ξ ≠ 0) :
   by_cases h01 : ξ 0 = 0 ∧ ξ 1 = 0
   · refine ⟨fun i => if i = 0 then (1 : ℝ) else 0, ?_, ?_⟩
     · intro hv
-      have : (1 : ℝ) = 0 := by
-        have h := congrFun hv 0
-        simp at h
-        exact h
-      exact one_ne_zero this
+      have h := congrFun hv 0
+      simp at h
+      exact one_ne_zero h
     · simp only [dotProduct]
       rw [sum_univ_fin3]
       simp [h01.1]
@@ -312,7 +316,8 @@ theorem leraySymbol_idempotent {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) :
     (1 - Q) * (1 - Q) = (1 - Q) * 1 - (1 - Q) * Q := by
       rw [mul_sub]
     _ = 1 * 1 - Q * 1 - (1 * Q - Q * Q) := by
-      rw [sub_mul]
+      have hsub : (1 - Q) * Q = 1 * Q - Q * Q := sub_mul 1 Q Q
+      rw [hsub]
     _ = 1 - Q - (Q - Q * Q) := by
       simp
     _ = 1 - Q - (Q - Q) := by
