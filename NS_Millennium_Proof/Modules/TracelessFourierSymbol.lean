@@ -35,6 +35,8 @@ open Matrix
 
 namespace TracelessFourierSymbol
 
+noncomputable section
+
 /-- Squared Euclidean length `|ξ|² = ∑ᵢ ξᵢ²` on `Fin 3 → ℝ`. This is *not*
 the `Pi` supremum norm. -/
 def normSq (ξ : Fin 3 → ℝ) : ℝ :=
@@ -70,9 +72,27 @@ def leraySymbol (ξ : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
 def tracelessSymbol (ξ : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   ((1 / 3 : ℝ) • (1 : Matrix (Fin 3) (Fin 3) ℝ)) - (normSq ξ)⁻¹ • vecMulVec ξ ξ
 
-lemma vecMulVec_apply_self (ξ : Fin 3 → ℝ) (i j : Fin 3) :
-    vecMulVec ξ ξ i j = ξ i * ξ j :=
-  rfl
+lemma entry_sub_smul (A B : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ) (i j : Fin 3) :
+    (A - c • B) i j = A i j - c * B i j := by
+  simp [sub_apply, smul_apply, smul_eq_mul]
+
+lemma entry_smul_one (c : ℝ) (i j : Fin 3) :
+    (c • (1 : Matrix (Fin 3) (Fin 3) ℝ)) i j = c * (if i = j then (1 : ℝ) else 0) := by
+  simp [smul_apply, one_apply, smul_eq_mul]
+
+lemma entry_vecMulVec (ξ : Fin 3 → ℝ) (c : ℝ) (i j : Fin 3) :
+    (c • vecMulVec ξ ξ) i j = c * (ξ i * ξ j) := by
+  simp [smul_apply, vecMulVec, smul_eq_mul]
+
+lemma tracelessSymbol_apply (ξ : Fin 3 → ℝ) (i j : Fin 3) :
+    tracelessSymbol ξ i j =
+      (1 / 3 : ℝ) * (if i = j then (1 : ℝ) else 0) - (normSq ξ)⁻¹ * (ξ i * ξ j) := by
+  simp [tracelessSymbol, sub_apply, smul_apply, one_apply, vecMulVec, smul_eq_mul]
+
+lemma leraySymbol_apply (ξ : Fin 3 → ℝ) (i j : Fin 3) :
+    leraySymbol ξ i j =
+      (if i = j then (1 : ℝ) else 0) - (normSq ξ)⁻¹ * (ξ i * ξ j) := by
+  simp [leraySymbol, sub_apply, smul_apply, one_apply, vecMulVec, smul_eq_mul]
 
 lemma trace_vecMulVec_self (ξ : Fin 3 → ℝ) :
     (vecMulVec ξ ξ).trace = normSq ξ := by
@@ -99,45 +119,77 @@ lemma vecMulVec_mul_self (ξ : Fin 3 → ℝ) :
     _ = (∑ k, ξ k * ξ k) * (ξ i * ξ j) := by
       rw [← Finset.sum_mul]
 
+lemma sub_mulVec' (A B : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) :
+    (A - B).mulVec v = A.mulVec v - B.mulVec v := by
+  ext i
+  simp [mulVec, sub_apply, Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]
+
+lemma smul_mulVec' (c : ℝ) (A : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) :
+    (c • A).mulVec v = c • A.mulVec v := by
+  ext i
+  simp only [mulVec, smul_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun j _ => by ring
+
+lemma one_mulVec' (v : Fin 3 → ℝ) :
+    (1 : Matrix (Fin 3) (Fin 3) ℝ).mulVec v = v := by
+  ext i
+  simp [mulVec, one_apply, Finset.sum_ite_eq, Finset.mem_univ]
+
+lemma mulVec_smul' (A : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ) (v : Fin 3 → ℝ) :
+    A.mulVec (c • v) = c • A.mulVec v := by
+  ext i
+  simp only [mulVec, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun j _ => by ring
+
+lemma mulVec_mul' (A B : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) :
+    (A * B).mulVec v = A.mulVec (B.mulVec v) := by
+  ext i
+  simp only [mulVec, mul_apply]
+  have hsum :
+      ∑ j, (∑ k, A i k * B k j) * v j = ∑ k, ∑ j, A i k * B k j * v j := by
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.sum_mul]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  have hsum' :
+      ∑ k, A i k * ∑ j, B k j * v j = ∑ k, ∑ j, A i k * B k j * v j := by
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  rw [hsum, Finset.sum_comm, hsum']
+
 /-- `M = P − (2/3) • I`. -/
 theorem tracelessSymbol_eq_leraySymbol_sub (ξ : Fin 3 → ℝ) :
     tracelessSymbol ξ =
       leraySymbol ξ - (2 / 3 : ℝ) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   ext i j
-  simp only [tracelessSymbol, leraySymbol, sub_apply, smul_apply, one_apply]
+  rw [tracelessSymbol_apply, leraySymbol, sub_apply, sub_apply, entry_smul_one,
+    entry_vecMulVec]
   split_ifs <;> ring
 
 theorem tracelessSymbol_isSymm (ξ : Fin 3 → ℝ) : (tracelessSymbol ξ).IsSymm := by
-  change (tracelessSymbol ξ)ᵀ = tracelessSymbol ξ
   ext i j
-  simp only [transpose_apply, tracelessSymbol, sub_apply, smul_apply, one_apply, vecMulVec]
-  split_ifs with h
-  · simp [h, mul_comm]
-  · simp [mul_comm, Ne.symm h]
+  rw [transpose_apply, tracelessSymbol_apply, tracelessSymbol_apply]
+  simp [eq_comm, mul_comm]
 
 theorem leraySymbol_isSymm (ξ : Fin 3 → ℝ) : (leraySymbol ξ).IsSymm := by
-  change (leraySymbol ξ)ᵀ = leraySymbol ξ
   ext i j
-  simp only [transpose_apply, leraySymbol, sub_apply, smul_apply, one_apply, vecMulVec]
-  split_ifs with h
-  · simp [h, mul_comm]
-  · simp [mul_comm, Ne.symm h]
+  rw [transpose_apply, leraySymbol_apply, leraySymbol_apply]
+  simp [eq_comm, mul_comm]
 
 theorem trace_tracelessSymbol {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) :
     (tracelessSymbol ξ).trace = 0 := by
   have hs := normSq_ne_zero hξ
-  have hQ :
-      ((normSq ξ)⁻¹ • vecMulVec ξ ξ).trace = 1 := by
+  have hQ : ((normSq ξ)⁻¹ • vecMulVec ξ ξ).trace = 1 := by
     rw [trace_smul, trace_vecMulVec_self, smul_eq_mul, inv_mul_cancel₀ hs]
-  simp only [tracelessSymbol, trace_sub, trace_smul, trace_one, Fintype.card_fin]
+  simp only [tracelessSymbol, trace_sub, trace_one, Fintype.card_fin]
   rw [hQ]
   norm_num
 
 theorem trace_leraySymbol {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) :
     (leraySymbol ξ).trace = 2 := by
   have hs := normSq_ne_zero hξ
-  have hQ :
-      ((normSq ξ)⁻¹ • vecMulVec ξ ξ).trace = 1 := by
+  have hQ : ((normSq ξ)⁻¹ • vecMulVec ξ ξ).trace = 1 := by
     rw [trace_smul, trace_vecMulVec_self, smul_eq_mul, inv_mul_cancel₀ hs]
   simp only [leraySymbol, trace_sub, trace_one, Fintype.card_fin]
   rw [hQ]
@@ -146,27 +198,27 @@ theorem trace_leraySymbol {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) :
 lemma tracelessSymbol_mulVec (ξ v : Fin 3 → ℝ) :
     (tracelessSymbol ξ).mulVec v =
       (1 / 3 : ℝ) • v - (normSq ξ)⁻¹ • (dotProduct ξ v • ξ) := by
-  simp only [tracelessSymbol, mulVec_sub, mulVec_smul, one_mulVec]
-  rw [smul_mulVec, vecMulVec_mulVec_self]
+  rw [tracelessSymbol, sub_mulVec', smul_mulVec', one_mulVec', smul_mulVec',
+    vecMulVec_mulVec_self]
 
 lemma leraySymbol_mulVec (ξ v : Fin 3 → ℝ) :
     (leraySymbol ξ).mulVec v =
       v - (normSq ξ)⁻¹ • (dotProduct ξ v • ξ) := by
-  simp only [leraySymbol, mulVec_sub, one_mulVec]
-  rw [smul_mulVec, vecMulVec_mulVec_self]
+  rw [leraySymbol, sub_mulVec', one_mulVec', smul_mulVec', vecMulVec_mulVec_self]
 
 /-- `M · ξ = −(2/3) ξ`. In particular `M` is not transverse to `ξ`. -/
 theorem tracelessSymbol_mulVec_self {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) :
     (tracelessSymbol ξ).mulVec ξ = (-(2 / 3 : ℝ)) • ξ := by
   have hs := normSq_ne_zero hξ
-  rw [tracelessSymbol_mulVec, normSq_eq_dotProduct, smul_smul, inv_mul_cancel₀ hs,
-    one_smul]
+  rw [tracelessSymbol_mulVec]
+  have hdot : dotProduct ξ ξ = normSq ξ := rfl
+  rw [hdot, smul_smul, inv_mul_cancel₀ hs, one_smul]
   ext i
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
 /-- `M · v = (1/3) v` whenever `v ⊥ ξ`. -/
-theorem tracelessSymbol_mulVec_orthogonal {ξ v : Fin 3 → ℝ} (hξ : ξ ≠ 0)
+theorem tracelessSymbol_mulVec_orthogonal {ξ v : Fin 3 → ℝ} (_hξ : ξ ≠ 0)
     (hv : dotProduct ξ v = 0) :
     (tracelessSymbol ξ).mulVec v = (1 / 3 : ℝ) • v := by
   rw [tracelessSymbol_mulVec, hv, zero_smul, smul_zero, sub_zero]
@@ -191,6 +243,7 @@ lemma sum_univ_fin3 (f : Fin 3 → ℝ) : ∑ i, f i = f 0 + f 1 + f 2 := by
     fin_cases i <;> simp
   rw [h]
   simp [Finset.sum_insert, Finset.sum_singleton]
+  ring
 
 lemma dotProduct_perpOf (ξ : Fin 3 → ℝ) : dotProduct ξ (perpOf ξ) = 0 := by
   simp only [dotProduct]
@@ -204,7 +257,8 @@ lemma exists_orthogonal (ξ : Fin 3 → ℝ) (hξ : ξ ≠ 0) :
     · intro hv
       have : (1 : ℝ) = 0 := by
         have h := congrFun hv 0
-        simpa using h
+        simp at h
+        exact h
       exact one_ne_zero this
     · simp only [dotProduct]
       rw [sum_univ_fin3]
@@ -239,7 +293,7 @@ theorem leraySymbol_idempotent {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) :
     have hsum :
         ∑ k, ((normSq ξ)⁻¹ * V i k) * ((normSq ξ)⁻¹ * V k j) =
           (normSq ξ)⁻¹ * V i j := by
-      have : ∑ k, V i k * V k j = (V * V) i j := by
+      have thisVV : ∑ k, V i k * V k j = (V * V) i j := by
         simp [mul_apply]
       have hVV_ij : (V * V) i j = normSq ξ * V i j := by
         simp [hVV, smul_apply, smul_eq_mul]
@@ -249,7 +303,7 @@ theorem leraySymbol_idempotent {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) :
           rw [Finset.mul_sum]
           exact Finset.sum_congr rfl fun k _ => by ring
         _ = (normSq ξ)⁻¹ * (normSq ξ)⁻¹ * (normSq ξ * V i j) := by
-          rw [this, hVV_ij]
+          rw [thisVV, hVV_ij]
         _ = (normSq ξ)⁻¹ * V i j := by
           field_simp [hs]
     simpa [Q, mul_apply, smul_apply, smul_eq_mul] using hsum
@@ -257,10 +311,12 @@ theorem leraySymbol_idempotent {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) :
   calc
     (1 - Q) * (1 - Q) = (1 - Q) * 1 - (1 - Q) * Q := by
       rw [mul_sub]
-    _ = (1 - Q) - (1 * Q - Q * Q) := by
-      rw [sub_mul, one_mul, mul_one]
-    _ = (1 - Q) - (Q - Q) := by
-      rw [one_mul, hQQ]
+    _ = 1 * 1 - Q * 1 - (1 * Q - Q * Q) := by
+      rw [sub_mul]
+    _ = 1 - Q - (Q - Q * Q) := by
+      simp
+    _ = 1 - Q - (Q - Q) := by
+      rw [hQQ]
     _ = 1 - Q := by
       simp
 
@@ -272,10 +328,10 @@ theorem tracelessSymbol_sq_ne_smul {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) (c : �
   have hM2ξ :
       (tracelessSymbol ξ * tracelessSymbol ξ).mulVec ξ =
         ((-2 / 3 : ℝ) * (-2 / 3 : ℝ)) • ξ := by
-    rw [mul_mulVec, hMξ, mulVec_smul, hMξ, smul_smul]
+    rw [mulVec_mul', hMξ, mulVec_smul', hMξ, smul_smul]
   have hcξ :
       (c • tracelessSymbol ξ).mulVec ξ = (c * (-2 / 3 : ℝ)) • ξ := by
-    rw [smul_mulVec, hMξ, smul_smul]
+    rw [smul_mulVec', hMξ, smul_smul]
   have hcoef : ((-2 / 3 : ℝ) * (-2 / 3 : ℝ)) • ξ = (c * (-2 / 3 : ℝ)) • ξ := by
     rw [← hM2ξ, h, hcξ]
   have hzero :
@@ -284,19 +340,16 @@ theorem tracelessSymbol_sq_ne_smul {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) (c : �
   have hc : (-2 / 3 : ℝ) * (-2 / 3 : ℝ) - c * (-2 / 3 : ℝ) = 0 :=
     smul_eq_zero_of_ne_zero hξ hzero
   have hcval : c = -2 / 3 := by
-    have : (4 / 9 : ℝ) + c * (2 / 3 : ℝ) = 0 := by
-      -- `(-2/3)*(-2/3) - c*(-2/3) = 4/9 + (2/3)c`
-      linarith
     linarith
   obtain ⟨v, hv_ne, hv_orth⟩ := exists_orthogonal ξ hξ
   have hMv := tracelessSymbol_mulVec_orthogonal hξ hv_orth
   have hM2v :
       (tracelessSymbol ξ * tracelessSymbol ξ).mulVec v =
         ((1 / 3 : ℝ) * (1 / 3 : ℝ)) • v := by
-    rw [mul_mulVec, hMv, mulVec_smul, hMv, smul_smul]
+    rw [mulVec_mul', hMv, mulVec_smul', hMv, smul_smul]
   have hcv :
       (c • tracelessSymbol ξ).mulVec v = (c * (1 / 3 : ℝ)) • v := by
-    rw [smul_mulVec, hMv, smul_smul]
+    rw [smul_mulVec', hMv, smul_smul]
   have hcoefv : ((1 / 3 : ℝ) * (1 / 3 : ℝ)) • v = (c * (1 / 3 : ℝ)) • v := by
     rw [← hM2v, h, hcv]
   have hzerov :
@@ -318,5 +371,7 @@ theorem tracelessSymbol_sq_ne_smul {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) (c : �
 #print axioms tracelessSymbol_mulVec_orthogonal
 #print axioms leraySymbol_idempotent
 #print axioms tracelessSymbol_sq_ne_smul
+
+end
 
 end TracelessFourierSymbol
