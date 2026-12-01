@@ -92,7 +92,7 @@ lemma tracelessSymbol_apply (ξ : Fin 3 → ℝ) (i j : Fin 3) :
 lemma leraySymbol_apply (ξ : Fin 3 → ℝ) (i j : Fin 3) :
     leraySymbol ξ i j =
       (if i = j then (1 : ℝ) else 0) - (normSq ξ)⁻¹ * (ξ i * ξ j) := by
-  simp [leraySymbol, sub_apply, smul_apply, one_apply, vecMulVec, smul_eq_mul]
+  simp [leraySymbol, sub_apply, one_apply, vecMulVec, smul_eq_mul]
 
 lemma trace_vecMulVec_self (ξ : Fin 3 → ℝ) :
     (vecMulVec ξ ξ).trace = normSq ξ := by
@@ -161,7 +161,6 @@ lemma mulVec_mul' (A B : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) :
         = ∑ j, ∑ k, A i k * B k j * v j := by
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [Finset.sum_mul]
-      ring
     _ = ∑ k, ∑ j, A i k * B k j * v j := by
       rw [Finset.sum_comm]
     _ = ∑ k, A i k * ∑ j, B k j * v j := by
@@ -263,7 +262,7 @@ lemma dotProduct_perpOf (ξ : Fin 3 → ℝ) : dotProduct ξ (perpOf ξ) = 0 := 
   rw [sum_univ_fin3, perpOf_zero, perpOf_one, perpOf_two]
   ring
 
-lemma exists_orthogonal (ξ : Fin 3 → ℝ) (hξ : ξ ≠ 0) :
+lemma exists_orthogonal (ξ : Fin 3 → ℝ) (_hξ : ξ ≠ 0) :
     ∃ v : Fin 3 → ℝ, v ≠ 0 ∧ dotProduct ξ v = 0 := by
   by_cases h01 : ξ 0 = 0 ∧ ξ 1 = 0
   · refine ⟨fun i => if i = 0 then (1 : ℝ) else 0, ?_, ?_⟩
@@ -340,23 +339,17 @@ theorem tracelessSymbol_sq_ne_smul {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) (c : �
   have hMξ := tracelessSymbol_mulVec_self hξ
   have hM2ξ :
       (tracelessSymbol ξ * tracelessSymbol ξ).mulVec ξ =
-        ((-2 / 3 : ℝ) * (-2 / 3 : ℝ)) • ξ := by
+        (-(2 / 3 : ℝ) * -(2 / 3 : ℝ)) • ξ := by
     rw [mulVec_mul', hMξ, mulVec_smul', hMξ, smul_smul]
-    ext i
-    simp [Pi.smul_apply, smul_eq_mul]
-    ring
   have hcξ :
-      (c • tracelessSymbol ξ).mulVec ξ = (c * (-2 / 3 : ℝ)) • ξ := by
+      (c • tracelessSymbol ξ).mulVec ξ = (c * -(2 / 3 : ℝ)) • ξ := by
     rw [smul_mulVec', hMξ, smul_smul]
-    ext i
-    simp [Pi.smul_apply, smul_eq_mul]
-    ring
-  have hcoef : ((-2 / 3 : ℝ) * (-2 / 3 : ℝ)) • ξ = (c * (-2 / 3 : ℝ)) • ξ := by
+  have hcoef : (-(2 / 3 : ℝ) * -(2 / 3 : ℝ)) • ξ = (c * -(2 / 3 : ℝ)) • ξ := by
     rw [← hM2ξ, h, hcξ]
   have hzero :
-      (((-2 / 3 : ℝ) * (-2 / 3 : ℝ)) - c * (-2 / 3 : ℝ)) • ξ = 0 := by
+      (-(2 / 3 : ℝ) * -(2 / 3 : ℝ) - c * -(2 / 3 : ℝ)) • ξ = 0 := by
     rw [sub_smul, hcoef, sub_self]
-  have hc : (-2 / 3 : ℝ) * (-2 / 3 : ℝ) - c * (-2 / 3 : ℝ) = 0 :=
+  have hc : -(2 / 3 : ℝ) * -(2 / 3 : ℝ) - c * -(2 / 3 : ℝ) = 0 :=
     smul_eq_zero_of_ne_zero hξ hzero
   have hcval : c = -2 / 3 := by
     linarith
@@ -366,15 +359,9 @@ theorem tracelessSymbol_sq_ne_smul {ξ : Fin 3 → ℝ} (hξ : ξ ≠ 0) (c : �
       (tracelessSymbol ξ * tracelessSymbol ξ).mulVec v =
         ((1 / 3 : ℝ) * (1 / 3 : ℝ)) • v := by
     rw [mulVec_mul', hMv, mulVec_smul', hMv, smul_smul]
-    ext i
-    simp [Pi.smul_apply, smul_eq_mul]
-    ring
   have hcv :
       (c • tracelessSymbol ξ).mulVec v = (c * (1 / 3 : ℝ)) • v := by
     rw [smul_mulVec', hMv, smul_smul]
-    ext i
-    simp [Pi.smul_apply, smul_eq_mul]
-    ring
   have hcoefv : ((1 / 3 : ℝ) * (1 / 3 : ℝ)) • v = (c * (1 / 3 : ℝ)) • v := by
     rw [← hM2v, h, hcv]
   have hzerov :
