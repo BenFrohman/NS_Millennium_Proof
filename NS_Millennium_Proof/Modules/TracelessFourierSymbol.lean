@@ -6,9 +6,11 @@ Authors: Benjamin Stanley Frohman
 
 module
 
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic
 
 /-!
 # Traceless Fourier symbol of the Leray projector
