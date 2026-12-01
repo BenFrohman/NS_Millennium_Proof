@@ -201,3 +201,83 @@ All three top-level referee documents, the Visual_Graphics_Guide, and comments i
 This audit was performed using full directory exploration, multi-path greps, reads of living docs/old code/baks/clarified, and targeted ports + verification. All per the non-ad-hoc, canonical, referee-clean principles.
 
 **Updated**: 2026-06-02 (follow-up to strict pruning)
+
+## Lean files moved to the preserved branch `archive/historical-lean-20261130` (2026-11-30)
+
+The Kernel certificate and the Truth Gate scan and compile **every** tracked `.lean` file, with
+no exclusion list. The archived Lean sources below do not compile or contain `sorry` / `axiom`,
+so, by the author's decision of 2026-11-30, they were taken out of `main`'s tree (`git rm`, no
+history rewrite) and kept, byte-identical, on the preserved branch
+
+- branch: `archive/historical-lean-20261130`
+- commit: `b498e1cd468f49c08969c466dc2565368c8edd6b` (the `main` tip when the branch was made)
+
+Every file listed here is on that branch with the same git blob hash as on `main` at that commit,
+at the same path. Two exceptions: the two files under `historical/restored-2026-11-25/` are on the
+branch at their original paths (`NS_Millennium_Proof/Modules/GlobalRegularity.lean`,
+`Modules/AnalyticEstimates.lean`), and the eight `historical/top-level-stubs-2026-08-26/` files are
+there as they were before PR #57 added the standard copyright header (their only change). They
+also stay in `main`'s history. Non-Lean material in `historical/` is unchanged and stays here.
+
+Also moved, for the reasons given:
+
+- `scripts/truth-gate-tests/neg_*.lean` (10 Truth Gate negative fixtures). Each one contains a
+  forbidden token or a broken lock on purpose. `scripts/truth-gate-tests/run.sh` now generates
+  them with `gen.py` in a temp dir at run time (byte-identical to the originals) and fails if
+  any is missing or accepted.
+- `docs/Clarified_Degeneracy_and_Majorant_Blocks.lean`: definitions are `sorry`, statements use
+  notation that is not Lean (`ℝ³`, `∫ u · ∇φ dλ`); it cannot be made to compile without
+  inventing the statements.
+- `Modules/GlobalRegularity.lean` (top-level copy): calls the withdrawn theorems
+  `global_regularity_of_constructions_conditional` and
+  `TetheredLyapunov.global_regularity_of_bkm_uniqueness`; those are not revived. The current
+  conditional result is `NS_Millennium_Proof/Modules/ConditionalRegularity.lean`.
+- `drafts/AnalyticEstimates_stub.lean`: its own header says it is an unbuilt stub whose theorems
+  prove only `True`; it calls `TetheredLyapunov.mollifiedVorticity` and
+  `TetheredLyapunov.tetheredLyapunov`, which do not exist.
+- The two files restored by merge `067270c` (`NS_Millennium_Proof/Modules/GlobalRegularity.lean`,
+  `Modules/AnalyticEstimates.lean`); see `historical/restored-2026-11-25/README.md`.
+
+Files removed from `main`'s tree:
+
+- `Modules/GlobalRegularity.lean`
+- `docs/Clarified_Degeneracy_and_Majorant_Blocks.lean`
+- `drafts/AnalyticEstimates_stub.lean`
+- `historical/MathPort_Header_Template.lean`
+- `historical/docs/proof_evolution/PaperSkeleton.lean`
+- `historical/previous_implementations/PaperFormalization.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/ForMathlib/NS/Tether.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Full_Proof_Skeleton.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Modules/AnalyticEstimates.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Modules/ArnoldGeometric.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Modules/DataStructures.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Modules/GlobalRegularity.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Modules/IndependentMajorant.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Modules/NS_Equations.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Modules/SymplecticTether.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Modules/TetheredLyapunov.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/NS_Global_Regularity_Theorem.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/NS_Millennium_Proof.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/RelationshipDoc.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/Skeleton/PaperOverview.lean`
+- `historical/previous_implementations/complete_implementation_2026-05-28/lakefile.lean`
+- `historical/restored-2026-11-25/Modules/AnalyticEstimates.lean`
+- `historical/restored-2026-11-25/NS_Millennium_Proof/Modules/GlobalRegularity.lean`
+- `historical/top-level-stubs-2026-08-26/AnalyticEstimates.lean`
+- `historical/top-level-stubs-2026-08-26/ArnoldGeometric.lean`
+- `historical/top-level-stubs-2026-08-26/DataStructures.lean`
+- `historical/top-level-stubs-2026-08-26/GlobalRegularity.lean`
+- `historical/top-level-stubs-2026-08-26/IndependentMajorant.lean`
+- `historical/top-level-stubs-2026-08-26/NS_Equations.lean`
+- `historical/top-level-stubs-2026-08-26/SymplecticTether.lean`
+- `historical/top-level-stubs-2026-08-26/TetheredLyapunov.lean`
+- `scripts/truth-gate-tests/neg_alias.lean`
+- `scripts/truth-gate-tests/neg_axiom.lean`
+- `scripts/truth-gate-tests/neg_drift.lean`
+- `scripts/truth-gate-tests/neg_native_decide.lean`
+- `scripts/truth-gate-tests/neg_paper_sha.lean`
+- `scripts/truth-gate-tests/neg_quote.lean`
+- `scripts/truth-gate-tests/neg_rfl.lean`
+- `scripts/truth-gate-tests/neg_sorry.lean`
+- `scripts/truth-gate-tests/neg_unformalized_public.lean`
+- `scripts/truth-gate-tests/neg_untransported.lean`

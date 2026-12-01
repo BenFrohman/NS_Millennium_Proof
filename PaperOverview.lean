@@ -53,6 +53,14 @@ Full verification in Lean would require:
 - The transported auxiliary scalar \(\phi\).
 
 We annotate each part with the corresponding section of the paper.
+-/
+
+/-
+Paper-structure sketch (kept as a comment). The block below is the paper's outline written in
+Lean-like notation. It is not Lean code: it uses names that are not defined anywhere
+(`VectorField`, `LieAlg`, `DivergenceFree`, `Π_u`, ...) and its theorems have no proofs.
+Nothing in it is compiled, checked or claimed. The kernel-checked results are in
+`NS_Millennium_Proof/Modules/`.
 
 open MeasureTheory Set
 variable (𝕋³ : Type*) [MeasureSpace 𝕋³] [IsManifold 𝕋³] [NormedSpace ℝ (VectorField 𝕋³)]
@@ -242,4 +250,4 @@ logic flow without the old iterations or notes polluting the "forced" core.
 See also the cleaned `SymplecticTether.lean` (the calc in `tethered_jacobi_identity` and the
 5-step lemmas) and `TetheredLyapunov.lean` for the analytic side.
 -/
-
+-/

@@ -5,10 +5,25 @@
 #
 # Runs every Truth Gate fixture. `good` must pass; every `neg_*` must fail with a non-zero exit
 # and print its expected failure code(s). Exit 0 only if all behave as expected.
+#
+# The neg_*.lean fixtures each contain a forbidden token or a broken lock on purpose, so they are
+# not tracked. gen.py writes them into a fresh temp dir here, at run time. There must be exactly
+# one generated fixture for every neg_*.json lock file, and every one of them must be rejected;
+# a missing fixture or an accepted one makes this script (and CI) fail.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 status=0
-for f in scripts/truth-gate-tests/good.lean scripts/truth-gate-tests/neg_*.lean; do
+gen=$(mktemp -d)
+trap 'rm -rf "$gen"' EXIT
+python3 scripts/truth-gate-tests/gen.py --lean-out "$gen" || { echo "BAD  fixture generation failed"; exit 1; }
+expected=$(cd scripts/truth-gate-tests && ls neg_*.json | sed 's/\.json$//' | sort)
+generated=$(cd "$gen" && ls neg_*.lean 2>/dev/null | sed 's/\.lean$//' | sort)
+if [ -z "$expected" ] || [ "$expected" != "$generated" ]; then
+  echo "BAD  generated fixtures [$(echo $generated)] do not match the lock files [$(echo $expected)]"
+  exit 1
+fi
+echo "generated $(echo "$generated" | wc -l) negative fixtures in a temp dir"
+for f in scripts/truth-gate-tests/good.lean "$gen"/neg_*.lean; do
   case=$(basename "$f" .lean)
   expect=$(python3 -c "import json,sys;print(json.load(open('scripts/truth-gate-tests/$case.json'))['expect'])")
   out=$(lake env lean "$f" 2>&1); rc=$?
