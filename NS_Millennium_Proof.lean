@@ -35,6 +35,7 @@ import NS_Millennium_Proof.Modules.ConcreteSDiff
 import NS_Millennium_Proof.Modules.ScalingIdentities
 import NS_Millennium_Proof.Modules.CeilingFromRate
 import NS_Millennium_Proof.Modules.LyapunovDIStatus
+import NS_Millennium_Proof.Modules.TracelessFourierSymbol
 
 /-!
 # NS Millennium Proof — Frohmanian Symplectic Tether (Main Entry & Kernel Axiom Audit)
