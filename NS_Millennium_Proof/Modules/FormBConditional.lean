@@ -211,7 +211,7 @@ theorem global_of_formB_strain (I : StrainInterface) (C : ℝ → ℝ → ℝ �
       rw [Real.norm_of_nonneg (I.supVorticity_nonneg u x)]
       exact hM x ⟨hx.1.le, hx.2⟩
     calc ∫ t in (0 : ℝ)..T, I.supVorticity u t
-        ≤ ‖∫ t in (0 : ℝ)..T, I.supVorticity u t‖ := le_norm_self _
+        ≤ ‖∫ t in (0 : ℝ)..T, I.supVorticity u t‖ := Real.le_norm_self _
       _ ≤ (max (K (I.dataNorm u)) 0 * Real.exp (C (I.dataNorm u) (I.viscosity u) T)) * |T - 0| :=
           hnorm
       _ = max T 0 *
