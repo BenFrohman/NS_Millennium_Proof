@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-01: traceless Fourier symbol `M = P − (2/3)I` (algebra only)
+
+Added `NS_Millennium_Proof.Modules.TracelessFourierSymbol` and the notes
+`docs/TracelessFourierSymbol.md`. For `ξ ≠ 0` in `ℝ³`, the module defines the
+Leray symbol `P(ξ) = I − ξξᵀ/|ξ|²` and the traceless symbol
+`M(ξ) = (1/3)I − ξξᵀ/|ξ|²` as elements of `Matrix (Fin 3) (Fin 3) ℝ`, and proves
+`M = P − (2/3)•I`, symmetry of `M` and of `P`, `trace M = 0`, `trace P = 2`,
+`Mξ = −(2/3)ξ`, `Mv = (1/3)v` when `v ⊥ ξ`, `P² = P`, and `M² ≠ c•M` for every
+scalar `c`. These are pointwise linear-algebra identities. They do not identify
+`M` with a coadjoint-orbit projection and are not a Clay claim. Locked
+statements in `main.tex` are unchanged.
+
+
 ## 2026-11-21: classical periodic solution replaces the weak class in Theorem 1.1
 
 Source revision of `main.tex` and the Lean library. Not a new Zenodo deposit. The version

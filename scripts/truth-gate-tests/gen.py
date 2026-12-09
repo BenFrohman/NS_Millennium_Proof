@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 # Author: Benjamin Stanley Frohman
 # Generates the Truth Gate fixture modules and lock files (one per case).
-import hashlib, json, os
+#
+# Usage:
+#   python3 gen.py                 rewrite good.lean and every <case>.json in this folder
+#   python3 gen.py --lean-out DIR  write every neg_*.lean fixture into DIR (run.sh does this in a
+#                                  temp dir at run time; the neg_*.lean fixtures are not tracked,
+#                                  because each one contains a forbidden token on purpose)
+# The tracked originals are on the preserved branch archive/historical-lean-20261130.
+import hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 HDR = """/-
 Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
@@ -52,7 +59,15 @@ CASES = {
   "neg_quote": ("QUOTE", [GOOD_PAPER, FORMAL, CORR, FPROOF, PUB],
     {"quote": "for every natural number n, n equals n + 0."}),
   "neg_drift": ("DRIFT", [GOOD_PAPER, FORMAL, CORR, FPROOF, PUB], {"status": "drift"}),
+  "neg_unformalized_public": ("SHAPE: an unformalized lock may not export a public theorem",
+    [GOOD_PAPER, "theorem paper_holds : paper_claim := fun n => (Nat.zero_add n).symm"],
+    {"status": "unformalized", "json": False}),
 }
+LEAN_OUT = None
+if sys.argv[1:2] == ["--lean-out"] and len(sys.argv) == 3:
+    LEAN_OUT = sys.argv[2]
+elif sys.argv[1:]:
+    sys.exit("usage: gen.py [--lean-out DIR]")
 paper = os.path.join(HERE, "paper.txt")
 sha = hashlib.sha256(open(paper, "rb").read()).hexdigest()
 hashes = json.load(open(os.path.join(HERE, "claim-hashes.json"))) if os.path.exists(
@@ -61,7 +76,14 @@ for case, (expect, decls, over) in CASES.items():
     ns = "TGFixture_" + case
     src = HDR.format(case=case, expect=expect) + f"\nnamespace {ns}\n\n" + "\n\n".join(decls) + \
         f"\n\nend {ns}\n\n#eval TruthGate.runTruthGate \"scripts/truth-gate-tests/{case}.json\" false\n"
-    open(os.path.join(HERE, case + ".lean"), "w").write(src)
+    if LEAN_OUT is not None:
+        if case.startswith("neg_"):
+            open(os.path.join(LEAN_OUT, case + ".lean"), "w").write(src)
+        continue
+    if case == "good":
+        open(os.path.join(HERE, case + ".lean"), "w").write(src)
+    if over.get("json", True) is False:
+        continue  # its lock file is maintained by hand (unformalized status, todo note)
     h = hashes.get(case, {})
     lock = {"id": case, "namespace": ns, "status": over.get("status", "locked"),
             "paper": {"path": "scripts/truth-gate-tests/paper.txt", "sha256": over.get("sha256", sha),
@@ -73,4 +95,4 @@ for case, (expect, decls, over) in CASES.items():
             "paper_claim_sha256": h.get("paper", ""), "formal_claim_sha256": h.get("formal", "")}
     json.dump({"schema": 1, "locks": [lock], "expect": expect}, open(os.path.join(HERE, case + ".json"), "w"),
               indent=2, ensure_ascii=False)
-print("generated", len(CASES), "fixtures")
+print("generated", len(CASES), "fixtures" + (f" (neg_*.lean in {LEAN_OUT})" if LEAN_OUT else ""))

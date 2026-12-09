@@ -1,3 +1,10 @@
+> **Update 2026-11-30 (Benjamin Stanley Frohman).** Per the author's instruction of
+> 2026-11-23, only the part of PR #41 that added the `sorry` was reverted. `local_existence`
+> again takes a `KatoLocalWitness` hypothesis and unpacks it (the pre-#41 type from `a0ec7e8`,
+> kernel certificate run 45298906500). `local_existence_of_witness` is kept. The
+> four-hypothesis Kato/Leray statement described below is not on `main`; it is open and is
+> not claimed. The text below records the state of PR #41 and is kept unchanged.
+
 # `local_existence` on current main
 
 The stated theorem is short-time existence from a smooth, divergence-free,
