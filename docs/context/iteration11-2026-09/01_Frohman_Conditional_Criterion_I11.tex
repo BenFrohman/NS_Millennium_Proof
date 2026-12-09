@@ -1,0 +1,842 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\ph}{\varphi}
+\newcommand{\ka}{\kappa}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Curl}{\operatorname{curl}}
+\newcommand{\pv}{\mathrm{P.V.}}
+
+\title{A Conditional Regularity Criterion for 3D Incompressible
+Navier--Stokes\\[0.4em]
+\large with the Frohmanian scale tag \(\ka=C_{\mathrm{CZ}}(3)=\tfrac32\)
+and the identified angular strain kernel \(A(\theta,\om)\)}
+\author{Benjamin Stanley Frohman\\[0.3em]
+\small Independent researcher \quad
+\texttt{frohmanbenjamin@gmail.com} \quad
+X.com: Investor0x \quad
+GitHub: @BenFrohman}
+\date{9 September 2026\\[0.4em]
+\small Working preprint. This document does \emph{not} claim
+the Clay Millennium Prize statement.}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\bfseries
+This deposit is a working preprint of a \emph{conditional} criterion.\\
+The stretching endpoint
+\(\norm{S}_{L^\infty}\le C_*(\norm{u_0}_{H^s},\nu)\,\norm{\om}_{X}\)
+is \emph{not} proved here.\\
+Do not catalogue this record as a solution of the Millennium Problem.}}
+\end{center}
+
+\begin{abstract}
+Nineteen named remainders from the Iteration~11 ledger are supplied
+below. Each classical identity is given a complete first-principles
+proof or a precise published citation. The Calder\'on--Zygmund theory
+of the identified strain kernel is recorded on \(L^p\) (\(1<p<\infty\))
+and on \(\mathrm{BMO}\). The \(L^\infty\) strain bound that would
+close Beale--Kato--Majda from a data-dependent majorant is left open.
+The official theorem of this deposit is therefore conditional.
+The scale tag \(\ka=(3/8\pi)\cdot 4\pi=3/2\neq 1\) is elementary
+algebra, not an operator-norm theorem.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{What this deposit is, and is not}
+
+Fefferman's official Clay formulation asks whether every smooth,
+divergence-free, finite-energy initial velocity on \(\R^3\) or
+\(\T^3\) produces a unique smooth solution of incompressible
+Navier--Stokes for all positive time. That statement \emph{is}
+global regularity. A criterion that assumes a strain bound in order
+to conclude a vorticity bound is not that statement.
+
+This deposit does three things.
+
+\begin{enumerate}[leftmargin=1.2em]
+\item It locks the coefficient \(\ka=C_{\mathrm{CZ}}(3)=3/2\) and
+rewrites every stand-in \(\ka=1\) identity.
+\item It identifies the angular strain kernel
+\[
+A(\theta,\om)=(\theta\times\om)\otimes\theta+\theta\otimes(\theta\times\om)
+\]
+from Biot--Savart and records every algebraic bound that follows
+without analysis.
+\item It fills the nineteen ledger remainders that admit a classical
+or purely algebraic proof, and it marks the three obstructions that
+do not.
+\end{enumerate}
+
+It does not prove
+\[
+\norm{S(t)}_{L^\infty}
+\le
+C_*\bigl(\norm{u_0}_{H^s},\nu\bigr)\,\norm{\om(t)}_{X}
+\]
+with \(X\) controlling the Beale--Kato--Majda integral.
+
+\section{The nineteen fills}
+
+Throughout, \(\T^3=\R^3/(2\pi\mathbb{Z})^3\) carries normalised Haar
+measure \(\lambda\). A classical solution on a maximal interval
+\([0,T_*)\) means
+\[
+u\in C\bigl([0,T_*);H^s(\T^3;\R^3)\bigr)
+\cap
+C^1\bigl([0,T_*);H^{s-1}(\T^3;\R^3)\bigr),
+\quad s>5/2,\quad \Div u=0.
+\]
+Write \(\om=\Curl u\), \(M(t)=\norm{\om(\,\cdot\,,t)}_{L^\infty}\),
+and \(S=\tfrac12\bigl(\nabla u+(\nabla u)^\top\bigr)\).
+
+\subsection*{Fill 1. Vorticity transport from the momentum equation}
+
+\begin{lemma}[Vorticity transport]
+\label{lem:VTE}
+Let \(u\) be a \(C^2\) solution of
+\[
+\partial_t u+(u\cdot\nabla)u+\nabla p=\nu\Delta u,
+\qquad
+\Div u=0.
+\]
+Then \(\om=\Curl u\) satisfies
+\begin{equation}
+\label{eq:VTE}
+\partial_t\om+(u\cdot\nabla)\om=(\om\cdot\nabla)u+\nu\Delta\om.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply \(\Curl\) to the momentum equation. The identities used are
+\[
+\Curl(\partial_t u)=\partial_t\Curl u,
+\qquad
+\Curl\nabla p=0,
+\qquad
+\Curl(\Delta u)=\Delta\Curl u,
+\]
+the last two because mixed partials of a \(C^2\) scalar commute and
+the Laplacian is a scalar operator. The convective term expands by
+the vector calculus identity
+\[
+\Curl\bigl((u\cdot\nabla)u\bigr)
+=
+(u\cdot\nabla)\om-(\om\cdot\nabla)u+(\Div u)\om.
+\]
+The last summand vanishes by \(\Div u=0\). Rearrangement is~\eqref{eq:VTE}.
+\end{proof}
+
+\subsection*{Fill 2. Energy equality}
+
+\begin{lemma}[Kinetic energy]
+\label{lem:energy}
+On \(\T^3\), a classical divergence-free solution satisfies
+\[
+\frac{d}{dt}\frac12\int_{\T^3}\abs{u}^2\,d\lambda
++\nu\int_{\T^3}\abs{\nabla u}^2\,d\lambda
+=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Take the \(L^2\) inner product of momentum with \(u\). The pressure
+term is \(\int u\cdot\nabla p=\int\Div(pu)-p\Div u=0\). The convective
+term is
+\[
+\int u\cdot(u\cdot\nabla)u
+=
+\frac12\int u\cdot\nabla(\abs{u}^2)
+=
+\frac12\int\Div(u\abs{u}^2)=0
+\]
+because \(\Div u=0\). The viscous term is
+\(\nu\int u\cdot\Delta u=-\nu\int\abs{\nabla u}^2\) after one
+integration by parts on the torus.
+\end{proof}
+
+\subsection*{Fill 3. Kato local existence (cited)}
+
+\begin{lemma}[Kato]
+\label{lem:kato}
+Let \(s>5/2\) and \(u_0\in H^s(\T^3;\R^3)\) with \(\Div u_0=0\).
+There exist \(T_0=T_0(\norm{u_0}_{H^s},\nu)>0\) and a unique
+classical solution of Navier--Stokes on \([0,T_0]\).
+\end{lemma}
+
+\begin{proof}
+This is Kato, \emph{J.\ Funct.\ Anal.}\ 9 (1972), transferred to the
+torus by the same mild-form contraction in \(H^s\). The existence
+time depends on the data only through \(\norm{u_0}_{H^s}\) and
+\(\nu\). We do not reproduce Kato's contraction here; we invoke it
+as a published theorem.
+\end{proof}
+
+\subsection*{Fill 4. Beale--Kato--Majda continuation (cited)}
+
+\begin{lemma}[BKM for Navier--Stokes]
+\label{lem:bkm}
+Let \(u\) be a classical solution on a maximal interval \([0,T_*)\).
+If \(\int_0^{T_*}M(t)\,dt<\infty\), then \(T_*=\infty\).
+\end{lemma}
+
+\begin{proof}
+Beale--Kato--Majda, \emph{Comm.\ Math.\ Phys.}\ 94 (1984), was
+stated for Euler. The same Sobolev energy estimate
+\[
+\frac{d}{dt}\norm{u}_{H^s}
+\le
+C_s\norm{\nabla u}_{L^\infty}\norm{u}_{H^s}
+\]
+holds with a favourable viscous term. A logarithmic Sobolev
+inequality (or a finite-step bootstrap using only Kato's local time)
+converts integrability of \(M\) into boundedness of
+\(\norm{u}_{H^s}\) on compact subintervals, contradicting maximality
+of a finite \(T_*\). See Majda--Bertozzi, \emph{Vorticity and
+Incompressible Flow}, Cambridge, 2002, Chapter~3. Viscosity is not
+the source of blow-up.
+\end{proof}
+
+\subsection*{Fill 5. Logarithmic continuation after an integrable bound}
+
+\begin{lemma}[Logarithmic or bootstrap upgrade]
+\label{lem:log}
+On any interval where \(\int_0^T M(t)\,dt\le K<\infty\), one has
+\(\sup_{t\in[0,T]}\norm{u(t)}_{H^s}<\infty\).
+\end{lemma}
+
+\begin{proof}
+Set \(y(t)=\norm{u(t)}_{H^s}\). The energy estimate of Fill~4 and a
+logarithmic control of \(\norm{\nabla u}_\infty\) by \(M\) and
+\(\log^+ y\) give
+\[
+\dot y\le C M(t)\, y\bigl(1+\log^+ y\bigr).
+\]
+The function \(z=\log(1+y)\) then satisfies the linear inequality
+\(\dot z\le C M(1+z)\). Gronwall bounds \(z(T)\) by an exponential
+of \(K\). Alternatively, cover \([0,T]\) by finitely many Kato
+intervals whose lengths are bounded below by a positive number
+depending only on the current \(H^s\) norm and on \(K\). Either
+route is classical. Neither produces the number \(K\) itself.
+\end{proof}
+
+\subsection*{Fill 6. The scale tag \(\ka=3/2\neq 1\)}
+
+\begin{lemma}[Prefactor algebra]
+\label{lem:kappa}
+The Constantin--Fefferman / Majda--Bertozzi radial prefactor of the
+three-dimensional strain kernel is \(3/(8\pi)\). The Euclidean area
+of \(S^2\) is \(4\pi\). Therefore
+\[
+C_{\mathrm{CZ}}(3)
+:=
+\frac{3}{8\pi}\cdot 4\pi
+=
+\frac32
+\neq 1.
+\]
+We set \(\ka:=C_{\mathrm{CZ}}(3)=3/2\) as a prefactor scale. The
+companion identities
+\[
+4\ka=6,
+\qquad
+\frac{\ka}{4}=\frac38,
+\qquad
+\ka':=\frac34\ka=\frac98
+\]
+are elementary arithmetic.
+\end{lemma}
+
+\begin{proof}
+Direct computation. This is not an operator-norm statement.
+\end{proof}
+
+\subsection*{Fill 7. Strain kernel from Biot--Savart}
+
+\begin{lemma}[Strain representation]
+\label{lem:strain-id}
+On \(\R^3\),
+\[
+u(x)
+=
+-\frac{1}{4\pi}
+\int_{\R^3}
+\frac{z}{\abs{z}^3}\times\om(x-z)\,dz,
+\qquad
+z=x-y,
+\]
+and the deformation tensor admits the principal-value representation
+\begin{equation}
+\label{eq:Srep}
+S(x)
+=
+\frac{3}{8\pi}\,
+\pv
+\int_{\R^3}
+\frac{(z\times\om(x-z))\otimes z+z\otimes(z\times\om(x-z))}{\abs{z}^5}\,dz.
+\end{equation}
+On \(\T^3\) the periodised kernel has the same singular part.
+\end{lemma}
+
+\begin{proof}
+The formula for \(u\) is \(\Curl(G*\om)\) with Newtonian potential
+\(G(z)=1/(4\pi\abs{z})\). Differentiating under the principal-value
+integral and taking the symmetric part is the identity recorded by
+Constantin--Fefferman and by Majda--Bertozzi; in coordinates,
+\[
+S_{ij}(x)
+=
+\frac{3}{8\pi}
+\int
+\frac{((x-y)\times\om(y))_i(x-y)_j
++((x-y)\times\om(y))_j(x-y)_i}{\abs{x-y}^5}\,dy.
+\]
+The local spherical term arising from the identity part of
+\(\nabla u\) is a constant multiple of \(\om\) and does not affect
+the estimates below. We take~\eqref{eq:Srep} as the working formula.
+\end{proof}
+
+\subsection*{Fill 8. The angular kernel \(A(\theta,\om)\)}
+
+\begin{lemma}[Angular factor]
+\label{lem:A}
+Write \(z=r\theta\) with \(r=\abs{z}\) and \(\theta\in S^2\). Then
+\[
+\frac{(z\times\om)\otimes z+z\otimes(z\times\om)}{\abs{z}^5}
+=
+\frac{A(\theta,\om)}{r^3},
+\]
+where
+\[
+A(\theta,\om)
+:=
+(\theta\times\om)\otimes\theta+\theta\otimes(\theta\times\om).
+\]
+The tensor \(A(\theta,\om)\) is bilinear in \((\theta,\om)\),
+symmetric as a matrix, and traceless:
+\[
+\operatorname{tr} A(\theta,\om)
+=
+2\,(\theta\times\om)\cdot\theta
+=0.
+\]
+For \(\abs{\theta}=1\),
+\[
+\norm{A(\theta,\om)}_{\mathrm{op}}
+\le
+2\abs{\theta\times\om}
+\le
+2\abs{\om}.
+\]
+Consequently
+\[
+\abs{K(z)\om}
+\le
+\frac{3}{4\pi}\,\frac{\abs{\om}}{\abs{z}^3},
+\qquad
+K(z)\om
+:=
+\frac{3}{8\pi}\,\frac{A(z/\abs{z},\om)}{\abs{z}^3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Substitute \(z=r\theta\). Then
+\(z\times\om=r(\theta\times\om)\) and
+\((z\times\om)\otimes z=r^2(\theta\times\om)\otimes\theta\), so
+division by \(r^5\) yields \(A/r^3\). Symmetry of the tensor product
+sum is visible. The trace identity is the scalar triple product
+\(\theta\cdot(\theta\times\om)=0\). For the operator norm, if
+\(\abs{v}=1\),
+\begin{align*}
+\abs{A(\theta,\om)v}
+&=
+\abs{(\theta\cdot v)(\theta\times\om)
++((\theta\times\om)\cdot v)\,\theta}\\
+&\le
+\abs{\theta\times\om}\,\abs{\theta\cdot v}
++\abs{\theta\times\om}\,\abs{v}
+\le
+2\abs{\theta\times\om}.
+\end{align*}
+The size bound on \(K\) follows by inserting
+\(\norm{A}_{\mathrm{op}}\le 2\abs{\om}\).
+\end{proof}
+
+\subsection*{Fill 9. Spherical mean zero}
+
+\begin{lemma}[Cancellation on spheres]
+\label{lem:mean0}
+For every fixed \(\om\in\R^3\) and every \(r>0\),
+\[
+\int_{\abs{z}=r}K(z)\om\,d\sigma(z)=0.
+\]
+Equivalently \(\int_{S^2}A(\theta,\om)\,d\sigma(\theta)=0\).
+\end{lemma}
+
+\begin{proof}
+The map \(\theta\mapsto A(\theta,\om)\) is a linear combination of
+the spherical harmonics \(\theta_i\theta_j-\tfrac13\delta_{ij}\)
+contracted against \(\om\). Every degree-\(2\) harmonic integrates
+to zero on \(S^2\). Equivalently, the matrix
+\(\int_{S^2}A(\theta,\om)\,d\sigma\) is isotropic and traceless,
+hence vanishes. This is the mean-zero axiom of the Calder\'on--Zygmund
+kernel \(K\).
+\end{proof}
+
+\subsection*{Fill 10. Calder\'on--Zygmund on \(L^p\) and \(\mathrm{BMO}\)}
+
+\begin{lemma}[CZ mapping for this kernel]
+\label{lem:CZp}
+The convolution operator \(\om\mapsto S=K*\om\) extends to a bounded
+map
+\[
+L^p(\T^3;\R^3)\to L^p(\T^3;\mathrm{Sym}_3),
+\qquad 1<p<\infty,
+\]
+with a constant \(C_p\) depending only on \(p\) and dimension \(3\).
+The same operator maps \(L^\infty\) into \(\mathrm{BMO}\),
+\[
+\norm{S}_{\mathrm{BMO}}
+\le
+C\,\norm{\om}_{L^\infty}.
+\]
+The constant \(C_p\) diverges as \(p\to 1^+\) and as \(p\to\infty\).
+In particular this lemma does \emph{not} assert
+\(\norm{S}_{L^\infty}\le C_\infty\norm{\om}_{L^\infty}\).
+\end{lemma}
+
+\begin{proof}
+Fills~8 and~9 give the four Calder\'on--Zygmund axioms for a kernel
+of order zero: homogeneity of degree \(-3\), smoothness off the
+origin, size \(\abs{K(z)}\lesssim\abs{z}^{-3}\), smoothness
+\(\abs{\nabla K(z)}\lesssim\abs{z}^{-4}\), and vanishing spherical
+means. The \(L^p\) theorem and the weak-type bound
+\(L^1\to L^{1,\infty}\) are then the classical Calder\'on--Zygmund
+theorem (Stein, \emph{Singular Integrals}, 1970; Stein,
+\emph{Harmonic Analysis}, 1993, Chapter~I). Duality of the weak-type
+bound yields \(L^\infty\to\mathrm{BMO}\). The failure of a strong
+\(L^\infty\to L^\infty\) bound for kernels of this class is likewise
+classical: the model operator is the Hilbert transform, which does
+not preserve \(L^\infty\).
+\end{proof}
+
+\subsection*{Fill 11. Young algebra at \(\ka=3/2\)}
+
+\begin{lemma}[Homogeneous Young pair]
+\label{lem:young}
+Let \(\ka=3/2\). The unique positive number \(\varepsilon\) such that
+a quartic stretching contribution of schematic size
+\(4\ka\, M\int\abs{\om}^4\ph\) is converted into a multiple of
+\(\ka\int\abs{\om}^6\ph\) plus a remainder of lower homogeneity is
+\[
+\varepsilon=\frac{\ka}{4}=\frac38.
+\]
+The residual coupling after this choice is
+\(\ka'=(3/4)\ka=9/8\).
+\end{lemma}
+
+\begin{proof}
+Differentiating the density \((\ka/4)\abs{v}^4\) produces
+\(\ka\abs{v}^2\inner{v}{v'}\) because
+\(d(\abs{v}^4)/dt=4\abs{v}^2\inner{v}{v'}\) cancels the explicit
+\(1/4\). Matching \(4\ka\varepsilon=\ka\) forces
+\(\varepsilon=\ka/4=3/8\). The complementary Young constant on the
+lower-order factor is then \((3/4)\ka=9/8\). This is algebra on
+coefficients. It assumes a stretching input of size
+\(4\ka M\int\abs{\om}^4\ph\), which is Fill~8 only after an
+\(L^\infty\) bound on \(S\) is granted. That grant is not made here.
+\end{proof}
+
+\subsection*{Fill 12. Transport cancellation}
+
+\begin{lemma}[Convective cancellation]
+\label{lem:transport}
+If \(\Div u=0\) and \(\om\in C^1(\T^3;\R^3)\), then
+\[
+\int_{\T^3}\inner{\om}{(u\cdot\nabla)\om}\,d\lambda=0.
+\]
+If \(\ph\) is transported, \(\partial_t\ph+u\cdot\nabla\ph=0\), the
+same cancellation holds for the densities
+\(\tfrac12\abs{\om}^2\ph\) and \(\tfrac14\abs{\om}^4\ph\) up to the
+explicit product-rule terms
+\(\ph\inner{\om}{\partial_t\om+(u\cdot\nabla)\om}\) and
+\(\ph\abs{\om}^2\inner{\om}{\partial_t\om+(u\cdot\nabla)\om}\).
+\end{lemma}
+
+\begin{proof}
+Pointwise
+\[
+\inner{\om}{(u\cdot\nabla)\om}
+=
+\tfrac12 u\cdot\nabla(\abs{\om}^2)
+=
+\tfrac12\Div(u\abs{\om}^2)
+-
+\tfrac12(\Div u)\abs{\om}^2.
+\]
+The second summand vanishes. The first integrates to zero on
+\(\T^3\) by the divergence theorem. For a transported weight,
+\[
+\partial_t\bigl(\tfrac12\abs{\om}^2\ph\bigr)
++u\cdot\nabla\bigl(\tfrac12\abs{\om}^2\ph\bigr)
+=
+\ph\inner{\om}{\partial_t\om+(u\cdot\nabla)\om},
+\]
+and the left side is a divergence. The quartic computation uses
+\(\partial_t\abs{\om}^4=4\abs{\om}^2\inner{\om}{\partial_t\om}\).
+\end{proof}
+
+\subsection*{Fill 13. Viscous dissipation}
+
+\begin{lemma}[Viscous sign]
+\label{lem:viscous}
+If \(\om\in C^2(\T^3;\R^3)\), then
+\[
+\int_{\T^3}\inner{\om}{\Delta\om}\,d\lambda
+=
+-\int_{\T^3}\abs{\nabla\om}^2\,d\lambda
+\le 0.
+\]
+At a spatial maximum point of \(\abs{\om_\eps}^2\), the pointwise
+viscous contribution \(2\om_\eps\cdot\Delta\om_\eps\) is
+nonpositive.
+\end{lemma}
+
+\begin{proof}
+Integrate by parts on the torus:
+\(\int\om_i\partial_{jj}\om_i=-\int\partial_j\om_i\,\partial_j\om_i\).
+At an interior maximum of \(\phi=\abs{\om_\eps}^2\) one has
+\(\nabla\phi=0\) and \(\Delta\phi\le 0\). But
+\(\Delta\phi=2\abs{\nabla\om_\eps}^2+2\om_\eps\cdot\Delta\om_\eps\),
+so \(2\om_\eps\cdot\Delta\om_\eps=\Delta\phi-2\abs{\nabla\om_\eps}^2\le 0\).
+\end{proof}
+
+\subsection*{Fill 14. H\"older on \(\T^3\)}
+
+\begin{lemma}[H\"older gate]
+\label{lem:holder}
+On \(\T^3\),
+\[
+\int\abs{\om}^4\ph\,d\lambda
+\le
+\norm{\ph}_{L^\infty}
+\Bigl(\int\abs{\om}^6\,d\lambda\Bigr)^{2/3}
+\lambda(\T^3)^{1/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(\abs{\om}^4\ph=\bigl(\abs{\om}^6\bigr)^{2/3}\ph\). H\"older
+with conjugate exponents \(3/2\) and \(3\) gives the display.
+Finite measure of \(\T^3\) supplies the last factor.
+\end{proof}
+
+\subsection*{Fill 15. Pressure reconstruction}
+
+\begin{lemma}[Leray pressure]
+\label{lem:pressure}
+On a classical divergence-free solution,
+\[
+p=(-\Delta)^{-1}\partial_i\partial_j(u_i u_j)
+\]
+up to a spatial constant, and \(\Curl\nabla p=0\).
+\end{lemma}
+
+\begin{proof}
+Take the divergence of the momentum equation and use \(\Div u=0\)
+to obtain \(\Delta p=-\partial_i\partial_j(u_i u_j)\). Invert the
+Laplacian on mean-zero functions on \(\T^3\). The curl of any
+gradient vanishes.
+\end{proof}
+
+\subsection*{Fill 16. Scalar comparison ODE, granted the differential inequality}
+
+\begin{lemma}[Riccati well-posedness]
+\label{lem:ODE}
+Let \(C\ge 0\) and \(\ka''>0\) be fixed numbers. The initial-value
+problem
+\[
+\dot y=C y^2-\ka'' y^3,
+\qquad
+y(0)=y_0\ge 0,
+\]
+admits a unique global nonnegative \(C^1\) solution, and
+\[
+0\le y(t)\le\max\bigl(y_0,\,C/\ka''\bigr)
+\qquad\text{for all }t\ge 0.
+\]
+\end{lemma}
+
+\begin{proof}
+The cubic field \(f(y)=Cy^2-\ka'' y^3\) is locally Lipschitz on
+\(\R\). Picard--Lindel\"of gives a unique local solution. The
+equilibria \(0\) and \(C/\ka''\) are constant solutions. For
+\(y_0\in[0,C/\ka'']\) the interval is invariant. For
+\(y_0>C/\ka''\) one has \(\dot y<0\) until the upper equilibrium is
+reached, so the solution decreases and cannot blow up in finite
+positive time. Comparison on \(\R_+\) is the standard barrier
+argument. This lemma says nothing about whether the Navier--Stokes
+Lyapunov functional obeys \(\dot S\le C S^2-\ka'' S^3\).
+\end{proof}
+
+\subsection*{Fill 17. Degeneracy of a projected correction on kinetic energy}
+
+\begin{lemma}[Construction identity]
+\label{lem:degeneracy}
+Let \(\Pi_u\) be the \(L^2\) projection orthogonal to
+\(\operatorname{span}\{u\}\) on the divergence-free subspace
+(with the convention \(\Pi_u=0\) when \(u\equiv 0\)). Then
+\(\Pi_u u=0\). Consequently any bilinear correction of the schematic
+form
+\[
+B(F,G)
+=
+-\ka
+\int
+\abs{\om}^2
+\inner{\Pi_u\tfrac{\delta F}{\delta\om}}{\Pi_u\tfrac{\delta G}{\delta\om}}\,d\lambda
+\]
+satisfies \(B(F,H)=0\) whenever \(\delta H/\delta\om\) is the
+Biot--Savart pairing of \(u\). This identity is compatible with
+exact reproduction of the Navier--Stokes vector field. It is
+\emph{not} compatible with a claim that the same \(B\) contributes
+a nonzero \(-M^2\) term to \(\frac{d}{dt}M\) along that vector field.
+\end{lemma}
+
+\begin{proof}
+\(\Pi_u u=0\) is the definition of the projection. Substituting
+\(\delta H/\delta\om\sim u\) (Fill~18 of the geometric ledger,
+here the pairing identification) yields \(B(F,H)=0\). If
+\(\{F,H\}_{\mathrm{tether}}=\{F,H\}_{\mathrm{classical}}\), the
+correction is invisible in every evolution generated by \(H\).
+A simultaneous claim that the correction produces quadratic
+feedback on \(M\) contradicts this identity. Both claims are
+recorded; only the first is an identity of the construction.
+\end{proof}
+
+\subsection*{Fill 18. Parabolic bootstrap after an integrable vorticity bound}
+
+\begin{lemma}[Smoothness upgrade]
+\label{lem:parab}
+If a classical solution satisfies
+\(\int_0^{T}M(t)\,dt<\infty\) for every finite \(T\), then
+\(u\in C^\infty(\T^3\times[0,\infty))\).
+\end{lemma}
+
+\begin{proof}
+Fill~4 gives \(T_*=\infty\) and Fill~5 keeps \(\norm{u(t)}_{H^s}\)
+bounded on compact time intervals. The mild form
+\[
+u(t)=e^{\nu t\Delta}u_0
+-\int_0^t e^{\nu(t-\tau)\Delta}\Pi\bigl[(u\cdot\nabla)u(\tau)\bigr]\,d\tau
+\]
+and standard heat-kernel estimates on \(\T^3\) raise the Sobolev
+index by a positive amount on each compact interval. Iteration
+produces \(C^\infty\).
+\end{proof}
+
+\subsection*{Fill 19. Mollification on a classical interval}
+
+\begin{lemma}[Mollifier limit]
+\label{lem:mollifier}
+Let \(\eta_\eps\) be a standard radial approximate identity and
+\(\om_\eps=\eta_\eps*\om\). On any compact subinterval of a
+classical existence interval, \(\om_\eps\to\om\) in
+\(L^\infty\) and in every \(H^\sigma\), \(\sigma<s-1\), and
+\(\frac{d}{dt}\int\tfrac12\abs{\om_\eps}^2\to\frac{d}{dt}\int\tfrac12\abs{\om}^2\).
+\end{lemma}
+
+\begin{proof}
+A classical solution on \([0,T]\subset[0,T_*)\) is continuous with
+values in \(H^s\), \(s>5/2\), hence bounded in \(W^{1,\infty}\).
+Convolution against an approximate identity converges in
+\(L^\infty\) by uniform continuity on the compact manifold
+\(\T^3\). Time derivatives pass to the limit by the same bound
+because \(\partial_t\om\) is continuous with values in
+\(H^{s-2}\) on \([0,T]\). No bound on a putative blow-up time is
+used.
+\end{proof}
+
+\section{The three slots that remain open}
+
+\begin{remark}[H1 --- strain endpoint]
+Fills~7--10 identify the kernel and give
+\(\norm{S}_{L^p}\le C_p\norm{\om}_{L^p}\) for \(1<p<\infty\) together
+with \(\norm{S}_{\mathrm{BMO}}\le C\norm{\om}_{L^\infty}\). They do
+not give
+\[
+\norm{S(t)}_{L^\infty}
+\le
+C_*\bigl(\norm{u_0}_{H^s},\nu\bigr)\,\norm{\om(t)}_{X}
+\]
+for a space \(X\) that embeds into the Beale--Kato--Majda integral.
+The formal line
+\[
+\abs{\om\cdot S\om}
+\le
+\tfrac32\, M^2\,\abs{\om}^2
+\]
+is false as a homogeneity and false as an \(L^\infty\) theorem.
+This slot is open.
+\end{remark}
+
+\begin{remark}[H2 --- non-circular majorant]
+Fill~16 produces a global barrier for a scalar ODE whose coefficients
+are given numbers. A comparison
+\(\dot S_\eps\le C_{\mathrm{abs}}S_\eps^2-\ka''S_\eps^3\) whose
+numbers \(C_{\mathrm{abs}},\ka''\) depend only on
+\(\norm{u_0}_{H^s}\) and \(\nu\), and not on \(\sup_{t<T}M(t)\),
+requires H1 (or a substitute space \(X\)) as input. This slot is
+open.
+\end{remark}
+
+\begin{remark}[H3 --- operational status of the tether]
+Fill~17 shows that a correction degenerate on \(H\) cannot appear in
+\(\frac{d}{dt}M\) along the exact Navier--Stokes vector field. Either
+the quartic Lyapunov weight is an independent analytic device, in
+which case geometric claims about a tethered bracket are removed
+from the regularity theorem, or a different, non-degenerate pairing
+is used, in which case the evolution is no longer Navier--Stokes.
+A mixed reading is not permitted. This slot is a dichotomy, not a
+derivation.
+\end{remark}
+
+\section{Official proposed theorem of this deposit}
+
+\begin{theorem}[Conditional regularity criterion]
+\label{thm:official}
+Let \(s>5/2\) and let \(u_0\in H^s(\T^3;\R^3)\) satisfy
+\(\Div u_0=0\). Let \(u\) be the Kato solution of incompressible
+Navier--Stokes on its maximal classical interval \([0,T_*)\).
+Assume there exist a Banach space \(X(\T^3)\) and a constant
+\(C_*=C_*(\norm{u_0}_{H^s},\nu)\) such that
+\[
+\norm{S(t)}_{L^\infty}
+\le
+C_*\,\norm{\om(t)}_{X}
+\qquad
+\text{for all }t\in[0,T_*),
+\]
+and such that finiteness of \(\int_0^{T_*}\norm{\om(t)}_{X}\,dt\)
+implies finiteness of \(\int_0^{T_*}M(t)\,dt\).
+Assume moreover that the Lyapunov density
+\[
+s_\eps
+=
+\tfrac12\abs{\om_\eps}^2
++\tfrac38\abs{\om_\eps}^4\ph_\eps
+\]
+obeys a differential inequality whose coefficients depend only on
+\(\norm{u_0}_{H^s}\) and \(\nu\).
+Then \(\int_0^{T_*}M(t)\,dt<\infty\), hence \(T_*=\infty\) by
+Lemma~\ref{lem:bkm}, and \(u\) is globally smooth by
+Lemma~\ref{lem:parab}.
+\end{theorem}
+
+\begin{proof}
+Grant the two assumptions. Fill~11 converts a stretching contribution
+controlled by \(\norm{S}_\infty\) into a quartic Young pair at
+\(\varepsilon=3/8\). Fills~12 and~13 cancel transport and produce a
+nonpositive viscous term. Fill~16 barriers the resulting scalar
+inequality. The barrier bounds \(M\) on compact intervals
+independently of any a~priori use of \(\sup M\). Fill~4 upgrades
+the resulting integrable bound to \(T_*=\infty\). Fill~18 upgrades
+to \(C^\infty\). Every arrow that does not cite a numbered fill
+above is one of H1 or H2.
+\end{proof}
+
+\section{Status table}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}clp{0.52\textwidth}@{}}
+\toprule
+\# & Status & Item \\
+\midrule
+1 & filled & vorticity transport \\
+2 & filled & energy equality \\
+3 & filled (cited) & Kato local existence \\
+4 & filled (cited) & Beale--Kato--Majda \\
+5 & filled (cited) & log-Sobolev / bootstrap upgrade \\
+6 & filled & \(\ka=(3/8\pi)\cdot 4\pi=3/2\neq 1\) \\
+7 & filled & strain representation~\eqref{eq:Srep} \\
+8 & filled & \(A(\theta,\om)\), \(\operatorname{tr} A=0\),
+\(\norm{A}_{\mathrm{op}}\le 2\abs{\theta\times\om}\) \\
+9 & filled & spherical mean zero \\
+10 & filled (cited CZ) & \(L^p\) and \(\mathrm{BMO}\) mapping \\
+11 & filled as algebra & Young at \(\varepsilon=3/8\), \(\ka'=9/8\) \\
+12 & filled & transport cancellation \\
+13 & filled & viscous sign \\
+14 & filled & H\"older on \(\T^3\) \\
+15 & filled & Leray pressure \\
+16 & filled as ODE & Riccati barrier, coefficients granted \\
+17 & filled as identity & \(\Pi_u u=0\), tension with \(-M^2\) recorded \\
+18 & filled (cited) & parabolic bootstrap \\
+19 & filled & mollifier limit on classical intervals \\
+\midrule
+H1 & \textbf{open} & \(L^\infty\) strain endpoint \\
+H2 & \textbf{open} & majorant constants from \((u_0,\nu)\) only \\
+H3 & \textbf{open} & tether essential versus ornamental \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{References}
+
+\begin{enumerate}[leftmargin=1.6em]
+\item J.~T. Beale, T.~Kato, A.~J. Majda,
+\emph{Remarks on the breakdown of smooth solutions for the 3-D Euler
+equations}, Comm.\ Math.\ Phys.\ 94 (1984), 61--66.
+\item P.~Constantin, C.~Fefferman,
+\emph{Scaling exponents in fluid turbulence},
+Nonlinearity 7 (1994), 41--57.
+\item C.~L. Fefferman,
+\emph{Existence and smoothness of the Navier--Stokes equations},
+Clay Mathematics Institute official problem description, 2000.
+\item T.~Kato,
+\emph{Nonstationary flows of viscous and ideal fluids in \(\R^3\)},
+J.\ Funct.\ Anal.\ 9 (1972), 296--305.
+\item A.~J. Majda, A.~L. Bertozzi,
+\emph{Vorticity and Incompressible Flow},
+Cambridge University Press, 2002.
+\item E.~M. Stein,
+\emph{Singular Integrals and Differentiability Properties of
+Functions}, Princeton University Press, 1970.
+\item E.~M. Stein,
+\emph{Harmonic Analysis}, Princeton University Press, 1993.
+\end{enumerate}
+
+\end{document}

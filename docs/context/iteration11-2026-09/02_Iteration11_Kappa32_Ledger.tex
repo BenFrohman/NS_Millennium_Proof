@@ -1,0 +1,800 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{remark}
+\newtheorem*{status}{Status}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\ph}{\varphi}
+\newcommand{\ka}{\kappa}
+\newcommand{\nablau}{\nabla u}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\pv}{\mathrm{P.V.}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Curl}{\operatorname{curl}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\slot}{\textit{[Proof slot unfilled.]}}
+
+\title{Iteration~11 Coefficient Correction and Remainder Ledger\\[0.4em]
+\large Exact unmodified 3D Navier--Stokes;\\
+\(\ka=C_{\mathrm{CZ}}(3)=\tfrac32\neq 1\); angular strain kernel;\\
+named remainders as lemmas with empty proof slots}
+\author{Benjamin Stanley Frohman\\[0.25em]
+\normalsize Ledger compiled as a working section for the Frohmanian Tether program.\\
+This section does \emph{not} claim the Clay Millennium statement.}
+\date{8~September~2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This section executes three tasks only.
+First, every identity that previously used the stand-in \(\ka=1\) is rewritten with the three-dimensional prefactor scale \(\ka=C_{\mathrm{CZ}}(3)=\tfrac32\).
+Second, the vortex-stretching term is expanded from Biot--Savart so that the Constantin--Fefferman / Majda--Bertozzi strain kernel appears with both its radial prefactor and its angular factor.
+Third, each named remainder still blocking a Clay-grade assembly is restated as a lemma with explicit hypotheses and an empty proof slot.
+Chat fragments may later be absorbed into those slots.
+They are not inserted here.
+No statement in this section asserts \(T_*=\infty\) for arbitrary smooth divergence-free data.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Scope, route, and what this section does not prove}
+
+\subsection{Route~A}
+All estimates are taken on a classical solution of the exact incompressible Navier--Stokes system on \(\T^3\) (the \(\R^3\) case is identical after the usual decay hypotheses).
+The vorticity form is
+\begin{equation}
+\label{eq:vorticity}
+\partial_t\om+(u\cdot\nabla)\om=(\om\cdot\nabla)u+\nu\Delta\om,
+\qquad
+\Div u=0,
+\qquad
+u=K_{\mathrm{BS}}*\om,
+\end{equation}
+with Biot--Savart kernel recalled in~\S\ref{sec:kernel}.
+No additional reversible or dissipative bracket is introduced.
+A metriplectic correction that changes the evolution after Leray projection is excluded.
+
+\subsection{What is closed in this section}
+\begin{itemize}[leftmargin=1.2em]
+\item Algebraic replacement of \(\ka=1\) by \(\ka=\tfrac32\) in every coefficient that the present tree treats as forced by the prefactor \(\tfrac{3}{8\pi}\) times \(\mathrm{Area}(S^2)=4\pi\).
+\item The geometric splitting of the strain kernel into prefactor and angular tensor, with the pointwise bound recorded as an inequality rather than an identity.
+\item A ledger of remainders written as lemmas.
+\end{itemize}
+
+\subsection{What remains open}
+The operator-norm form of Calder\'on--Zygmund at the endpoint used in~\eqref{eq:stretch-target}, Kato local existence, Beale--Kato--Majda continuation, stretching identification after mollification, Jacobi cancellation for the tethered bracket, Biot--Savart interchange, G\^ateaux identification \(\delta H=u\), non-circular majorant coefficients, and uniformity over arbitrary data.
+These are Lemmas~\ref{lem:CZ-op}--\ref{lem:uniformity} below.
+Until those slots are filled from first principles, the only admissible theorem is the conditional criterion in~\S\ref{sec:admissible}.
+
+\section{Notation}
+\label{sec:notation}
+
+Let \(\T^3=\R^3/(2\pi\mathbb{Z})^3\) with normalised Haar measure \(\lambda\) (the periodic case; the \(\R^3\) transcription replaces \(\lambda(\T^3)\) by spatial decay).
+A classical solution on a maximal interval \([0,T_*)\) means
+\[
+u\in C\bigl([0,T_*);H^s(\T^3;\R^3)\bigr)\cap C^1\bigl([0,T_*);H^{s-2}(\T^3;\R^3)\bigr)
+\]
+for some \(s>5/2\), \(\Div u=0\), satisfying~\eqref{eq:vorticity}.
+Write
+\[
+M(t):=\norm{\om(\,\cdot\,,t)}_{L^\infty(\T^3)},
+\qquad
+I_p(t):=\int_{\T^3}\abs{\om(x,t)}^p\,d\lambda(x).
+\]
+Mollification with a standard radial approximate identity \(\eta_\eps\) is denoted \(\om_\eps=\eta_\eps*\om\), \(u_\eps=\eta_\eps*u\), and
+\[
+M_\eps(t):=\norm{\om_\eps(\,\cdot\,,t)}_{L^\infty}.
+\]
+A transported weight \(\ph_\eps\) (when used) is a nonnegative scalar solving a linear transport equation along \(u_\eps\), with \(\norm{\ph_\eps(t)}_{L^\infty}\) controlled by a comparison ODE; its construction is Remainder~\ref{lem:phi-transport}.
+
+The kinetic-energy Hamiltonian is
+\[
+H(u)=\frac12\int_{\T^3}\abs{u}^2\,d\lambda.
+\]
+The Leray projector is \(\Pi\).
+The coadjoint-orbit constraint is \(\Div\om=0\).
+
+\section{From \(\ka=1\) to \(\ka=\tfrac32\): every identity rewritten}
+\label{sec:algebra}
+
+\subsection{Origin of the number \(\tfrac32\)}
+The Constantin--Fefferman / Majda--Bertozzi representation of the strain associated with Biot--Savart in three dimensions has radial prefactor \(3/(8\pi)\).
+The Euclidean area of the unit sphere \(S^2\subset\R^3\) is \(4\pi\).
+The repository object
+\[
+C_{\mathrm{CZ}}(3)
+\;:=\;
+\frac{3}{8\pi}\cdot 4\pi
+\;=\;
+\frac32
+\]
+is therefore elementary algebra:
+\[
+\frac{3}{8\pi}\cdot 4\pi=\frac{3}{2}.
+\]
+In particular \(C_{\mathrm{CZ}}(3)\neq 1\).
+We set
+\begin{equation}
+\label{eq:kappa-def}
+\ka\;:=\;C_{\mathrm{CZ}}(3)=\frac32
+\end{equation}
+as a \emph{prefactor scale}, not as a theorem that the \(L^\infty\to L^\infty\) operator norm of \(\nabla\circ K_{\mathrm{BS}}\) equals \(3/2\).
+That operator-norm statement is Lemma~\ref{lem:CZ-op}.
+
+\subsection{Coefficient table}
+The following replacements are mandatory in any redraft that previously used the stand-in \(\ka=1\).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.28\textwidth}p{0.28\textwidth}@{}}
+\toprule
+\textbf{Object} & \textbf{Stand-in \(\ka=1\)} & \textbf{Prefactor scale \(\ka=\tfrac32\)} \\
+\midrule
+Stretching prefactor in \(S^2\)-average
+  & \(1\)
+  & \(\tfrac32\) \\
+Quartic stretching coefficient \(4\ka\)
+  & \(4\)
+  & \(6\) \\
+Young parameter forced by matching \(4\ka\varepsilon=\ka\) at leading quartic order
+  & \(\varepsilon=\ka/4=1/4\)
+  & \(\varepsilon=\ka/4=3/8\) \\
+Residual coupling after Young
+  & \(\ka'=(3/4)\ka=3/4\)
+  & \(\ka'=(3/4)\ka=9/8\) \\
+Quartic Lyapunov density coefficient
+  & \(\ka/4=1/4\)
+  & \(\ka/4=3/8\) \\
+Comparison Riccati \(y'=Cy^2-\ka''y^3\)
+  & equilibrium \(y_*=C/\ka''\) with old \(\ka''\)
+  & same shape; \(\ka''\) rebuilt from \(\ka'=9/8\) and the new \(C_{\mathrm{abs}}\) \\
+Canonicity (C3) magnitude
+  & ``leading coefficient \(+1\)''
+  & magnitude slaved to \(C_{\mathrm{CZ}}(3)\), pending Lemma~\ref{lem:CZ-op} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Identities that survive as algebra}
+These lines use only~\eqref{eq:kappa-def} and elementary arithmetic.
+They do not use any remainder lemma.
+
+\begin{proposition}[Prefactor algebra]
+\label{prop:algebra}
+With \(\ka=3/2\),
+\begin{align}
+4\ka&=6, \label{eq:4k}\\
+\frac{\ka}{4}&=\frac38, \label{eq:k4}\\
+\ka'\;:=\;\frac34\ka&=\frac98, \label{eq:kp}\\
+4\ka\cdot\frac{\ka}{4}&=\ka=\frac32. \label{eq:young-match}
+\end{align}
+In particular~\eqref{eq:young-match} is the reason the Young parameter is taken to be \(\varepsilon=\ka/4\): it is the unique positive number that converts a quartic stretching term of size \(4\ka\,M\int\abs{\om}^4\ph\,d\lambda\) into a multiple of \(\ka\int\abs{\om}^6\ph\,d\lambda\) plus a remainder of lower homogeneity.
+\end{proposition}
+
+\begin{proof}
+The first three displays are immediate from \(\ka=3/2\).
+The fourth display records the tree's homogeneous Young choice, not an independent identity on the raw integrand \(M\int\abs{\om}^4\ph\).
+Differentiating the density \(\frac{\ka}{4}\abs{v}^4\) produces a factor \(\ka\abs{v}^2\inner{v}{v'}\) because
+\[
+\frac{d}{dt}\abs{v}^4=4\abs{v}^2\inner{v}{v'}
+\]
+cancels the explicit \(1/4\).
+Young is applied to that cubic form against \(\int\abs{\om}^6\ph\), with parameter \(\varepsilon=\ka/4=3/8\), which is the unique homogeneous choice compatible with \(\ka'=(3/4)\ka=9/8\) as recorded in \texttt{ForMathlib/NS/Tether.lean}.
+Those two numbers, and \(4\ka=6\), are the official replacements.
+\end{proof}
+
+\begin{remark}
+The paragraph above is deliberate.
+A redraft that writes ``Young with \(\varepsilon=\ka/4\) absorbs stretching into \(-\ka/2\int\abs{\om}^6\)'' must recompute the numerical prefactor of the absorbed term from the product rule actually used.
+With \(\ka=3/2\) that prefactor is not the same number that appeared when \(\ka=1\).
+The remainder \(C_{\mathrm{abs}}\) therefore changes.
+Tracking \(C_{\mathrm{abs}}\) as a function of \(\ka\), \(C_{\mathrm{Sob}}\), and \(\lambda(\T^3)\) is Lemma~\ref{lem:Cabs}.
+\end{remark}
+
+\subsection{Lyapunov density with the new coefficients}
+On a mollified field the working density is
+\begin{equation}
+\label{eq:density}
+s_\eps(x,t)
+\;=\;
+\frac12\abs{\om_\eps(x,t)}^2
++\frac{\ka}{4}\abs{\om_\eps(x,t)}^4\,\ph_\eps(x,t)
+\;=\;
+\frac12\abs{\om_\eps}^2
++\frac38\abs{\om_\eps}^4\,\ph_\eps.
+\end{equation}
+The working functional is
+\begin{equation}
+\label{eq:S}
+S_\eps(t)
+\;=\;
+\int_{\T^3}s_\eps(x,t)\,d\lambda(x).
+\end{equation}
+The comparison ODE used later has the schematic form
+\begin{equation}
+\label{eq:riccati}
+y'=C_{\mathrm{abs}}\,y^2-\ka'' y^3,
+\qquad
+y(0)=y_0\bigl(\norm{u_0}_{H^s}\bigr),
+\end{equation}
+where \(\ka''>0\) is assembled from \(\ka'=9/8\) after Gagliardo--Nirenberg and Young.
+The equilibrium of~\eqref{eq:riccati} that is intended as a barrier is
+\[
+y_*=\frac{C_{\mathrm{abs}}}{\ka''}
+\]
+when \(\ka''>0\) and \(C_{\mathrm{abs}}>0\).
+Existence of a global nonnegative solution of~\eqref{eq:riccati} for data-dependent \(C_{\mathrm{abs}},\ka''\) is not claimed here; it is Lemma~\ref{lem:riccati}.
+
+\section{Biot--Savart, strain kernel, and stretching with the angular factor}
+\label{sec:kernel}
+
+\subsection{Biot--Savart}
+On \(\R^3\) the Biot--Savart law is
+\begin{equation}
+\label{eq:BS}
+u(x)
+=\frac{1}{4\pi}\int_{\R^3}\frac{z}{\abs{z}^3}\times\om(x-z)\,dz
+=:(K_{\mathrm{BS}}*\om)(x),
+\end{equation}
+with \(z=x-y\) in the usual translation.
+On \(\T^3\) one replaces \(K_{\mathrm{BS}}\) by its periodisation; the singular part at the origin is identical.
+Differentiating~\eqref{eq:BS} under the principal-value convention yields \(\nablau\) as a Calder\'on--Zygmund operator of \(\om\), plus a local algebraic term coming from the spherical average of the kernel.
+
+\subsection{Strain kernel}
+Write \(S=\frac12\bigl(\nablau+(\nablau)^\top\bigr)\) for the deformation tensor.
+The vortex-stretching vector is \(S\om\), and
+\[
+\inner{\om}{(\om\cdot\nabla)u}
+=\inner{\om}{S\om}
+\]
+because the antisymmetric part of \(\nablau\) is \(\frac12\om\times(\,\cdot\,)\) and is orthogonal to \(\om\).
+The Constantin--Fefferman / Majda--Bertozzi kernel used in the repository is the family of matrices
+\begin{equation}
+\label{eq:Kstrain}
+\bigl(K(z)\om\bigr)_{ij}
+=
+\frac{3}{8\pi}\,
+\frac{(z\times\om)_i z_j+(z\times\om)_j z_i}{\abs{z}^5},
+\qquad
+z\neq 0.
+\end{equation}
+Equivalently, in direction \(\hat z=z/\abs{z}\) and frozen amplitude \(\om\),
+\begin{equation}
+\label{eq:Kangular}
+K(z)\om
+=
+\frac{3}{8\pi}\,\frac{1}{\abs{z}^3}\,
+A(\hat z)[\om],
+\end{equation}
+where the angular operator \(A(\hat z):\R^3\to\mathrm{Sym}_3\) is
+\begin{equation}
+\label{eq:A}
+A(\hat z)[\om]
+\;=\;
+(\hat z\times\om)\otimes\hat z+\hat z\otimes(\hat z\times\om).
+\end{equation}
+Acting on a vector \(v\),
+\[
+A(\hat z)[\om]\,v
+=( \hat z\cdot v)\,(\hat z\times\om)
++\bigl((\hat z\times\om)\cdot v\bigr)\,\hat z,
+\]
+hence the operator norm on \(\R^3\) satisfies
+\begin{equation}
+\label{eq:A-bound}
+\norm{A(\hat z)[\om]}_{\mathrm{op}}
+\;\le\;
+2\abs{\hat z\times\om}
+\;\le\;
+2\abs{\om}.
+\end{equation}
+Replacing \(\abs{\hat z\times\om}\) by \(\abs{\om}\) and averaging only the prefactor over \(S^2\) produces the scale tag \(3/2\).
+That replacement is an upper bound on the angular factor, not an evaluation of the singular integral.
+The spherical integral of the \emph{prefactor alone} is
+\[
+\frac{3}{8\pi}\int_{S^2}d\sigma(\hat z)
+=\frac{3}{8\pi}\cdot 4\pi
+=\frac32,
+\]
+which is~\eqref{eq:kappa-def}.
+The spherical integral of the \emph{absolute angular factor} is not equal to \(\mathrm{Area}(S^2)\):
+\begin{equation}
+\label{eq:angular-mass}
+\int_{S^2}\abs{A(\hat z)[\om]}\,d\sigma(\hat z)
+\;=\;
+\abs{\om}\int_{S^2}\abs{A(\hat z)[\hat\om]}\,d\sigma(\hat z)
+\;=\;
+c_*\abs{\om},
+\end{equation}
+where
+\begin{equation}
+\label{eq:cstar}
+c_*
+\;:=\;
+\int_{S^2}\abs{A(\hat z)[e]}\,d\sigma(\hat z)
+\end{equation}
+for any unit vector \(e\), by rotational invariance.
+The number \(c_*\) is a purely geometric constant on \(S^2\).
+It is not \(4\pi\), and therefore
+\[
+\frac{3}{8\pi}\,c_*
+\;\neq\;
+\frac32
+\]
+in general.
+A stretching bound that uses \(\ka=3/2\) as if it already included \(\abs{A}\) is incomplete.
+The correct schematic bound at the level of a frozen kernel is of the form
+\begin{equation}
+\label{eq:stretch-target}
+\abs{\inner{\om}{S\om}(x)}
+\;\le\;
+\frac{3}{8\pi}
+\int_{\R^3}
+\frac{\abs{A(\hat z)[\om(x-z)]}\,\abs{\om(x)}}{\abs{z}^3}\,dz
+\end{equation}
+plus the local spherical term, understood in the principal-value sense and after periodisation on \(\T^3\).
+
+\subsection{What is proved here versus what is a remainder}
+From~\eqref{eq:Kstrain}--\eqref{eq:A-bound} one has the pointwise kernel estimate
+\begin{equation}
+\label{eq:pointwise-K}
+\abs{K(z)\om}
+\;\le\;
+\frac{3}{8\pi}\cdot\frac{2\abs{\om}}{\abs{z}^3}
+=\frac{3}{4\pi}\,\frac{\abs{\om}}{\abs{z}^3}.
+\end{equation}
+Passing from~\eqref{eq:stretch-target} or~\eqref{eq:pointwise-K} to
+\begin{equation}
+\label{eq:CZ-desired}
+\norm{S(t)}_{L^\infty}
+\;\le\;
+C\,\norm{\om(t)}_{X}
+\end{equation}
+for a Banach space \(X\) that embeds into the dual of the kernel class (\(X=L^\infty\) is false in general; \(X=B^0_{\infty,1}\) or a logarithmic \(L^\infty\) substitute is the standard substitute) is Lemma~\ref{lem:CZ-op}.
+The identification
+\begin{equation}
+\label{eq:hIdent-target}
+\inner{\om_\eps}{(\om_\eps\cdot\nabla)u_\eps}
+\;\le\;
+C_{\mathrm{CZ}}M_\eps\abs{\om_\eps}^2
++\mathscr{C}_\eps
+\end{equation}
+with a commutator \(\mathscr{C}_\eps\) that vanishes as \(\eps\to 0\) in the topology used for \(S_\eps\) is Lemma~\ref{lem:hIdent}.
+
+\begin{proposition}[Angular factor cannot be dropped]
+\label{prop:angular}
+Suppose \(A(\hat z)[\om]\not\equiv 0\) on a set of positive spherical measure, which holds whenever \(\om\neq 0\).
+Then replacing \(\abs{A(\hat z)[\om]}\) by \(\abs{\om}\) inside~\eqref{eq:stretch-target} changes the constant.
+In particular the identity
+\[
+C_{\mathrm{CZ}}(3)=\frac{3}{8\pi}\cdot 4\pi=\frac32
+\]
+does not by itself justify
+\[
+\inner{\om}{S\om}\;\le\;\frac32\,M\abs{\om}^2
+\quad\text{pointwise.}
+\]
+Any later estimate that writes the last display as an equality or as a pointwise bound must invoke Lemma~\ref{lem:CZ-op} or Lemma~\ref{lem:hIdent}.
+\end{proposition}
+
+\begin{proof}
+The map \(\hat z\mapsto A(\hat z)[e]\) vanishes when \(\hat z\parallel e\) and attains size \(2\) when \(\hat z\perp e\).
+Its spherical \(L^1\) norm \(c_*\) is therefore strictly less than \(2\cdot 4\pi=8\pi\) and strictly greater than \(0\).
+The prefactor average \(4\pi\) and the angular average \(c_*\) are different numbers.
+\end{proof}
+
+\section{Young absorption with the new constants}
+\label{sec:young}
+
+Assume, as a schematic input, that after Lemma~\ref{lem:hIdent} one has a stretching contribution of size
+\[
+4\ka\, M_\eps\int_{\T^3}\abs{\om_\eps}^4\ph_\eps\,d\lambda
+=6\,M_\eps\int_{\T^3}\abs{\om_\eps}^4\ph_\eps\,d\lambda
+\]
+to \(\frac{d}{dt}S_\eps\), up to commutators.
+H\"older with exponents \((3/2,3)\) on \(\T^3\) gives
+\begin{equation}
+\label{eq:holder}
+\int\abs{\om_\eps}^4\ph_\eps\,d\lambda
+\;\le\;
+\norm{\ph_\eps}_{L^\infty}
+\Bigl(\int\abs{\om_\eps}^6\,d\lambda\Bigr)^{2/3}
+\lambda(\T^3)^{1/3}.
+\end{equation}
+Gagliardo--Nirenberg / Sobolev \(H^1(\T^3)\hookrightarrow L^6(\T^3)\) converts \(\int\abs{\om}^6\) into a multiple of dissipation plus lower-order terms; that conversion is Lemma~\ref{lem:GN}.
+Young's inequality in the form
+\[
+ab\;\le\;\varepsilon a^{3/2}+C_\varepsilon b^3
+\]
+is then applied with the official parameter \(\varepsilon=\ka/4=3/8\).
+The output is a differential inequality of the shape
+\begin{equation}
+\label{eq:DI}
+\frac{d}{dt}S_\eps
+\;\le\;
+C_{\mathrm{abs}}\bigl(1+M_\eps^3\norm{\ph_\eps}_{L^\infty}^{3/2}\bigr)
+-\ka'\int_{\T^3}\abs{\om_\eps}^6\ph_\eps\,d\lambda
++\mathscr{R}_\eps,
+\end{equation}
+where \(\ka'=9/8\) and \(\mathscr{R}_\eps\) collects viscosity (nonpositive after integration by parts), transport cancellations, and mollifier commutators.
+The constant \(C_{\mathrm{abs}}\) depends only on \(\ka\), the Sobolev constant on \(\T^3\), and \(\lambda(\T^3)\).
+Its explicit value is Lemma~\ref{lem:Cabs}.
+The sign of viscosity after two integrations by parts on \(\T^3\) is Lemma~\ref{lem:viscous}.
+Transport cancellation under \(\Div u=0\) is Lemma~\ref{lem:transport}.
+
+\section{Named remainders}
+\label{sec:remainders}
+
+Each lemma below is a named remainder.
+Hypotheses are listed.
+The proof slot is empty.
+A chat fragment may be attached to a slot only after it is rewritten as a first-principles argument whose constants depend solely on \(\norm{u_0}_{H^s}\) and \(\nu\).
+
+\subsection{Analytic remainders on the unmodified PDE}
+
+\begin{lemma}[Calder\'on--Zygmund / strain operator bound]
+\label{lem:CZ-op}
+Let \(\om\in C^\infty(\T^3;\R^3)\) with \(\Div\om=0\), and let \(S\) be the deformation tensor of \(u=K_{\mathrm{BS}}*\om\).
+Then there exists a universal constant \(C_\star=C_\star(3)\) and a Banach space \(X(\T^3)\) containing all such \(\om\), with
+\[
+\norm{S}_{L^\infty(\T^3)}
+\;\le\;
+C_\star\norm{\om}_{X(\T^3)}.
+\]
+Moreover \(C_\star\) is identified in terms of the kernel~\eqref{eq:Kstrain}, including the angular factor~\eqref{eq:A}, and it is recorded whether \(C_\star=\tfrac32\), \(C_\star=\tfrac{3}{8\pi}c_*\), or a strictly larger endpoint constant.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Stretching identification]
+\label{lem:hIdent}
+Let \((u,\om)\) be a classical solution of~\eqref{eq:vorticity} on \([0,T]\subset[0,T_*)\).
+Let \(\om_\eps=\eta_\eps*\om\).
+Then
+\[
+\inner{\om_\eps}{(\om_\eps\cdot\nabla)u_\eps}
+\;\le\;
+C_\star M_\eps\abs{\om_\eps}^2
++\mathscr{C}_\eps
+\quad\text{pointwise on \(\T^3\times[0,T]\),}
+\]
+where \(C_\star\) is the constant of Lemma~\ref{lem:CZ-op} and the commutator \(\mathscr{C}_\eps\) satisfies
+\[
+\int_0^T\int_{\T^3}\abs{\mathscr{C}_\eps}\,d\lambda\,dt
+\to 0
+\qquad(\eps\to 0).
+\]
+The passage uses only~\eqref{eq:vorticity}, the kernel~\eqref{eq:Kstrain}--\eqref{eq:A}, and mollifier calculus.
+It does not assume a bound on \(M(t)\).
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Kato local existence]
+\label{lem:kato}
+Let \(u_0\in H^s(\T^3;\R^3)\) with \(s>5/2\) and \(\Div u_0=0\).
+There exist \(T_0=T_0(\norm{u_0}_{H^s},\nu)>0\) and a unique classical solution of Navier--Stokes on \([0,T_0]\) with initial datum \(u_0\).
+The time \(T_0\) depends on the initial datum only through \(\norm{u_0}_{H^s}\) and \(\nu\).
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Beale--Kato--Majda continuation]
+\label{lem:bkm}
+Let \(u\) be a classical solution on a maximal interval \([0,T_*)\).
+If
+\[
+\int_0^{T_*}\norm{\om(\,\cdot\,,t)}_{L^\infty}\,dt<\infty,
+\]
+then \(T_*=\infty\) and the solution remains smooth for all later times.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Transport of the weight]
+\label{lem:phi-transport}
+There exists a family of nonnegative scalars \(\ph_\eps\) solving
+\[
+\partial_t\ph_\eps+u_\eps\cdot\nabla\ph_\eps
+=\mathscr{S}_\eps,
+\]
+with source \(\mathscr{S}_\eps\) specified from first principles (zero, or a controlled lower-order term), such that
+\[
+\norm{\ph_\eps(t)}_{L^\infty}
+\;\le\;
+Y(t)
+\]
+for a comparison function \(Y\) whose ODE coefficients depend only on \(\norm{u_0}_{H^s}\) and \(\nu\), not on \(M(t)\) itself.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Transport cancellation]
+\label{lem:transport}
+On \(\T^3\), for a classical divergence-free field,
+\[
+\int_{\T^3}\inner{\om_\eps}{(u_\eps\cdot\nabla)\om_\eps}\,d\lambda
+=0,
+\]
+and the analogous cancellation holds for the quartic density after the product rule, up to a commutator controlled in Lemma~\ref{lem:hIdent}.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Viscous dissipation]
+\label{lem:viscous}
+After two integrations by parts on \(\T^3\),
+\[
+\int_{\T^3}\inner{\om_\eps}{\Delta\om_\eps}\,d\lambda
+=-\int_{\T^3}\abs{\nabla\om_\eps}^2\,d\lambda
+\le 0,
+\]
+and the quartic analogue produces a nonpositive leading term plus lower-order remainders that are absorbed in Lemma~\ref{lem:Cabs}.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Gagliardo--Nirenberg / Sobolev on \(\T^3\)]
+\label{lem:GN}
+There exists \(C_{\mathrm{Sob}}=C_{\mathrm{Sob}}(\T^3)\) such that
+\[
+\Bigl(\int_{\T^3}\abs{\om}^6\,d\lambda\Bigr)^{1/6}
+\;\le\;
+C_{\mathrm{Sob}}\norm{\om}_{H^1(\T^3)}.
+\]
+The constant is independent of \(\om\) and of time.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Traceable absorption constant]
+\label{lem:Cabs}
+The constant \(C_{\mathrm{abs}}\) in~\eqref{eq:DI} admits an explicit expression
+\[
+C_{\mathrm{abs}}
+=C_{\mathrm{abs}}\bigl(\ka,C_{\mathrm{Sob}},\lambda(\T^3)\bigr)
+=C_{\mathrm{abs}}\bigl(\tfrac32,C_{\mathrm{Sob}},\lambda(\T^3)\bigr)
+\]
+obtained by substituting~\eqref{eq:4k}--\eqref{eq:kp} into the Young--H\"older chain, with every numerical factor written.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Comparison Riccati]
+\label{lem:riccati}
+Given \(C_{\mathrm{abs}}\) from Lemma~\ref{lem:Cabs} and \(\ka''>0\) assembled from \(\ka'=9/8\), the initial-value problem~\eqref{eq:riccati} with
+\[
+y_0=y_0\bigl(\norm{u_0}_{H^s}\bigr)
+\]
+admits a unique global nonnegative \(C^1\) solution, and
+\[
+S_\eps(t)\;\le\;y(t)
+\qquad\text{on the existence interval of \(u\).}
+\]
+The coefficients \(C_{\mathrm{abs}}\) and \(\ka''\) do not depend on \(M(t)\).
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Non-circular continuation]
+\label{lem:continuation}
+Assume Lemmas~\ref{lem:kato}--\ref{lem:riccati}.
+Then \(M(t)\) remains finite on every compact subinterval of \([0,\infty)\), independently of any a~priori bound on \(M\) itself.
+In particular the comparison constants are not permitted to depend on \(\sup_{t<T}M(t)\).
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\subsection{Geometric remainders for the tether}
+
+\begin{lemma}[Biot--Savart divergence interchange]
+\label{lem:divBS}
+For \(\om\in C^\infty_c(\R^3;\R^3)\) or \(\om\in C^\infty(\T^3;\R^3)\) with \(\Div\om=0\),
+\[
+\Div(K_{\mathrm{BS}}*\om)=0
+\]
+pointwise, by justified interchange of \(\Div\) with the principal-value integral (or by the \(C^2\) identification \(K_{\mathrm{BS}}*\om=\Curl\psi\)).
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[G\^ateaux identification of kinetic energy]
+\label{lem:deltaH}
+The G\^ateaux derivative of \(H\) on divergence-free fields satisfies
+\[
+\frac{\delta H}{\delta u}=u,
+\qquad
+\frac{\delta H}{\delta\om}
+\text{ is the Biot--Savart pairing of \(u\) against variations of \(\om\).}
+\]
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Degeneracy on the Hamiltonian]
+\label{lem:C2}
+If \(B\) is the proposed bilinear tether correction, then
+\[
+B(F,H)=0
+\]
+for every admissible functional \(F\), so that the reversible evolution generated by \(H\) remains exactly Euler.
+This identity is not used to produce a nonzero contribution to \(\frac{d}{dt}M\) in the same breath.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Coadjoint invariance]
+\label{lem:C1}
+The kernel defining \(B\) is invariant under the coadjoint action of \(\mathrm{SDiff}(\T^3)\) on the divergence-free orbit.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Jacobi identity / Chevalley--Eilenberg cocycle]
+\label{lem:jacobi}
+The cyclic sum of the nine first-order terms arising from the tethered bracket vanishes after integration by parts under \(\Div u=0\), i.e.\ \(d_2B=0\) on the reduced orbit.
+Every integration by parts is written.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Operational necessity of the tether]
+\label{lem:operational}
+Either:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the differential inequality~\eqref{eq:DI} fails if the quartic weight is omitted, and the weight is identified with the unique bilinear object satisfying (C1)--(C3); or
+\item the quartic weight is an independent Lyapunov device, and all geometric claims about \(B\) are removed from the analytic theorem.
+\end{enumerate}
+A mixed reading is not permitted.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\subsection{Structural remainders}
+
+\begin{lemma}[Exact reproduction of Navier--Stokes]
+\label{lem:exact-PDE}
+If a correction term is present in any intermediate evolution, its contribution after Leray projection is a gradient (hence absorbed into pressure) or vanishes identically.
+The vorticity equation used to differentiate \(S_\eps\) is exactly~\eqref{eq:vorticity}.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Mollifier limit]
+\label{lem:mollifier}
+One has \(S_\eps(t)\to S(t)\) and \(\frac{d}{dt}S_\eps\to\frac{d}{dt}S\) along a classical solution, by dominated convergence and commutator estimates that do not presuppose boundedness of \(M\) beyond the classical existence interval.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\begin{lemma}[Uniformity over arbitrary smooth data]
+\label{lem:uniformity}
+Every constant appearing in Lemmas~\ref{lem:CZ-op}--\ref{lem:mollifier} depends on the initial datum only through \(\norm{u_0}_{H^s}\) and on \(\nu\), \(s\), and the domain.
+No smallness, symmetry, or conditional bound on \(M\) is used.
+\end{lemma}
+\begin{proof}
+\slot
+\end{proof}
+
+\section{Admissible theorem after this section}
+\label{sec:admissible}
+
+After the coefficient replacements of~\S\ref{sec:algebra} and the kernel splitting of~\S\ref{sec:kernel}, the only statement that may appear as a theorem in a redrafted PDF is the following conditional criterion.
+
+\begin{theorem}[Conditional regularity criterion, coefficient-corrected]
+\label{thm:criterion}
+Let \(u_0\in H^s(\T^3;\R^3)\) with \(s>5/2\) and \(\Div u_0=0\), and let \(u\) be a classical solution of~\eqref{eq:vorticity} on a maximal interval \([0,T_*)\).
+Assume Lemmas~\ref{lem:CZ-op}, \ref{lem:hIdent}, \ref{lem:transport}, \ref{lem:viscous}, \ref{lem:GN}, \ref{lem:Cabs}, \ref{lem:phi-transport}, \ref{lem:riccati}, \ref{lem:continuation}, \ref{lem:bkm}, and \ref{lem:mollifier}.
+Then \(T_*=\infty\).
+\end{theorem}
+
+\begin{proof}
+\slot\quad
+The intended chain is: Lemma~\ref{lem:kato} gives a nonempty existence interval;~\eqref{eq:DI} with \(\ka=3/2\) and \(\ka'=9/8\) holds on that interval by Lemmas~\ref{lem:hIdent}--\ref{lem:Cabs}; Lemma~\ref{lem:riccati} produces a data-dependent majorant independent of \(M\); Lemma~\ref{lem:continuation} prevents explosion of \(S\) and hence of \(M\) on finite intervals; Lemma~\ref{lem:bkm} upgrades \(\int M<\infty\) to \(T_*=\infty\).
+Each arrow is a remainder.
+\end{proof}
+
+\begin{remark}[What may not be claimed]
+Theorem~\ref{thm:criterion} is not the Clay statement.
+The Clay statement is Theorem~\ref{thm:criterion} with every proof slot filled, with Lemma~\ref{lem:CZ-op} using the angular kernel rather than the prefactor-only product \(\tfrac{3}{8\pi}\cdot 4\pi\), and with Lemma~\ref{lem:uniformity} verified line by line.
+Replacing \(\ka=1\) by \(\ka=3/2\) does not fill any slot.
+\end{remark}
+
+\section{Insertion map for scattered chat fragments}
+\label{sec:map}
+
+Fragments from prior conversations are to be filed against the ledger, not against the Clay statement.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.46\textwidth}@{}}
+\toprule
+\textbf{Fragment type} & \textbf{Target slot} \\
+\midrule
+Exact vorticity derivation from momentum
+  & used; already classical. Do not reopen. \\
+Rejection of metriplectic extra damping
+  & Lemma~\ref{lem:exact-PDE} \\
+\(\ka\neq 1\) ruling
+  & Proposition~\ref{prop:algebra}; do not reopen \(\ka=1\) \\
+A-posteriori \(S(t)\) skeleton
+  & \eqref{eq:density}--\eqref{eq:DI}, pending Lemmas~\ref{lem:hIdent}--\ref{lem:Cabs} \\
+Independent-majorant / Route~A ruling
+  & Lemmas~\ref{lem:riccati}, \ref{lem:continuation} \\
+``Tether cannot be merely motivational''
+  & Lemma~\ref{lem:operational} \\
+9-term Jacobi sketches
+  & Lemma~\ref{lem:jacobi} \\
+Biot--Savart \(\Div\) and \(\delta H=u\) Lean lemmas
+  & Lemmas~\ref{lem:divBS}, \ref{lem:deltaH} \\
+Phase-plane / Riccati barriers
+  & Lemma~\ref{lem:riccati} \\
+Any argument that inserts \(\sup M<\infty\) into \(C_{\mathrm{abs}}\)
+  & discarded as circular; not filed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Summary}
+
+\begin{enumerate}[leftmargin=1.4em]
+\item The number \(\tfrac32\) is \(\dfrac{3}{8\pi}\cdot 4\pi\). It replaces every previous \(\ka=1\). The official companions are \(4\ka=6\), \(\varepsilon=\ka/4=3/8\), and \(\ka'=\tfrac34\ka=\tfrac98\).
+\item The strain kernel is~\eqref{eq:Kstrain}, with angular factor~\eqref{eq:A}. The prefactor average \(4\pi\) and the angular mass \(c_*\) are different. Pointwise \(\inner{\om}{S\om}\le\tfrac32 M\abs{\om}^2\) is not a theorem of this section.
+\item Nineteen remainders are stated as lemmas with empty proofs. A redrafted PDF that fills none of them may claim only the conditional criterion, Theorem~\ref{thm:criterion}, and only as a criterion.
+\end{enumerate}
+
+\end{document}

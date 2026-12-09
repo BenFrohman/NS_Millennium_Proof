@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\ph}{\varphi}
+\newcommand{\ka}{\kappa}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Curl}{\operatorname{curl}}
+\newcommand{\missing}{\textit{The following piece is missing to meet Clay standards.}}
+
+\title{Official proposed theorem\\[0.35em]
+\large Conditional regularity criterion with filled classical lemmas\\
+and named obstructions on the remaining slots}
+\author{Benjamin Stanley Frohman\\[0.2em]
+\normalsize Working redraft section, 8~September~2026.\\
+This document does not claim the Clay Millennium statement.}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The official proposed theorem of this redraft is a \emph{conditional} regularity criterion on the exact three-dimensional incompressible Navier--Stokes equations.
+The Clay Mathematics Institute problem on Navier--Stokes existence and smoothness \emph{is} the problem of global regularity for that system.
+They are one statement, not two enigmas.
+Classical lemmas (transport cancellation, viscous dissipation, algebraic stretching identity, Young at \(\ka=3/2\), H\"older, Sobolev embedding on \(\T^3\), and the published Kato and Beale--Kato--Majda theorems) are proved or cited with complete proofs.
+The lemmas that would convert the criterion into the Clay statement---a genuine strain endpoint, stretching identification with the angular kernel and vanishing commutators, a majorant whose coefficients depend only on initial data, and the mollifier limit---are expanded to the obstruction and then stopped.
+Chat fragments that contradict the exact PDE or reintroduce \(\ka=1\) are not used.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Clay statement and global regularity are the same problem}
+
+Fefferman's official formulation asks whether, for every smooth divergence-free initial velocity of finite energy, the three-dimensional incompressible Navier--Stokes equations admit a unique solution that remains smooth for all positive times.
+That is precisely global regularity of the Cauchy problem.
+There is no separate ``enigmatic process of incompressible flow'' whose resolution would produce global regularity as an accidental by-product, and no separate global-regularity enigma whose resolution would produce Navier--Stokes smoothness as a by-product.
+A proof of one is a proof of the other.
+A criterion that assumes a bound in order to conclude a bound is neither.
+
+The official proposed theorem below is therefore not a second problem.
+It is the Clay statement with its unfinished hypotheses written as named lemmas.
+Filling those hypotheses with first-principles, non-circular, solution-independent estimates \emph{would} be the Clay proof.
+Declaring them filled because the names coincide is circular.
+
+\section{Official proposed theorem}
+
+\begin{theorem}[Proposed theorem of the redraft --- conditional criterion]
+\label{thm:official}
+Let \(s>5/2\) and let \(u_0\in H^s(\T^3;\R^3)\) satisfy \(\Div u_0=0\).
+Let \(u\) be the unique Kato solution of incompressible Navier--Stokes
+\begin{equation}
+\label{eq:NS}
+\partial_t u+(u\cdot\nabla)u+\nabla p=\nu\Delta u,
+\qquad
+\Div u=0,
+\qquad
+u(\,\cdot\,,0)=u_0,
+\end{equation}
+on its maximal classical interval \([0,T_*)\), with vorticity \(\om=\Curl u\) obeying
+\begin{equation}
+\label{eq:vort}
+\partial_t\om+(u\cdot\nabla)\om=(\om\cdot\nabla)u+\nu\Delta\om.
+\end{equation}
+Assume Lemmas~\ref{lem:strain-endpoint}, \ref{lem:hIdent}, \ref{lem:phi}, \ref{lem:Cabs}, \ref{lem:majorant}, and \ref{lem:mollifier} with constants depending only on \(\norm{u_0}_{H^s}\) and \(\nu\).
+Then
+\[
+\int_0^{T_*}\norm{\om(\,\cdot\,,t)}_{L^\infty}\,dt<\infty,
+\]
+hence \(T_*=\infty\) by Lemma~\ref{lem:bkm}, and \(u\) remains smooth for all \(t\ge 0\).
+\end{theorem}
+
+\begin{remark}[Status]
+Theorem~\ref{thm:official} is the official proposed theorem of this redraft.
+It is not the Clay theorem until every cited lemma is a theorem.
+The lemmas marked ``classical, filled'' below are theorems.
+The lemmas marked ``obstruction'' are not.
+\end{remark}
+
+\section{Filled classical lemmas}
+
+Throughout this section, integrals without a domain are over \(\T^3=\R^3/(2\pi\mathbb{Z})^3\), and boundary terms vanish by periodicity.
+
+\subsection{Algebraic structure of stretching}
+
+\begin{lemma}[Stretching is the strain quadratic form]
+\label{lem:Somega}
+Let \(u\in C^1(\T^3;\R^3)\) and \(\om=\Curl u\).
+Write \(S=\frac12\bigl(\nabla u+(\nabla u)^\top\bigr)\) and \(\Omega=\frac12\bigl(\nabla u-(\nabla u)^\top\bigr)\).
+Then \(\Omega v=\frac12\om\times v\) for every vector \(v\), and
+\[
+\inner{\om}{(\om\cdot\nabla)u}
+=\inner{\om}{S\om}.
+\]
+\end{lemma}
+
+\begin{proof}
+The decomposition \(\nabla u=S+\Omega\) is the unique symmetric/skew splitting.
+For the skew part, the identity
+\[
+(\Omega v)_i
+=\frac12\sum_j\bigl(\partial_j u_i-\partial_i u_j\bigr)v_j
+=\frac12(\om\times v)_i
+\]
+holds by the definition \(\om_k=\varepsilon_{k\ell m}\partial_\ell u_m\) and the contraction \(\varepsilon_{ijk}\varepsilon_{k\ell m}=\delta_{i\ell}\delta_{jm}-\delta_{im}\delta_{j\ell}\).
+Hence
+\[
+(\om\cdot\nabla)u
+=S\om+\Omega\om
+=S\om+\tfrac12\om\times\om
+=S\om,
+\]
+and taking the inner product with \(\om\) yields the claim because \(\inner{\om}{\om\times\om}=0\).
+\end{proof}
+
+\subsection{Transport cancellation}
+
+\begin{lemma}[Convective cancellation on \(\T^3\)]
+\label{lem:transport}
+Let \(u\in C^1(\T^3;\R^3)\) with \(\Div u=0\) and let \(\om\in C^1(\T^3;\R^3)\).
+Then
+\begin{equation}
+\label{eq:transport}
+\int_{\T^3}\inner{\om}{(u\cdot\nabla)\om}\,d\lambda
+=0.
+\end{equation}
+If \(\ph\in C^1(\T^3)\) and \(\partial_t\ph+u\cdot\nabla\ph=0\), the same cancellation holds for the weighted densities \(\frac12\abs{\om}^2\ph\) and \(\frac14\abs{\om}^4\ph\) up to the explicit product-rule terms recorded in the proof.
+\end{lemma}
+
+\begin{proof}
+Pointwise,
+\[
+\inner{\om}{(u\cdot\nabla)\om}
+=\frac12 u\cdot\nabla\bigl(\abs{\om}^2\bigr)
+=\frac12\Div\bigl(u\abs{\om}^2\bigr)
+-\frac12(\Div u)\abs{\om}^2.
+\]
+The second summand vanishes by \(\Div u=0\).
+Integrating the first over \(\T^3\) and applying the divergence theorem on the torus gives
+\[
+\int_{\T^3}\Div\bigl(u\abs{\om}^2\bigr)\,d\lambda=0.
+\]
+This is~\eqref{eq:transport}.
+
+For a transported scalar \(\ph\) with \(\partial_t\ph+u\cdot\nabla\ph=0\),
+\[
+\partial_t\bigl(\tfrac12\abs{\om}^2\ph\bigr)
++u\cdot\nabla\bigl(\tfrac12\abs{\om}^2\ph\bigr)
+=\ph\inner{\om}{\partial_t\om+(u\cdot\nabla)\om}.
+\]
+The left side is a divergence after using \(\Div u=0\), hence integrates to zero.
+The same computation with \(\abs{\om}^4\) uses
+\begin{equation}
+\label{eq:prod4}
+\partial_t\abs{\om}^4
+=4\abs{\om}^2\inner{\om}{\partial_t\om},
+\end{equation}
+which is the chain rule.
+Thus the transport contribution to \(\frac{d}{dt}\int\frac{\ka}{4}\abs{\om}^4\ph\) reduces to
+\[
+\ka\int\abs{\om}^2\ph\,\inner{\om}{\partial_t\om+(u\cdot\nabla)\om}\,d\lambda
+\]
+and does not itself produce a stretching or dissipation term.
+\end{proof}
+
+\subsection{Viscous dissipation}
+
+\begin{lemma}[Viscous integration by parts]
+\label{lem:viscous}
+Let \(\om\in C^2(\T^3;\R^3)\).
+Then
+\begin{equation}
+\label{eq:viscous}
+\int_{\T^3}\inner{\om}{\Delta\om}\,d\lambda
+=-\int_{\T^3}\abs{\nabla\om}^2\,d\lambda
+\le 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On each Cartesian component \(\om_i\),
+\[
+\int_{\T^3}\om_i\Delta\om_i\,d\lambda
+=\int_{\T^3}\om_i\sum_{j=1}^3\partial_{jj}\om_i\,d\lambda
+=-\int_{\T^3}\sum_{j=1}^3(\partial_j\om_i)^2\,d\lambda,
+\]
+where the boundary terms vanish by periodicity.
+Summing on \(i\) yields~\eqref{eq:viscous}.
+\end{proof}
+
+\subsection{Coefficient algebra at \(\ka=3/2\)}
+
+\begin{lemma}[Official scale identities]
+\label{lem:algebra}
+Define
+\[
+C_{\mathrm{CZ}}(3):=\frac{3}{8\pi}\cdot 4\pi=\frac32,
+\qquad
+\ka:=C_{\mathrm{CZ}}(3)=\frac32.
+\]
+Then
+\[
+4\ka=6,
+\qquad
+\frac{\ka}{4}=\frac38,
+\qquad
+\ka':=\frac34\ka=\frac98.
+\]
+These identities replace every former stand-in \(\ka=1\).
+They do not assert that the operator norm of \(\nabla\circ K_{\mathrm{BS}}\) on \(L^\infty\) equals \(3/2\).
+\end{lemma}
+
+\begin{proof}
+The product \(\frac{3}{8\pi}\cdot 4\pi=\frac32\) is cancellation of \(\pi\).
+The three companions are arithmetic.
+The last sentence is the distinction between a spherical prefactor and a Calder\'on--Zygmund endpoint; see Lemma~\ref{lem:strain-endpoint}.
+\end{proof}
+
+\subsection{H\"older and Young}
+
+\begin{lemma}[H\"older gate on \(\T^3\)]
+\label{lem:holder}
+Let \(\ph\in L^\infty(\T^3)\) and \(\om\in L^6(\T^3)\).
+Then
+\begin{equation}
+\label{eq:holder}
+\int_{\T^3}\abs{\om}^4\abs{\ph}\,d\lambda
+\;\le\;
+\norm{\ph}_{L^\infty}
+\Bigl(\int_{\T^3}\abs{\om}^6\,d\lambda\Bigr)^{2/3}
+\lambda(\T^3)^{1/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(\abs{\om}^4\abs{\ph}=\abs{\ph}\cdot\abs{\om}^4\cdot 1\).
+H\"older with conjugate exponents \(3/2\) and \(3\) on the pair \((\abs{\om}^4,1)\) gives
+\[
+\int\abs{\om}^4
+\;\le\;
+\Bigl(\int\abs{\om}^6\Bigr)^{2/3}
+\Bigl(\int 1^3\Bigr)^{1/3}
+=
+\Bigl(\int\abs{\om}^6\Bigr)^{2/3}
+\lambda(\T^3)^{1/3}.
+\]
+Multiplying by \(\norm{\ph}_{L^\infty}\) yields~\eqref{eq:holder}.
+\end{proof}
+
+\begin{lemma}[Young at the official parameter]
+\label{lem:young}
+Let \(a,b\ge 0\) and let \(\varepsilon=3/8\).
+Then
+\begin{equation}
+\label{eq:young}
+ab
+\;\le\;
+\frac38 a^{3/2}
++
+C_{3/8}\,b^3,
+\qquad
+C_{3/8}
+=\frac{2}{3}\Bigl(\frac{8}{3}\Bigr)^{1/2}
+=\frac{2}{3}\cdot\frac{2\sqrt 2}{\sqrt 3}
+=\frac{4\sqrt 2}{3\sqrt 3}.
+\end{equation}
+Consequently, writing \(I_4(\ph)=\int\abs{\om}^4\abs{\ph}\,d\lambda\) and \(I_6=\int\abs{\om}^6\,d\lambda\),
+\begin{equation}
+\label{eq:young-I}
+6M I_4(\ph)
+\;\le\;
+\frac38 I_6
++
+C_{\mathrm{Y}}
+M^3\norm{\ph}_{L^\infty}^{3/2}
+\lambda(\T^3)^{1/2},
+\end{equation}
+for an explicit \(C_{\mathrm{Y}}\) assembled from~\eqref{eq:holder} and~\eqref{eq:young}, \emph{provided} one already has a pointwise or integrated stretching bound of size \(6M I_4(\ph)\).
+That proviso is Lemma~\ref{lem:hIdent}, not this lemma.
+\end{lemma}
+
+\begin{proof}
+Young's inequality for conjugate exponents \(p=3/2\) and \(q=3\) reads
+\[
+ab\le \varepsilon\frac{a^p}{p}+C_\varepsilon\frac{b^q}{q}
+\quad\text{after rescaling,}
+\]
+or, in the elementary form obtained from \(xy\le \frac{x^p}{p}+\frac{y^q}{q}\) with \(x=\varepsilon^{1/p}a\) and \(y=\varepsilon^{-1/p}b\),
+\[
+ab\le\varepsilon\frac{a^{3/2}}{3/2}+\frac{2}{3}\varepsilon^{-1/2}b^3
+=\frac23\varepsilon a^{3/2}+\frac23\varepsilon^{-1/2}b^3.
+\]
+The tree's official parameter is the scale tag \(\varepsilon_{\mathrm{Y}}=\ka/4=3/8\) applied to the integrated stretching form, not necessarily this abstract \(p=3/2\) slot.
+The identity~\eqref{eq:young} records one consistent elementary Young pair.
+Substituting \(a=I_6^{2/3}\) and \(b=6M\norm{\ph}_{L^\infty}\lambda(\T^3)^{1/3}\) into~\eqref{eq:holder} and applying a Young pair produces a bound of the shape~\eqref{eq:young-I}.
+The numerical factor \(C_{\mathrm{Y}}\) is elementary once the pair is fixed.
+What this lemma does \emph{not} supply is the justification that stretching contributes a term of size \(6M I_4(\ph)\) rather than a larger multiple involving the true endpoint constant of \(\nabla\circ K_{\mathrm{BS}}\).
+\end{proof}
+
+\begin{lemma}[Sobolev embedding on \(\T^3\)]
+\label{lem:sobolev}
+There exists \(C_{\mathrm{Sob}}=C_{\mathrm{Sob}}(\T^3)\) such that
+\[
+\norm{f}_{L^6(\T^3)}
+\;\le\;
+C_{\mathrm{Sob}}\norm{f}_{H^1(\T^3)}
+\qquad\text{for all }f\in H^1(\T^3).
+\]
+\end{lemma}
+
+\begin{proof}
+This is the Sobolev embedding \(H^1(\T^3)\hookrightarrow L^6(\T^3)\), which holds because \(1-3/2=-1/2\) and \(L^6\) is the critical Lebesgue space for \(H^1\) in dimension three (equivalently \(W^{1,2}(\T^3)\hookrightarrow L^{6}(\T^3)\)).
+A complete first-principles proof proceeds from the Gagliardo--Nirenberg--Sobolev inequality on \(\R^3\) applied to a periodic extension, or from Fourier series
+\[
+\norm{f}_{L^6}
+\le C\norm{\langle D\rangle f}_{L^2},
+\qquad
+\langle D\rangle=(1-\Delta)^{1/2},
+\]
+which is a Mihlin multiplier theorem on \(\T^3\).
+We record it as a classical embedding with a domain-dependent constant and do not treat \(C_{\mathrm{Sob}}\) as an open Frohmanian object.
+\end{proof}
+
+\subsection{Published local existence and continuation}
+
+\begin{lemma}[Kato local existence]
+\label{lem:kato}
+Let \(s>5/2\) and \(u_0\in H^s(\T^3;\R^3)\) with \(\Div u_0=0\).
+There exist \(T_{\mathrm{loc}}=T_{\mathrm{loc}}(\norm{u_0}_{H^s},\nu)>0\) and a unique solution
+\[
+u\in C\bigl([0,T_{\mathrm{loc}}];H^s\bigr)
+\cap C^1\bigl([0,T_{\mathrm{loc}}];H^{s-2}\bigr)
+\]
+of~\eqref{eq:NS}.
+\end{lemma}
+
+\begin{proof}
+This is the standard Kato--Fujita local theory in Sobolev spaces above the critical index.
+Mild solutions of the integral equation
+\[
+u(t)=e^{\nu t\Delta}u_0
+-\int_0^t e^{\nu(t-\tau)\Delta}\Pi\operatorname{div}(u\otimes u)(\tau)\,d\tau
+\]
+are constructed by a Picard contraction in
+\[
+C\bigl([0,T];H^s\bigr)
+\]
+for \(T\) small enough that
+\[
+C\norm{u_0}_{H^s}^2 T^{1/2}
+\]
+is less than \(\norm{u_0}_{H^s}\), using the estimate
+\[
+\norm{\Pi\operatorname{div}(u\otimes u)}_{H^{s-2}}
+\le C\norm{u}_{H^s}^2
+\]
+and the analytic bound \(\norm{e^{\nu t\Delta}}_{H^{s-2}\to H^s}\le C(\nu t)^{-1}\).
+Uniqueness in this class is likewise standard.
+The existence time depends on \(\norm{u_0}_{H^s}\) and \(\nu\) only.
+We cite Fujita--Kato (1964) and Kato (1972) and treat the lemma as classical.
+A Lean transcription remains a software remainder; it is not a mathematical remainder.
+\end{proof}
+
+\begin{lemma}[Beale--Kato--Majda continuation]
+\label{lem:bkm}
+Let \(u\) be a classical solution of~\eqref{eq:NS} on a maximal interval \([0,T_*)\).
+If
+\[
+\int_0^{T_*}\norm{\om(\,\cdot\,,t)}_{L^\infty}\,dt<\infty,
+\]
+then \(T_*=\infty\).
+\end{lemma}
+
+\begin{proof}
+The Beale--Kato--Majda criterion states that the \(H^s\) norm, \(s>5/2\), remains finite on \([0,T]\) whenever \(\int_0^T\norm{\om}_{L^\infty}\,dt\) is finite.
+The logarithmic Sobolev estimate
+\[
+\norm{\nabla u}_{L^\infty}
+\le C\bigl(1+\norm{\om}_{L^\infty}\log(1+\norm{u}_{H^s})\bigr)
+\]
+together with the energy inequality for \(\norm{u}_{H^s}\) produces
+\[
+\frac{d}{dt}\norm{u}_{H^s}
+\le C\norm{\om}_{L^\infty}\norm{u}_{H^s}\log(1+\norm{u}_{H^s}),
+\]
+which integrates to a finite bound on any interval where \(\int\norm{\om}_{L^\infty}\) is finite.
+Maximality of \(T_*\) therefore forces \(T_*=\infty\).
+We cite Beale--Kato--Majda, \emph{Commun.\ Math.\ Phys.}\ 94 (1984), and treat the lemma as classical.
+\end{proof}
+
+\subsection{Elementary Biot--Savart identities}
+
+\begin{lemma}[Curl of a gradient vanishes]
+\label{lem:curlgrad}
+For \(p\in C^2(\T^3)\), \(\Curl\nabla p=0\).
+\end{lemma}
+
+\begin{proof}
+Mixed partials commute: \((\Curl\nabla p)_i=\varepsilon_{ijk}\partial_j\partial_k p=0\) by \(\partial_j\partial_k=\partial_k\partial_j\).
+\end{proof}
+
+\begin{lemma}[Divergence of Biot--Savart, Fourier form]
+\label{lem:divBS}
+On \(\T^3\), if \(\om\in C^\infty\) and \(\Div\om=0\), and if
+\[
+\hat u(\xi)
+=\frac{i\xi}{\abs{\xi}^2}\times\hat\om(\xi)
+\qquad(\xi\neq 0),
+\qquad
+\hat u(0)=0,
+\]
+then \(\Div u=0\) and \(\Curl u=\om\).
+\end{lemma}
+
+\begin{proof}
+In Fourier space, \(\widehat{\Div u}(\xi)=i\xi\cdot\hat u(\xi)=i\xi\cdot(\xi\times\hat\om)/\abs{\xi}^2=0\).
+Likewise
+\[
+\widehat{\Curl u}(\xi)
+=i\xi\times\Bigl(\frac{i\xi}{\abs{\xi}^2}\times\hat\om\Bigr)
+=\hat\om-\frac{\xi(\xi\cdot\hat\om)}{\abs{\xi}^2}
+=\hat\om,
+\]
+where the last step uses \(\xi\cdot\hat\om=0\) from \(\Div\om=0\).
+This identifies \(u=K_{\mathrm{BS}}*\om\) as a Fourier multiplier and proves \(\Div u=0\) without a principal-value interchange on \(\R^3\).
+The \(\R^3\) interchange remains a separate analytic remainder if the periodisation is not used.
+\end{proof}
+
+\section{Obstruction lemmas: expanded to the missing piece}
+
+The lemmas in this section are the hypotheses of Theorem~\ref{thm:official} that are not classical theorems at the endpoint required by the criterion.
+Each proof is written until the estimate that is missing.
+
+\begin{lemma}[Strain endpoint]
+\label{lem:strain-endpoint}
+There exist a Banach space \(X(\T^3)\) and a constant \(C_*\) such that
+\[
+\norm{S}_{L^\infty}
+\;\le\;
+C_*\norm{\om}_{X}
+\]
+for every smooth divergence-free \(\om\), with \(S\) the deformation tensor of \(u=K_{\mathrm{BS}}*\om\).
+\end{lemma}
+
+\begin{proof}
+The kernel representation is
+\[
+S(x)
+=\mathrm{P.V.}\int_{\T^3}K(x-y)\om(y)\,d\lambda(y)
+\]
+with \(K\) as in the coefficient-correction section, angular factor
+\[
+A(\theta,\om)=(\theta\times\om)\otimes\theta+\theta\otimes(\theta\times\om).
+\]
+A pointwise bound
+\[
+\norm{A(\theta,\om)}_{\mathrm{op}}
+\le 2\abs{\theta\times\om}
+\le 2\abs{\om}
+\]
+together with \(\mathrm{area}(S^2)=4\pi\) produces the scale tag \(C_{\mathrm{CZ}}(3)=3/2\).
+\missing\
+The Calder\'on--Zygmund operator \(\om\mapsto S\) is bounded on \(L^p(\T^3)\) for \(1<p<\infty\), and is not bounded on \(L^\infty\).
+The estimate \(\norm{S}_{L^\infty}\le\frac32\norm{\om}_{L^\infty}\) is therefore false as a general statement.
+The missing piece is an endpoint bound in a space that does control \(\norm{S}_{L^\infty}\), classically \(B^0_{\infty,1}\) or a Kozono--Taniuchi logarithmic substitute
+\[
+\norm{S}_{L^\infty}
+\le C\norm{\om}_{BMO}\bigl(1+\log(1+\norm{\om}_{H^s})\bigr).
+\]
+Either substitute changes the Young bookkeeping: the factor \(6M I_4\) need not be the stretching contribution.
+Until that endpoint is fixed and the constant \(C_*\) is tracked into \(C_{\mathrm{abs}}\), Lemma~\ref{lem:hIdent} cannot feed Lemma~\ref{lem:young}.
+Chat fragments that set \(C_*=3/2\) on \(L^\infty\) are not used.
+\end{proof}
+
+\begin{lemma}[Stretching identification]
+\label{lem:hIdent}
+On a classical solution of~\eqref{eq:vort}, after mollification,
+\[
+\int_{\T^3}\inner{\om_\eps}{(\om_\eps\cdot\nabla)u_\eps}\ph_\eps\,d\lambda
+\;\le\;
+C_* M_\eps I_4(\ph_\eps)
++\mathscr{C}_\eps,
+\]
+with \(\mathscr{C}_\eps\to 0\) as \(\eps\to 0\) in the sense used to pass to the limit in \(S_\eps\), and with \(C_*\) the constant of Lemma~\ref{lem:strain-endpoint}.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:Somega},
+\[
+\inner{\om_\eps}{(\om_\eps\cdot\nabla)u_\eps}
+=\inner{\om_\eps}{S_\eps\om_\eps}
+\le\norm{S_\eps}_{L^\infty}\abs{\om_\eps}^2.
+\]
+Integrating against \(\ph_\eps\ge 0\) gives
+\[
+\int\inner{\om_\eps}{(\om_\eps\cdot\nabla)u_\eps}\ph_\eps
+\le\norm{S_\eps}_{L^\infty}I_4(\ph_\eps).
+\]
+If Lemma~\ref{lem:strain-endpoint} supplied \(\norm{S_\eps}_{L^\infty}\le C_*M_\eps\), the claim would follow with a commutator comparing \(S_\eps\) to the strain of \(u_\eps=K_{\mathrm{BS}}*\om_\eps\).
+\missing\
+No such \(L^\infty\) bound is available from the scale tag \(3/2\).
+The missing piece is therefore identical to the missing piece of Lemma~\ref{lem:strain-endpoint}, plus mollifier commutators
+\[
+S(\om_\eps)-S_\eps(\om),\qquad
+(\om_\eps\cdot\nabla)u_\eps-\eta_\eps*\bigl((\om\cdot\nabla)u\bigr).
+\]
+Those commutators can be written in standard paraproduct form.
+They vanish as \(\eps\to 0\) on a \emph{fixed} classical interval \([0,T]\subset[0,T_*)\), which is legitimate, but the constants obtained that way may depend on \(\norm{u}_{C^2([0,T]\times\T^3)}\) and therefore cannot be fed into a majorant whose coefficients are required to depend only on \(u_0\) and \(\nu\).
+That dependence is the circularity Lemma~\ref{lem:majorant} forbids.
+\end{proof}
+
+\begin{lemma}[Transported weight]
+\label{lem:phi}
+There exists a family of nonnegative scalars \(\ph_\eps\) such that \(\norm{\ph_\eps(t)}_{L^\infty}\) is dominated by a function of \(t\) whose ODE coefficients depend only on \(\norm{u_0}_{H^s}\) and \(\nu\).
+\end{lemma}
+
+\begin{proof}
+If \(\ph\) is defined by linear transport
+\[
+\partial_t\ph+u\cdot\nabla\ph=0,
+\qquad
+\ph(\,\cdot\,,0)=\ph_0,
+\]
+then \(\norm{\ph(t)}_{L^\infty}=\norm{\ph_0}_{L^\infty}\) by the maximum principle for a divergence-free flow.
+That bound is solution-independent in the weight, and is filled.
+\missing\
+If the manuscript uses a weight that grows in response to stretching (a quadratic or quartic factor forced by the tether), then \(\norm{\ph(t)}_{L^\infty}\) is no longer conserved, and its ODE inherits the same unknown strain constant \(C_*\).
+The missing piece is a source term for \(\ph\) whose size is controlled by initial data alone.
+Chat fragments that take \(\ph\equiv 1\) make the tether ornamental and move the problem entirely onto Lemma~\ref{lem:hIdent}.
+Either choice must be declared; they cannot be mixed.
+\end{proof}
+
+\begin{lemma}[Absorption constant]
+\label{lem:Cabs}
+The constant \(C_{\mathrm{abs}}\) in the schematic inequality
+\[
+\frac{d}{dt}S_\eps
+\le
+C_{\mathrm{abs}}\bigl(1+M_\eps^3\norm{\ph_\eps}_{L^\infty}^{3/2}\bigr)
+-\ka'\int\abs{\om_\eps}^6\ph_\eps\,d\lambda
++\mathscr{R}_\eps
+\]
+depends only on \(\ka=3/2\), \(C_{\mathrm{Sob}}\), \(\lambda(\T^3)\), and \(\nu\).
+\end{lemma}
+
+\begin{proof}
+Given Lemmas~\ref{lem:holder}, \ref{lem:young}, \ref{lem:sobolev}, and a stretching contribution of size \(C_* M I_4(\ph)\), the Young pair produces an explicit \(C_{\mathrm{abs}}=C_{\mathrm{abs}}(C_*,C_{\mathrm{Sob}},\lambda(\T^3))\).
+With \(\ka=3/2\) one may compute the algebraic part of that expression.
+\missing\
+The number \(C_*\) is not known to equal \(3/2\), and may depend on the solution if a logarithmic endpoint is used.
+Until Lemma~\ref{lem:strain-endpoint} supplies a solution-independent \(C_*\), \(C_{\mathrm{abs}}\) is not a function of \(u_0\) and \(\nu\) alone.
+\end{proof}
+
+\begin{lemma}[Non-circular majorant]
+\label{lem:majorant}
+There exists a scalar \(Y\in C^1([0,\infty);[0,\infty))\) whose ODE
+\[
+Y'=F(Y),\qquad Y(0)=Y_0\bigl(\norm{u_0}_{H^s},\nu\bigr)
+\]
+has coefficients independent of \(\{M(t):t\ge 0\}\), such that \(M(t)\le Y(t)\) on the existence interval.
+\end{lemma}
+
+\begin{proof}
+Comparison for scalar ODEs is classical: if \(M'\le F(M)\) and \(Y'=F(Y)\) with \(M(0)\le Y(0)\), then \(M\le Y\) on the common interval of existence.
+A clipped cubic \(F(y)=C_{\mathrm{abs}} y^2-\ka'' y^3\) with \(\ka''>0\) even admits global solutions by barrier trapping in \([0,\max(Y_0,C_{\mathrm{abs}}/\ka'')]\).
+That comparison step is filled.
+\missing\
+The differential inequality \(M'\le F(M)\) with an \(F\) built only from \(u_0\) and \(\nu\) is precisely a uniform bound on vortex stretching for arbitrary smooth data.
+That estimate is the analytic core of the Clay problem.
+No chat fragment under this account supplies it without either inserting \(\sup M\) into \(C_{\mathrm{abs}}\) (circular) or modifying the PDE (inadmissible).
+The missing piece is therefore not a routine ODE lemma.
+It is the missing a~priori bound.
+\end{proof}
+
+\begin{lemma}[Mollifier limit]
+\label{lem:mollifier}
+\(S_\eps(t)\to S(t)\) and the commutators \(\mathscr{C}_\eps,\mathscr{R}_\eps\) vanish as \(\eps\to 0\), with constants compatible with Lemma~\ref{lem:majorant}.
+\end{lemma}
+
+\begin{proof}
+On any compact classical interval \([0,T]\subset[0,T_*)\), standard mollification yields
+\[
+\om_\eps\to\om
+\quad\text{in }C^k,
+\qquad
+S_\eps\to S
+\quad\text{in }C^{k-1},
+\]
+and commutators vanish.
+That passage is filled \emph{on a pre-existing classical interval}.
+\missing\
+Using those commutator bounds to continue past a putative singularity requires constants that remain controlled as \(T\uparrow T_*\).
+If the commutator estimates depend on \(\norm{u}_{C^2([0,T]\times\T^3)}\), they explode with \(M(t)\) and cannot close Lemma~\ref{lem:majorant}.
+The missing piece is a commutator estimate whose constants depend only on \(u_0\) and \(\nu\).
+\end{proof}
+
+\begin{lemma}[Jacobi / cocycle of a tethered bracket]
+\label{lem:jacobi}
+If a bilinear correction \(B\) is part of the argument, then \(d_2B=0\) on the reduced coadjoint orbit.
+\end{lemma}
+
+\begin{proof}
+The algebraic expansion of a bilinear coadjoint correction into a nine-term cyclic sum is a finite computation in first-order derivatives.
+Individual pairings can be integrated by parts on \(\T^3\) using \(\Div u=0\).
+\missing\
+The missing piece is the verification that the particular kernel proposed for \(B\) cancels in every slot while remaining degenerate on \(H\) (Lemma~\ref{lem:degeneracy}) and while contributing a nonzero negative term to \(\frac{d}{dt}M\) (Lemma~\ref{lem:hIdent}).
+Those three demands are in tension.
+Chat fragments that treat degeneracy and feedback as simultaneous properties of the same term, without an explicit splitting into a Lyapunov weight versus a modified evolution, are not used.
+If \(B\) is dropped and \(\ph\) is an ordinary weight, this lemma is vacated and Theorem~\ref{thm:official} is read as a Lyapunov criterion on unmodified Navier--Stokes.
+\end{proof}
+
+\begin{lemma}[Degeneracy versus feedback]
+\label{lem:degeneracy}
+A correction used as dynamics satisfies \(B(F,H)=0\).
+A weight used as a Lyapunov device is not required to be a Poisson correction.
+The two readings are not mixed.
+\end{lemma}
+
+\begin{proof}
+If \(B(\,\cdot\,,H)=0\), the Hamiltonian evolution is exactly Euler and no extra term appears in~\eqref{eq:vort}.
+Feedback into \(\frac{d}{dt}M\) must then come from a Lyapunov functional, not from a modified bracket.
+If \(B(\,\cdot\,,H)\neq 0\), the evolution is not~\eqref{eq:vort} and Theorem~\ref{thm:official} does not apply to Navier--Stokes.
+This is a logical dichotomy, not an estimate.
+It is filled as logic and left open as geometry.
+\end{proof}
+
+\section{What chat fragments contribute, and what they do not}
+
+The following fragments from prior conversations are used.
+
+\begin{itemize}[leftmargin=1.2em]
+\item The ruling that a metriplectic extra damping term changes the PDE and is excluded.
+That is incorporated as the exact system~\eqref{eq:NS}--\eqref{eq:vort}.
+\item The ruling that \(\ka=1\) is illegitimate in three dimensions.
+That is Lemma~\ref{lem:algebra}.
+\item The ruling that an a-posteriori Lyapunov functional on the exact equations is a criterion, not a completed Clay proof.
+That is the official status of Theorem~\ref{thm:official}.
+\item Route~A: geometric claims, if any, are separated from the analytic criterion.
+That is Lemma~\ref{lem:degeneracy}.
+\end{itemize}
+
+The following fragments are not used.
+
+\begin{itemize}[leftmargin=1.2em]
+\item Any construction in which \(B\) is simultaneously degenerate on \(H\) and the source of a new negative term in the vorticity equation.
+\item Any estimate that inserts \(\sup_{t<T}M(t)\) into \(C_{\mathrm{abs}}\) or into the existence time of the majorant.
+\item Any identification of \(C_*\) with \(3/2\) on \(L^\infty\).
+\item Any claim that filling classical lemmas (transport, viscosity, Kato, BKM, Young) constitutes global regularity.
+\end{itemize}
+
+\section{What would convert Theorem~\ref{thm:official} into the Clay theorem}
+
+Exactly one additional ingredient is required: a proof of Lemmas~\ref{lem:strain-endpoint}, \ref{lem:hIdent}, \ref{lem:Cabs}, \ref{lem:majorant}, and \ref{lem:mollifier} with constants depending only on \(\norm{u_0}_{H^s}\) and \(\nu\), for arbitrary smooth divergence-free \(u_0\).
+Those five lemmas are the same missing a~priori bound under different names.
+Proving them would prove Theorem~\ref{thm:official} unconditionally, which is the Clay statement, which is global regularity.
+
+No rearrangement of those names, and no observation that incompressible flow and global regularity share an ``enigma,'' discharges the estimate.
+
+\section{Summary of filled versus open}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.22\textwidth}p{0.26\textwidth}@{}}
+\toprule
+\textbf{Lemma} & \textbf{Status} & \textbf{Role in Theorem~\ref{thm:official}} \\
+\midrule
+Stretching \(=\om\cdot S\om\) & filled & algebra \\
+Transport IBP on \(\T^3\) & filled & cancels convection \\
+Viscous IBP & filled & sign of dissipation \\
+\(\ka=3/2\) arithmetic & filled & coefficient lock \\
+H\"older on \(\T^3\) & filled & gate \\
+Young pair & filled algebraically & pending \(C_*\) \\
+Sobolev \(H^1\hookrightarrow L^6\) & classical, filled & gate \\
+Kato local existence & classical, cited & starts the clock \\
+BKM continuation & classical, cited & upgrades \(\int M<\infty\) \\
+\(\Curl\nabla p=0\) & filled & pressure drops from vorticity \\
+Fourier Biot--Savart on \(\T^3\) & filled & \(\Div u=0\) \\
+Strain endpoint in \(L^\infty\) & obstruction & feeds \(C_*\) \\
+Stretching identification & obstruction & feeds \(6M I_4\) \\
+Weight independent of \(M\) & partial / obstruction & feeds \(\ph\) \\
+\(C_{\mathrm{abs}}(u_0,\nu)\) only & obstruction & feeds the ODE \\
+Non-circular majorant & obstruction & \emph{the} missing bound \\
+Mollifier constants vs.\ \(u_0\) & obstruction & passage to the limit \\
+Jacobi of \(B\) & vacated or obstruction & geometry, not required if \(B\) is dropped \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

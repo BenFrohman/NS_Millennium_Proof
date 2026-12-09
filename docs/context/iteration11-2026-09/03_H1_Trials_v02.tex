@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,enumitem,booktabs,array,xcolor,lmodern,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\om}{\omega}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Identified strain kernel \(A(\theta,\omega)\) and named gaps\\ toward an a priori \(L^\infty\) strain bound\\[0.35em]
+\large Working notes v0.2 --- companion to the 9 September conditional criterion}
+\author{Benjamin Stanley Frohman}
+\date{12 September 2026\\[0.3em]
+\small Working preprint. Does \emph{not} claim the Clay Millennium statement.\\
+H1 is not closed. H2 is not started.}
+\begin{document}
+\maketitle
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\bfseries
+This record is a lab notebook of failed attacks on H1 and two
+fillable identities (same-point cancellation and \(\lvert\sin\phi\rvert\)).\\
+It is not a proof of global regularity.}}
+\end{center}
+
+\begin{abstract}
+The Constantin--Fefferman / Majda--Bertozzi strain kernel is identified
+as \(A(\theta,\omega)=(\theta\times\omega)\otimes\theta+\theta\otimes(\theta\times\omega)\).
+Same-point cancellation and the geometric factor \(\lvert\sin\phi\rvert\) are
+proved. Nine attacks on an a priori \(L^\infty\) bound for \(S\), plus four
+candidate spaces \(X\), are recorded as named gaps. The official theorem
+remains the 9 September conditional criterion. No statement in this
+note asserts \(T_*=\infty\) for arbitrary smooth divergence-free data.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{What an \(L^\infty\) strain bound on the torus is}
+
+\begin{proposition}[Empty set, not \(\mathcal{P}^1\)-null]
+\label{prop:empty}
+Let \(u\) be a classical solution of incompressible Navier--Stokes on
+\(\T^3\times[0,T_*)\). The following are equivalent.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \(\sup_{t\le T}\norm{S(t)}_{L^\infty(\T^3)}<\infty\) for every \(T<T_*\).
+\item \(\int_0^T M(t)\,dt<\infty\) for every \(T<T_*\).
+\item The space-time singular set of this solution in
+\(\T^3\times[0,T]\) is empty for every \(T<T_*\).
+\item \(T_*=\infty\), by Beale--Kato--Majda, and then
+\(u\in C^\infty(\T^3\times[0,\infty))\).
+\end{enumerate}
+Caffarelli--Kohn--Nirenberg gives \(\mathcal{P}^1(\mathcal{S})=0\) for suitable
+weak solutions. Emptiness of \(\mathcal{S}\) is the Clay statement.
+An \(L^\infty\) bound on \(S\) on the whole torus is emptiness of \(\mathcal{S}\),
+not \(\mathcal{P}^1(\mathcal{S})=0\).
+\end{proposition}
+
+\section{Two fillable identities}
+
+\begin{lemma}[Same-point cancellation]
+\label{lem:same}
+\(\om\cdot A(\theta,\om)\,\om=0\) for every \(\theta\in S^2\) and every
+\(\om\in\R^3\). Consequently stretching sees only the increment
+\(\om(y)-\om(x)\).
+\end{lemma}
+\begin{proof}
+\(A(\theta,\om)=(\theta\times\om)\otimes\theta+\theta\otimes(\theta\times\om)\).
+Both resulting scalar triple products contain \(\om\times\om=0\).
+\end{proof}
+
+\begin{lemma}[\(\lvert\sin\phi\rvert\) factor]
+\label{lem:sin}
+\(\bigl|\om(x)\cdot A(\theta,\om(y))\,\om(x)\bigr|
+\le 2\,\abs{\om(x)}^2\abs{\om(y)}\,\abs{\sin\phi(x,y)}\),
+where \(\phi\) is the angle between \(\om(x)\) and \(\om(y)\).
+\end{lemma}
+\begin{proof}
+The second factor in the expansion is the triple product
+\([\om(x),\theta,\om(y)]\), whose size is
+\(\abs{\om(x)}\abs{\om(y)}\abs{\sin\phi}\) times a unit factor from
+\(\theta\).
+\end{proof}
+
+\section{Named gaps T1--T9}
+
+T1. Enstrophy + GN: \(\dot y\le C_\nu y^3\). Supercritical.\\
+T2. Finite-\(p\) CZ: same scaling.\\
+T3. \(\norm{S}_{\mathrm{BMO}}\le C M\): wrong direction.\\
+T4. Increment form: modulus of \(\om\) re-imports \(M\) or \(\mathrm{Lip}(\om)\).\\
+T5. Constantin--Fefferman \(\lvert\sin\phi\rvert\le\abs{y}/\rho\):
+\(\mathrm{Lip}(\xi)\) not given by energy.\\
+T6. Frequency split: log-BKM criterion, not a bound.\\
+T7. Viscous cutoff: data-only \(\delta\Rightarrow\dot M\le C_*M^2\);
+\(\delta=\sqrt{\nu/M}\) re-imports \(M\).\\
+T8. CKN: \(\mathcal{P}^1(\mathcal{S})=0\), not \(\mathcal{S}=\emptyset\).\\
+T9. Corpus candidates (quartic density, transported \(\varphi\), tether
+\(B\) with \(\Pi_u\), metriplectic bracket, \(A\) itself, \(\kappa=3/2\)):
+none is a spatial modulus of \(\om\) or \(\xi\) along exact Navier--Stokes.
+\(B(F,H)=0\) cannot generate stretching control on the exact flow.
+
+\section{Trial 10 --- candidate spaces \(X\)}
+
+Embeddings:
+\[
+\dot B^0_{\infty,1}
+\subset
+L^\infty
+\subset
+\mathrm{BMO}
+\subset
+\dot B^0_{\infty,\infty}.
+\]
+
+\paragraph{T10a. \(X=\dot B^0_{\infty,1}\).}
+Bernstein gives \(\norm{S}_{L^\infty}\le C\norm{\om}_{\dot B^0_{\infty,1}}\)
+with a universal \(C\), and \(\dot B^0_{\infty,1}\hookrightarrow L^\infty\).
+Both written clauses of H1 hold. The time integral
+\(\int\norm{\om}_{\dot B^0_{\infty,1}}\,dt\) is \emph{stronger} than the
+BKM integral and is not controlled by energy. This is a tautological
+restatement of BKM in a smaller space. It is not Clay.
+
+\paragraph{T10b. \(X=\dot B^0_{\infty,\infty}\).}
+Kozono--Ogawa--Taniuchi: \(\int\norm{\om}_{\dot B^0_{\infty,\infty}}\,dt<\infty\)
+implies regularity. Weaker assumption than BKM, still a criterion.
+Energy does not bound this norm.
+
+\paragraph{T10c. \(X=\mathrm{BMO}^{-1}\).}
+Koch--Tataru (2001) is a small-data well-posedness theorem for the
+\emph{velocity} in \(\mathrm{BMO}^{-1}\). It is not a space for
+\(\om\) that controls \(\norm{S}_\infty\). Large-data global regularity
+in this scale is open. Energy is supercritical relative to
+\(\mathrm{BMO}^{-1}\).
+
+\paragraph{T10d. Weighted \(L^2\) on \(\{\abs{\om}>\Omega\}\).}
+Chebyshev: \(\lambda(\{\abs{\om}>\Omega\})\le\norm{\om}_2^2/\Omega^2\).
+This controls measure, not \(M\), and not \(\mathrm{Lip}(\xi)\) on the
+large set (T5). Choosing \(\Omega\) from \(M\) re-imports \(M\).
+
+\section{Official theorem (unchanged)}
+
+The 9 September conditional criterion remains the official theorem of
+the redraft. H1 is not filled. H2 is not started.
+
+\section*{References}
+\begin{enumerate}[leftmargin=1.6em]
+\item J.~T. Beale, T.~Kato, A.~Majda, Comm.\ Math.\ Phys.\ 94 (1984).
+\item L.~Caffarelli, R.~Kohn, L.~Nirenberg, Comm.\ Pure Appl.\ Math.\ 35 (1982).
+\item P.~Constantin, C.~Fefferman, Indiana Univ.\ Math.\ J.\ 42 (1993).
+\item H.~Koch, D.~Tataru, Adv.\ Math.\ 157 (2001).
+\item H.~Kozono, T.~Ogawa, Y.~Taniuchi, Math.\ Z.\ 238 (2001).
+\item H.~Kozono, Y.~Taniuchi, Math.\ Z.\ 235 (2000).
+\end{enumerate}
+\end{document}
