@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-09: Form B in the strain norm, and Definition 1 (H1) of the log-maximum note
+
+`FormBConditional.lean` now states the Form B of `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, the
+bound on `∫₀ᵀ ‖S(t)‖_{L^∞} dt` by a constant that depends only on the data norm, the viscosity
+and `T`. The earlier `FormB` and `FormBSup` in the same file bound the *vorticity* integral
+(Besov and `L^∞` norm); they are unchanged and are a different quantity. Added:
+`StrainInterface`, `LogMaxIdentity`, `InitialVorticityControlled`, `FormBStrain`,
+`exp_form_of_log_form`, `global_of_formB_strain` (proved; the log-maximum inequality, the
+Sobolev bound on `M(0)`, Beale–Kato–Majda and Form B are named hypotheses, Form B is open),
+`H1Realization` (the three conditions of Definition 1, revision of 18 September 2026,
+14:44 CDT) and `strain_integral_le_of_h1Realization`. New Truth Gate lock
+`FormBStrainReduction` (paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`), public theorem
+`NavierStokes.FormB.global_of_formB_strain_paper` in `Modules/FormBStrainPublic.lean`. The
+official-theorem note now carries Definition 1 (H1) in its final form. Existing locks are
+unchanged. Clay (A), (B), (C) and (D) stay open.
+
 ## 2026-12-09: Form B conditional theorem and small-data Fujita–Kato fixed point
 
 Added `NS_Millennium_Proof.Modules.Kato.SmallData` and `NS_Millennium_Proof.Modules.FormBConditional`,
