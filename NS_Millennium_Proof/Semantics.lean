@@ -7,6 +7,7 @@ Authors: Benjamin Stanley Frohman
 module
 
 public import NS_Millennium_Proof.Modules.HighSetDepletionAndBKM
+public import NS_Millennium_Proof.Modules.FormBConditional
 
 /-!
 # Semantics lock (Truth Gate)
@@ -38,6 +39,10 @@ Second paper (lock `EnvelopeReduction`; checked by the in-build gate against
 `truth-gate.lock.json`): `docs/VorticityEnvelopeCorrection.tex`, sha256
 `e35cbb8274d914297828e67fd748968cb4ef56a22bd8bd4a482e7d7f0cb633a7`, §2 "The checked conditional
 consequences".
+
+Third paper (lock `FormBStrainReduction`; checked by the in-build gate against
+`truth-gate.lock.json`): `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256
+`03e4ebb88301d416af17791674d4781d6422af120a47511c6d89a02336928640`, section "Lean-checked statement".
 
 Scope: CONDITIONAL. The envelope and periodic-tether reductions stay implications from open
 hypotheses. Theorem 1.1 is the comparison ceiling along one classical periodic smooth
@@ -354,21 +359,79 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
 
 end TetherTheorem
 
+/-! ## Lock 6: `global_of_formB_strain` (Form B in the strain norm) -/
+
+namespace FormBStrainReduction
+
+/-- Paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, section "Lean-checked statement"
+(sha256 `03e4ebb88301d416af17791674d4781d6422af120a47511c6d89a02336928640`). Verbatim: "Suppose that along every solution the log-maximum inequality holds
+in the exponentiated form \(M(T) \le M(0)\exp\int_0^T \|S(t)\|_{L^\infty}\,dt\), that \(M(0)\) is
+bounded by a function of the initial datum, that the Beale–Kato–Majda criterion holds, and that
+Form B holds with a nondecreasing constant \(C_*(\|u_0\|_{H^s}, \nu, T)\) that depends on nothing
+else and with \(\|S(t)\|_{L^\infty}\) integrable on \([0,T]\) for every \(T < T_*\). Then
+\(T_* = \infty\) for every solution."
+
+Transcribed over an arbitrary family of solutions given by their maximal times, data norms,
+viscosities, vorticity maxima `M(t)` and strain norms `‖S(t)‖_{L^∞}`, with no reference to the Lean
+structure `StrainInterface`. Beale–Kato–Majda is transcribed as: if `T* < ∞`, the integral of `M`
+over `[0,T]` exceeds every bound for some `T < T*`. All five hypotheses are named and open. This is
+not Clay (B).
+
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
+def paper_claim : Prop :=
+  ∀ (Sol : Type) (Tmax : Sol → ENNReal) (dataN visc : Sol → ℝ)
+    (vortMax strainN : Sol → ℝ → ℝ) (K : ℝ → ℝ) (C : ℝ → ℝ → ℝ → ℝ),
+    (∀ u t, 0 ≤ vortMax u t) →
+    (∀ u t, 0 ≤ strainN u t) →
+    (∀ u T, 0 ≤ T → ENNReal.ofReal T < Tmax u →
+      vortMax u T ≤ vortMax u 0 * Real.exp (∫ t in (0 : ℝ)..T, strainN u t)) →
+    (∀ u, vortMax u 0 ≤ K (dataN u)) →
+    (∀ u, Tmax u ≠ ⊤ → ∀ B : ℝ, ∃ T : ℝ, 0 ≤ T ∧ ENNReal.ofReal T < Tmax u ∧
+      B < ∫ t in (0 : ℝ)..T, vortMax u t) →
+    (∀ u, Monotone (C (dataN u) (visc u)) ∧
+      ∀ T : ℝ, 0 ≤ T → ENNReal.ofReal T < Tmax u →
+        IntervalIntegrable (strainN u) MeasureTheory.volume 0 T ∧
+          ∫ t in (0 : ℝ)..T, strainN u t ≤ C (dataN u) (visc u) T) →
+    ∀ u, Tmax u = ⊤
+
+/-- What Lean proves (`NavierStokes.FormB.global_of_formB_strain`). -/
+def formal_claim : Prop :=
+  ∀ (I : NavierStokes.FormB.StrainInterface) (C : ℝ → ℝ → ℝ → ℝ) (K : ℝ → ℝ),
+    NavierStokes.FormB.LogMaxIdentity I → NavierStokes.FormB.InitialVorticityControlled I K →
+      NavierStokes.FormB.BKMCriterion I.toClassicalSolutionInterface →
+        NavierStokes.FormB.FormBStrain I C → ∀ u : I.Sol, I.Tstar u = ⊤
+
+/-- **Fixed once.** Unpacking the abstract record, and regrouping the `Form B` conjuncts. -/
+theorem intended_correspondence : formal_claim ↔ paper_claim := by
+  unfold formal_claim paper_claim
+  constructor
+  · intro h Sol Tmax dataN visc vortMax strainN K C hvn hsn hlog hK hbkm hB u
+    exact h ⟨⟨Sol, Tmax, dataN, visc, fun _ _ => 0, vortMax⟩, strainN, hvn, hsn⟩ C K
+      hlog hK hbkm
+      (fun v => ⟨⟨(hB v).1, fun T hT hTlt => ((hB v).2 T hT hTlt).2⟩,
+        fun T hT hTlt => ((hB v).2 T hT hTlt).1⟩) u
+  · intro h I C K hlog hK hbkm hB u
+    exact h I.Sol I.Tstar I.dataNorm I.viscosity I.supVorticity I.strainSup K C
+      I.supVorticity_nonneg I.strainSup_nonneg hlog hK hbkm
+      (fun v => ⟨(hB v).1.1, fun T hT hTlt => ⟨(hB v).2 T hT hTlt, (hB v).1.2 T hT hTlt⟩⟩) u
+
+end FormBStrainReduction
+
 /-! ## Aggregate lock (`#check NS_Millennium_Proof.Semantics.intended_correspondence`) -/
 
-/-- Conjunction of the locked paper claims (locks 1–5).
+/-- Conjunction of the locked paper claims (locks 1–6).
 
 **Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def paper_claim : Prop :=
   EnvelopeReduction.paper_claim ∧ DirectionCurvatureReduction.paper_claim ∧
     PeriodicTetherReduction.paper_claim ∧ ConditionalGlobalRegularity.paper_claim ∧
-      TetherTheorem.paper_claim
+      TetherTheorem.paper_claim ∧ FormBStrainReduction.paper_claim
 
 /-- Conjunction of the corresponding formal claims. -/
 def formal_claim : Prop :=
   EnvelopeReduction.formal_claim ∧ DirectionCurvatureReduction.formal_claim ∧
     PeriodicTetherReduction.formal_claim ∧ ConditionalGlobalRegularity.formal_claim ∧
-      TetherTheorem.formal_claim
+      TetherTheorem.formal_claim ∧ FormBStrainReduction.formal_claim
 
 /-- **Fixed once.** The aggregate correspondence, built from the per-claim locks. -/
 theorem intended_correspondence : formal_claim ↔ paper_claim :=
@@ -376,7 +439,8 @@ theorem intended_correspondence : formal_claim ↔ paper_claim :=
     (and_congr DirectionCurvatureReduction.intended_correspondence
       (and_congr PeriodicTetherReduction.intended_correspondence
         (and_congr ConditionalGlobalRegularity.intended_correspondence
-          TetherTheorem.intended_correspondence)))
+          (and_congr TetherTheorem.intended_correspondence
+            FormBStrainReduction.intended_correspondence))))
 
 -- TRUTH-GATE LOCK END
 end NS_Millennium_Proof.Semantics

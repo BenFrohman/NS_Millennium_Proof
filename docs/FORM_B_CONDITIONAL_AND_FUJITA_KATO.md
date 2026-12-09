@@ -50,6 +50,24 @@ Scope: `ClassicalSolutionInterface` is an abstract record (solutions, `T*`, data
 vorticity-norm profiles). This module does not tie it to the Navier–Stokes equations or to Besov
 spaces. The analytic content sits in the named hypotheses.
 
+### 3a. Form B in the strain norm (added 9 December 2026)
+
+The `FormB` of the table above bounds the vorticity integral. The Form B of
+`docs/OFFICIAL_CONDITIONAL_THEOREM.md` bounds the strain integral `∫₀ᵀ ‖S(t)‖_{L^∞} dt`. The
+module now states that one too:
+
+| Statement | Status |
+|---|---|
+| `LogMaxIdentity`: `M(T) ≤ M(0) · exp ∫₀ᵀ ‖S‖_{L^∞}` | Named hypothesis (`exp_form_of_log_form` derives it from `log (M(T)/M(0)) ≤ ∫₀ᵀ ‖S‖_{L^∞}`) |
+| `InitialVorticityControlled`: `M(0) ≤ K(‖u₀‖_{H^s})` | Named hypothesis |
+| `FormBStrain`: `∫₀ᵀ ‖S‖_{L^∞} ≤ C(‖u₀‖_{H^s}, ν, T)`, `C` nondecreasing, `‖S‖_{L^∞}` integrable | **Named OPEN hypothesis** |
+| `global_of_formB_strain`: the four hypotheses above and BKM give `T* = ∞` | **Proved from** the named hypotheses; locked as `FormBStrainReduction` |
+| `H1Realization`: the three conditions of Definition 1 (H1), with data-only `C_*` and `D` | Definition |
+| `strain_integral_le_of_h1Realization`: those conditions bound `∫₀ᵀ ‖S‖_{L^∞}` by `C_* · D` | **Proved** |
+
+The constant `C` is applied to the data norm, the viscosity and `T` only, so it cannot contain
+`M(t)`. The interface is still abstract.
+
 ## Hypotheses that stay named elsewhere
 
 `hIdent`, `hRiccati`, Kato local existence, BKM, `CorrectedMaxRate` and the hypotheses of

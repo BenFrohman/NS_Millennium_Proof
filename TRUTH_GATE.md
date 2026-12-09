@@ -104,6 +104,24 @@ Verbatim quote:
 For every real viscosity $\nu$, the zero velocity and the zero pressure form a classical periodic smooth solution of the unforced equations with zero initial velocity.
 ```
 
+### `FormBStrainReduction` (LOCKED)
+
+* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `03e4ebb88301d416af17791674d4781d6422af120a47511c6d89a02336928640`
+* section: Lean-checked statement (after Definition 1 (H1), final form)
+* formal proof: `NavierStokes.FormB.global_of_formB_strain`
+* public theorem(s): `NavierStokes.FormB.global_of_formB_strain_paper`
+* scope: Form B in the strain norm, `∫₀ᵀ ‖S(t)‖_{L^∞} dt ≤ C_*(‖u₀‖_{H^s}, ν, T)` with a data-only,
+  nondecreasing constant. The log-maximum inequality, the Sobolev bound on `M(0)`,
+  Beale–Kato–Majda and Form B itself are explicit named hypotheses. Form B is open. The solutions
+  are an abstract record, not tied to the Navier–Stokes equations. Not Clay (B). The older
+  `FormB` / `FormBSup` in `FormBConditional.lean` bound the vorticity integral and are not locked.
+
+Verbatim quote:
+
+```
+Suppose that along every solution the log-maximum inequality holds in the exponentiated form \(M(T) \le M(0)\exp\int_0^T \|S(t)\|_{L^\infty}\,dt\), that \(M(0)\) is bounded by a function of the initial datum, that the Beale–Kato–Majda criterion holds, and that Form B holds with a nondecreasing constant \(C_*(\|u_0\|_{H^s}, \nu, T)\) that depends on nothing else and with \(\|S(t)\|_{L^\infty}\) integrable on \([0,T]\) for every \(T < T_*\). Then \(T_* = \infty\) for every solution.
+```
+
 ## What fails the gate (and therefore `lake build`)
 
 `NS_Millennium_Proof.lean` runs `#eval TruthGate.runTruthGate "truth-gate.lock.json"` during

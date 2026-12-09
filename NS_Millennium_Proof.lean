@@ -38,6 +38,7 @@ import NS_Millennium_Proof.Modules.LyapunovDIStatus
 import NS_Millennium_Proof.Modules.TracelessFourierSymbol
 import NS_Millennium_Proof.Modules.Kato.SmallData
 import NS_Millennium_Proof.Modules.FormBConditional
+import NS_Millennium_Proof.Modules.FormBStrainPublic
 
 /-!
 # NS Millennium Proof — Frohmanian Symplectic Tether (Main Entry & Kernel Axiom Audit)
@@ -107,3 +108,6 @@ status `drift` keeps the build red until the author decides. -/
 #print axioms NavierStokes.FujitaKato.fujita_kato_small_data
 #print axioms NavierStokes.FormB.global_of_formB
 #print axioms NavierStokes.FormB.global_of_formB_sup
+#print axioms NavierStokes.FormB.global_of_formB_strain
+#print axioms NavierStokes.FormB.global_of_formB_strain_paper
+#print axioms NavierStokes.FormB.strain_integral_le_of_h1Realization
