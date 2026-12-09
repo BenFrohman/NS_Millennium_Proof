@@ -36,6 +36,8 @@ import NS_Millennium_Proof.Modules.ScalingIdentities
 import NS_Millennium_Proof.Modules.CeilingFromRate
 import NS_Millennium_Proof.Modules.LyapunovDIStatus
 import NS_Millennium_Proof.Modules.TracelessFourierSymbol
+import NS_Millennium_Proof.Modules.Kato.SmallData
+import NS_Millennium_Proof.Modules.FormBConditional
 
 /-!
 # NS Millennium Proof — Frohmanian Symplectic Tether (Main Entry & Kernel Axiom Audit)
@@ -101,3 +103,7 @@ status `drift` keeps the build red until the author decides. -/
 #print axioms FrohmanianTether.uniqueness_of_minimal_tether
 #print axioms FrohmanianTether.uniqueness_of_minimal_symmetric_tether
 #print axioms TetheredLyapunov.riccati_ceiling_of_vorticity_di
+#print axioms NavierStokes.FujitaKato.small_data_fixed_point
+#print axioms NavierStokes.FujitaKato.fujita_kato_small_data
+#print axioms NavierStokes.FormB.global_of_formB
+#print axioms NavierStokes.FormB.global_of_formB_sup

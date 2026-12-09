@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-09: Form B conditional theorem and small-data Fujita–Kato fixed point
+
+Added `NS_Millennium_Proof.Modules.Kato.SmallData` and `NS_Millennium_Proof.Modules.FormBConditional`,
+with the notes `docs/FORM_B_CONDITIONAL_AND_FUJITA_KATO.md`. Proved: the abstract small-data fixed
+point (`small_data_fixed_point`) and the implication "blow-up criterion + data-controlled bound
+gives `T* = ∞`". Named hypotheses (not axioms, not `sorry`): the heat-semigroup and Duhamel
+bilinear estimates, the Kozono–Taniuchi and BKM criteria, and Form B, which is open. The solution
+interface is abstract and not tied to the Navier–Stokes equations in this module. Locked
+statements in `main.tex` are unchanged. Clay (A), (B), (C) and (D) stay open.
+
 ## 2026-12-01: traceless Fourier symbol `M = P − (2/3)I` (algebra only)
 
 Added `NS_Millennium_Proof.Modules.TracelessFourierSymbol` and the notes
