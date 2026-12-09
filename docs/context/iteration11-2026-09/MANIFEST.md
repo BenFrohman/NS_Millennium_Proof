@@ -66,3 +66,25 @@ not change the repository's Apache-2.0 licence for the Lean code.
 
 The name matches above are by content role (the bundle README's file map), not by identical
 file name. The files were not renamed.
+
+## Background PDFs added later (9 December 2026, supplied by the author)
+
+These are **background documents, not kernel-checked results**, and they are not in the Truth Gate
+lock. Each was copied byte-for-byte; the stored file name is descriptive because the attachments
+arrived under hash names. The original date is the PDF's own CreationDate.
+
+| Stored file | Attachment (original name) | Document | Original date (PDF CreationDate) | Bytes | sha256 |
+|---|---|---|---|---:|---|
+| `LogMaximum_Identity_and_Type_of_H1_2026-09-18_1425CDT.pdf` | `00df5fa9…d321.pdf` | "The log-maximum identity and the type of H1": **earlier version** | 2026-09-18 14:25:52 CDT | 199936 | `48ed03cf02d7bfb6e22fce475fbbc642972c8ba0c04c97c3339c731197bf75cc` |
+| `LogMaximum_Identity_and_Type_of_H1_2026-09-18_1444CDT.pdf` | `b92cf068…2660.pdf` | "The log-maximum identity and the type of H1": **later version, revised Definition 1** | 2026-09-18 14:44:33 CDT | 201154 | `a2d08ff5a885d30af43a318cf2962b85a98cefe98a50881af583af79660cdf9d` |
+| *(not copied: duplicate)* | `d1010afd…791ad.pdf` | "Identified strain kernel A(θ, ω) and named gaps", working notes v0.2 | 2026-09-12 09:33:59 CDT | 270077 | `beb58dc4b188dd0f7f346171894fd284e7040118fea68dece2e00059b593839a` |
+
+The third PDF (`d1010afd…`) is byte-identical to `03_H1_Trials_v02.pdf` in this folder (same sha256
+`beb58dc4…839a`), so it is indexed here but not stored a second time.
+
+## Still missing
+
+- `Iteration11_Kappa32_Stretching_Remainders.tex`
+- `Iteration11_Kappa32_Stretching_Remainders.pdf`
+
+Neither is in the 18 September bundle or among the later background PDFs.
