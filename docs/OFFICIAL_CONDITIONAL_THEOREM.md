@@ -23,9 +23,27 @@ and let \(S = \tfrac12\bigl(\nabla u + (\nabla u)^\top\bigr)\) be the strain.
 \int_0^T \|S(t)\|_{L^\infty(\mathbb{T}^3)}\, dt \le C_*\bigl(\|u_0\|_{H^s}, \nu, T\bigr)
 \]
 
-with \(C_*\) finite and depending only on the initial datum, viscosity, and \(T\).
+with \(C_*\) finite and depending only on the initial datum, viscosity, and \(T\) (it cannot contain \(M(t)\)), and nondecreasing in \(T\); the integrand \(t \mapsto \|S(t)\|_{L^\infty}\) is integrable on \([0,T]\).
 
 **Conclusion.** \(T_* = \infty\) and \(u \in C^\infty(\mathbb{T}^3 \times [0,\infty))\).
+
+### Definition 1 (H1), final form
+
+This is Definition 1 of the note "The log-maximum identity and the type of H1", revision of 18 September 2026, 14:44 CDT. It replaces the 14:25 CDT wording "H1 is any of the following three estimates", which listed Forms A, B and C without the three conditions below.
+
+H1 is a bound on the scalar function \(t \mapsto \|S(t)\|_{L^\infty}\) that the integrated log-maximum inequality can use. When the bound is written through a space \(X\), three conditions hold at once:
+
+1. \(\|S(t)\|_{L^\infty} \le C_*(\|u_0\|_{H^s}, \nu)\, \|\omega(t)\|_X\);
+2. \(C_*\) does not contain \(M(t)\);
+3. \(\int_0^T \|\omega\|_X\, dt\) is already controlled by energy or by the data, so the right-hand side of the log-maximum inequality is data-only.
+
+Form B (the integral of \(\|S\|_{L^\infty}\), above), Form C (\(\|S(t)\|_{L^\infty} \le C_*(\|u_0\|_{H^s}, \nu)\) for all \(t\)) and Form A (a factorization through \(X\) with conditions 1 to 3) are realizations of the same type. The bound \(\|S\|_{L^\infty} \le C M\) is not a realization that helps: with \(X = L^\infty\), condition 3 asks for a data-only bound on \(\int_0^T M\, dt\), which is what Beale–Kato–Majda needs and is the estimate to be proved, so using it would be circular. Condition 2 excludes constants that carry \(M(t)\).
+
+### Lean-checked statement
+
+Suppose that along every solution the log-maximum inequality holds in the exponentiated form \(M(T) \le M(0)\exp\int_0^T \|S(t)\|_{L^\infty}\,dt\), that \(M(0)\) is bounded by a function of the initial datum, that the Beale–Kato–Majda criterion holds, and that Form B holds with a nondecreasing constant \(C_*(\|u_0\|_{H^s}, \nu, T)\) that depends on nothing else and with \(\|S(t)\|_{L^\infty}\) integrable on \([0,T]\) for every \(T < T_*\). Then \(T_* = \infty\) for every solution.
+
+Lean: `NavierStokes.FormB.global_of_formB_strain` in `NS_Millennium_Proof/Modules/FormBConditional.lean`, locked as `FormBStrainReduction` in `NS_Millennium_Proof/Semantics.lean`. The log-maximum inequality, the Sobolev bound on \(M(0)\), Beale–Kato–Majda and Form B are all explicit hypotheses. None of them is proved here and none is an axiom. The solutions are an abstract record (`StrainInterface`), not tied to the Navier–Stokes equations. Condition 1 to 3 of Definition 1 are the structure `H1Realization`, with `strain_integral_le_of_h1Realization` showing that they bound \(\int_0^T \|S\|_{L^\infty}\) by a data-only constant. The earlier Lean names `FormB` and `FormBSup` in the same file bound the vorticity integral \(\int_0^T \|\omega\|\, dt\) (Besov and \(L^\infty\) norm). They are a different quantity from Form B above.
 
 ### Why this implication is classical
 
@@ -104,5 +122,7 @@ The April 2026 manuscript's claim of (unconditional) global regularity is **supe
 ## Artifacts
 
 The cover PDF is archived at [official-conditional-theorem/00_COVER_Official_Proposed_Theorem.pdf](official-conditional-theorem/00_COVER_Official_Proposed_Theorem.pdf). The Iteration 11 tex/PDF pack, the H1-trials PDF, and the \(\kappa=3/2\) stretching-remainders ledger were not found on this computer, on Google Drive (exact filename search), or in GitHub code search. They are listed in the provenance file rather than reconstructed.
+
+Update, 9 December 2026: the author has since supplied the 12 September 2026 H1 trials notes (v0.2), the Iteration 11 κ = 32 ledger and the other files of the 18 September 2026 bundle. They are background documents, not kernel-checked results. Only the "Kappa32 Stretching Remainders" tex/PDF is still missing.
 
 No Clay solution is claimed.

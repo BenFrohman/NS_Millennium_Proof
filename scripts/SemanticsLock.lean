@@ -34,6 +34,7 @@ import NS_Millennium_Proof.Modules.ConcreteSDiff
 import NS_Millennium_Proof.Modules.ScalingIdentities
 import NS_Millennium_Proof.Modules.CeilingFromRate
 import NS_Millennium_Proof.Modules.LyapunovDIStatus
+import NS_Millennium_Proof.Modules.FormBStrainPublic
 
 /-!
 # scripts.SemanticsLock
@@ -77,6 +78,10 @@ public theorem; only `propext`, `Classical.choice` and `Quot.sound` may appear.
 #print NS_Millennium_Proof.Semantics.TetherTheorem.paper_claim
 #print NS_Millennium_Proof.Semantics.TetherTheorem.formal_claim
 
+#check @NS_Millennium_Proof.Semantics.FormBStrainReduction.intended_correspondence
+#print NS_Millennium_Proof.Semantics.FormBStrainReduction.paper_claim
+#print NS_Millennium_Proof.Semantics.FormBStrainReduction.formal_claim
+
 /-! ## 2. The gate -/
 
 #eval TruthGate.runTruthGate "truth-gate.lock.json"
@@ -89,6 +94,7 @@ public theorem; only `propext`, `Classical.choice` and `Quot.sound` may appear.
 #print axioms NS_Millennium_Proof.Semantics.PeriodicTetherReduction.intended_correspondence
 #print axioms NS_Millennium_Proof.Semantics.ConditionalGlobalRegularity.intended_correspondence
 #print axioms NS_Millennium_Proof.Semantics.TetherTheorem.intended_correspondence
+#print axioms NS_Millennium_Proof.Semantics.FormBStrainReduction.intended_correspondence
 #print axioms FrohmanianTether.HighSetDepletionAndBKM.clay_reduces_to_uniform_vorticity_envelope
 #print axioms FrohmanianTether.HighSetDepletionAndBKM.clay_reduces_to_direction_curvature_bound
 #print axioms FrohmanianTether.ClayStatements.clay_B_exact_of_periodic_tether_bound
@@ -97,3 +103,5 @@ public theorem; only `propext`, `Classical.choice` and `Quot.sound` may appear.
 #print axioms NavierStokes3D.zero_isPeriodicSmoothSolution
 #print axioms LyapunovDIStatus.key_di_h1_hypothesis_unsatisfiable
 #print axioms TetherRateCounterexample.zero_classical_periodic_solution
+#print axioms NavierStokes.FormB.global_of_formB_strain
+#print axioms NavierStokes.FormB.global_of_formB_strain_paper
