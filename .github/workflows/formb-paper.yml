@@ -58,7 +58,11 @@ jobs:
           grep -qF '[DOI to be assigned on deposit]' FormB_Conditional_Theorem_T3.tex
           grep -qF 'conditional theorem' FormB_Conditional_Theorem_T3.tex
           grep -qF 'Benjamin Stanley Frohman' NOTICE
-          if grep -niE 'equivalent in strength|proved clay|solves clay' FormB_Conditional_Theorem_T3.tex; then
+          # Forbidden overclaim phrases: equivalence with Clay, or a claim to solve / prove Clay.
+          # Denials such as "not a solution of the Clay problem" and names such as
+          # FeffermanClayNS or the Clay Mathematics Institute are allowed.
+          if grep -niE 'equivalent in strength|proved clay|solves clay|prove clay|proof of (the )?clay|clay \(b\) (is )?(solved|proved)|solution of (the )?clay[^.]{0,40}\b(is )?(given|established|obtained)' FormB_Conditional_Theorem_T3.tex \
+               | grep -viE '\bnot\b|nothing'; then
             echo "forbidden overclaim wording found"; exit 1
           fi
 
