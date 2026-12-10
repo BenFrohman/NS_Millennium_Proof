@@ -28,20 +28,23 @@
       "approval": "PENDING AUTHOR APPROVAL",
       "paper": {
         "path": "docs/OFFICIAL_CONDITIONAL_THEOREM.md",
-        "sha256": "e2a95661c81de0af1d3445c4edcf846f8f7f28171ff39aebd01f6f8d8756be3c",
+        "sha256": "238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025",
         "section": "Lean-checked statement",
-        "quote": "Let \\(\\nu > 0\\) and \\(s > 5/2\\). Let \\(u_0\\) be a smooth, divergence-free, \\(\\mathbb{Z}^3\\)-periodic velocity field (so \\(u_0 \\in H^s(\\mathbb{T}^3)\\)). Let \\(T_*\\) be the supremum of the times \\(T\\) for which a smooth \\(\\mathbb{Z}^3\\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \\(u_0\\) exists on \\([0, T]\\), and let \\((u, p)\\) be such a solution on \\([0, T]\\) for every \\(0 < T < T_*\\). Write \\(M(t) = \\sup_x |\\omega(t,x)|\\) with \\(\\omega = \\nabla \\times u\\), and \\(\\|S(t)\\|_{L^\\infty} = \\sup_x \\|S(t,x)\\|\\) with \\(S = \\tfrac12(\\nabla u + (\\nabla u)^\\top)\\) and \\(\\|\\cdot\\|\\) the operator norm. Suppose that the log-maximum inequality \\(M(T) \\le M(0)\\exp\\int_0^T \\|S(t)\\|_{L^\\infty}\\,dt\\) holds for every \\(0 \\le T < T_*\\), and that Form B holds: \\(\\int_0^T \\|S(t)\\|_{L^\\infty}\\,dt \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\) for every \\(0 \\le T < T_*\\), where \\(C_*\\) is a real function of \\(\\|u_0\\|_{H^s}\\), \\(\\nu\\) and \\(T\\) only that is bounded on every bounded time interval. Then \\(T_* = \\infty\\), \\(u\\) and \\(p\\) are \\(C^\\infty\\) on \\([0, \\infty) \\times \\mathbb{R}^3\\), and \\((u, p)\\) is a \\(\\mathbb{Z}^3\\)-periodic solution of the Navier–Stokes equations with datum \\(u_0\\) on \\([0, \\infty)\\)."
+        "quote": "Let \\(\\nu > 0\\) and \\(s > 5/2\\). Let \\(u_0\\) be a smooth, divergence-free, \\(\\mathbb{Z}^3\\)-periodic velocity field (so \\(u_0 \\in H^s(\\mathbb{T}^3)\\)). Let \\(T_*\\) be the supremum of the times \\(T\\) for which a smooth \\(\\mathbb{Z}^3\\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \\(u_0\\) exists on \\([0, T]\\), and let \\((u, p)\\) be such a solution on \\([0, T]\\) for every \\(0 < T < T_*\\). Write \\(\\|S(t)\\|_{L^\\infty} = \\sup_x \\|S(t,x)\\|\\) with \\(S = \\tfrac12(\\nabla u + (\\nabla u)^\\top)\\) and \\(\\|\\cdot\\|\\) the operator norm. Suppose that Form B holds: \\(\\int_0^T \\|S(t)\\|_{L^\\infty}\\,dt \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\) for every \\(0 \\le T < T_*\\), where \\(C_*\\) is a real function of \\(\\|u_0\\|_{H^s}\\), \\(\\nu\\) and \\(T\\) only that is bounded on every bounded time interval. Then \\(T_* = \\infty\\), \\(u\\) and \\(p\\) are \\(C^\\infty\\) on \\([0, \\infty) \\times \\mathbb{R}^3\\), and \\((u, p)\\) is a \\(\\mathbb{Z}^3\\)-periodic solution of the Navier–Stokes equations with datum \\(u_0\\) on \\([0, \\infty)\\)."
       },
-      "formal_proof": "NSFormB.global_of_formB_strain_kato",
+      "formal_proof": "NSFormB.global_of_formB_strain_real",
       "shared_vocabulary": [],
       "public": [
         "NSFormB.global_of_formB_strain_kato_paper"
       ],
-      "paper_claim_sha256": "d7652927c7dfec9afa3078c8b380f8a9cb807c01b4df6168af7055df52f7c82b",
-      "formal_claim_sha256": "03e56f03807746a16ae9c13c3a7b7f6b4ea6747f813ecbdc73baebd260e4d8d7",
+      "paper_claim_sha256": "74b9383daf53d33a58b2c243b2a7c4b918bc13fbbb5795697b112c10e0462c5d",
+      "formal_claim_sha256": "fe0badba0b3c69f8facd1ca7b44eae587396436e0648433d7abe7bcfd818f972",
       "named_hypotheses": [
-        "NSFormB.LogMaximumInequalityAlong (log-maximum inequality, classical, not yet formalized)",
-        "NSFormB.FormBAlong (Form B, OPEN)"
+        "NSFormB.FormBAlong (Form B, OPEN)",
+        "NSFormB.ConstantLocallyBounded (C* bounded on bounded time intervals)"
+      ],
+      "proved_former_hypotheses": [
+        "NSFormB.LogMaximumInequalityAlong (NSFormB.LogMax.logMaximumInequalityAlong_of_maximal)"
       ],
       "supersedes": "FormBStrainReductionAbstract (truth-gate.lock.json), kept as a separate weaker lock"
     }

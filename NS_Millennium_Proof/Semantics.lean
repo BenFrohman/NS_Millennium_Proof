@@ -43,7 +43,7 @@ consequences".
 Third paper (lock id `FormBStrainReductionAbstract`, Lean namespace `FormBStrainReduction`, kept as a
 separate weaker theorem; the real-solution version is the `NSFormB` library; checked by the in-build gate against
 `truth-gate.lock.json`): `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256
-`e2a95661c81de0af1d3445c4edcf846f8f7f28171ff39aebd01f6f8d8756be3c`, section "Lean-checked statement".
+`238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025`, section "Lean-checked statement".
 
 Scope: CONDITIONAL. The envelope and periodic-tether reductions stay implications from open
 hypotheses. Theorem 1.1 is the comparison ceiling along one classical periodic smooth
@@ -365,7 +365,7 @@ end TetherTheorem
 namespace FormBStrainReduction
 
 /-- Paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, section "Lean-checked statement"
-(sha256 `e2a95661c81de0af1d3445c4edcf846f8f7f28171ff39aebd01f6f8d8756be3c`). Verbatim: "Suppose that along every solution the log-maximum inequality holds
+(sha256 `238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025`). Verbatim: "Suppose that along every solution the log-maximum inequality holds
 in the exponentiated form \(M(T) \le M(0)\exp\int_0^T \|S(t)\|_{L^\infty}\,dt\), that \(M(0)\) is
 bounded by a function of the initial datum, that the Beale–Kato–Majda criterion holds, and that
 Form B holds with a nondecreasing constant \(C_*(\|u_0\|_{H^s}, \nu, T)\) that depends on nothing

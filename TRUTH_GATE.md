@@ -108,7 +108,7 @@ For every real viscosity $\nu$, the zero velocity and the zero pressure form a c
 
 Kept as a separate, weaker theorem. The headline lock is `FormBStrainReduction` of the `NSFormB` library below.
 
-* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `e2a95661c81de0af1d3445c4edcf846f8f7f28171ff39aebd01f6f8d8756be3c`
+* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025`
 * section: Lean-checked statement, subsection "Earlier abstract version (kept as a separate, weaker theorem)"
 * formal proof: `NavierStokes.FormB.global_of_formB_strain`
 * public theorem(s): `NavierStokes.FormB.global_of_formB_strain_paper`
@@ -126,9 +126,9 @@ Suppose that along every solution the log-maximum inequality holds in the expone
 
 ### `FormBStrainReduction` (LOCKED; library `NSFormB`, lock file `truth-gate-formb.lock.json`)
 
-* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `e2a95661c81de0af1d3445c4edcf846f8f7f28171ff39aebd01f6f8d8756be3c`
+* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025`
 * section: Lean-checked statement
-* formal proof: `NSFormB.global_of_formB_strain_kato` (`NSFormB/Basic.lean`)
+* formal proof: `NSFormB.global_of_formB_strain_real` (`NSFormB/LogMax.lean`)
 * public theorem(s): `NSFormB.global_of_formB_strain_kato_paper` (`NSFormB/Public.lean`)
 * semantics: `NSFormB/Semantics.lean`, checked in-build by `NSFormB.lean`
   (`#eval TruthGate.runTruthGate "truth-gate-formb.lock.json"`). `NSFormB` is a separate library
@@ -136,15 +136,16 @@ Suppose that along every solution the log-maximum inequality holds in the expone
   `NS_Millennium_Proof/Modules`.
 * scope: the real maximal smooth periodic solution of the unmodified, unforced Navier–Stokes
   equations (smooth divergence-free periodic data). Proved, not assumed: Beale–Kato–Majda, local
-  existence, the `C^∞` conclusion; no bound on `M(0)`, no monotonicity of `C_*`, no integrability
-  of `‖S‖_{L^∞}` is assumed. Named hypotheses: `LogMaximumInequalityAlong` (classical, not yet
-  formalized) and `FormBAlong` (OPEN), with `C_*` bounded on bounded time intervals. Not Clay (B).
+  existence, the log-maximum inequality (`NSFormB.LogMax.logMaximumInequalityAlong_of_maximal`),
+  the `C^∞` conclusion; no bound on `M(0)`, no monotonicity of `C_*`, no integrability of
+  `‖S‖_{L^∞}` is assumed. Only named hypothesis: `FormBAlong` (OPEN), with `C_*` bounded on bounded
+  time intervals. Not Clay (B).
 * transcription: PENDING AUTHOR APPROVAL.
 
 Verbatim quote:
 
 ```
-Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(M(t) = \sup_x |\omega(t,x)|\) with \(\omega = \nabla \times u\), and \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that the log-maximum inequality \(M(T) \le M(0)\exp\int_0^T \|S(t)\|_{L^\infty}\,dt\) holds for every \(0 \le T < T_*\), and that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
+Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
 ```
 
 ## What fails the gate (and therefore `lake build`)

@@ -4,18 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
-import NSFormB.Basic
+import NSFormB.LogMax
 import PeriodicNSContinuation.Semantics
 
 /-!
 # Semantics lock (Truth Gate) for `FormBStrainReduction`
 
 PAPER_PATH: docs/OFFICIAL_CONDITIONAL_THEOREM.md
-PAPER_SHA256: e2a95661c81de0af1d3445c4edcf846f8f7f28171ff39aebd01f6f8d8756be3c
+PAPER_SHA256: 238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025
 PAPER_SECTION: "Lean-checked statement"
 
 PAPER_QUOTE_BEGIN
-Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(M(t) = \sup_x |\omega(t,x)|\) with \(\omega = \nabla \times u\), and \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that the log-maximum inequality \(M(T) \le M(0)\exp\int_0^T \|S(t)\|_{L^\infty}\,dt\) holds for every \(0 \le T < T_*\), and that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
+Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
 PAPER_QUOTE_END
 
 **Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). Until the author
@@ -28,8 +28,8 @@ transcriptions `TruthGate.paperSolOn` (smooth periodic solution on `[0, T]`), `T
 Gate (`PeriodicNSContinuation/Semantics.lean`), which are written with Mathlib only. It never
 mentions `formal_claim`, the formal proof, or any `NSFormB` definition.
 
-Scope: CONDITIONAL. The log-maximum inequality is a named hypothesis, Form B is an open named
-hypothesis. Nothing here is a proof of the Navier–Stokes Millennium problem.
+Scope: CONDITIONAL. Form B is the only open named hypothesis (with local boundedness of `C*`);
+the log-maximum inequality is proved (`NSFormB.LogMax.logMaximumInequalityAlong_of_maximal`). Nothing here is a proof of the Navier–Stokes Millennium problem.
 -/
 
 open Set MeasureTheory FeffermanClayNS NavierStokes3D PeriodicNSContinuation
@@ -58,7 +58,7 @@ noncomputable def paperHsNorm (s : ℝ)
             ∑ j : Fin 3, ((q.1 j : ℝ) : ℂ) * (x j : ℂ))‖ ^ 2)
 
 /-- Paper, section "Lean-checked statement" of `docs/OFFICIAL_CONDITIONAL_THEOREM.md`
-(sha256 `e2a95661c81de0af1d3445c4edcf846f8f7f28171ff39aebd01f6f8d8756be3c`), transcribed literally. -/
+(sha256 `238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025`), transcribed literally. -/
 def paper_claim : Prop :=
   ∀ ν s : ℝ, 0 < ν → 5 / 2 < s →
   ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
@@ -70,10 +70,6 @@ def paper_claim : Prop :=
     (∀ T : ℝ, 0 < T → (T : EReal) < TruthGate.paperTstar ν u₀ →
       TruthGate.paperSolOn ν u₀ T u p) →
   ∀ Cstar : ℝ → ℝ → ℝ → ℝ,
-    (∀ T : ℝ, 0 ≤ T → (T : EReal) < TruthGate.paperTstar ν u₀ →
-      (⨆ x, ‖TruthGate.paperCurl (u T) x‖) ≤
-        (⨆ x, ‖TruthGate.paperCurl (u 0) x‖) *
-          Real.exp (∫ t in (0 : ℝ)..T, paperStrainLinf (u t))) →
     (∀ T : ℝ, 0 ≤ T → (T : EReal) < TruthGate.paperTstar ν u₀ →
       ∫ t in (0 : ℝ)..T, paperStrainLinf (u t) ≤ Cstar (paperHsNorm s u₀) ν T) →
     (∀ T₀ : ℝ, ∃ B : ℝ, ∀ T ∈ Set.Icc (0 : ℝ) T₀, Cstar (paperHsNorm s u₀) ν T ≤ B) →
@@ -92,14 +88,13 @@ def paper_claim : Prop :=
     (∀ t ≥ (0 : ℝ), ∀ x (j : Fin 3),
       u t (x + EuclideanSpace.single j 1) = u t x ∧ p t (x + EuclideanSpace.single j 1) = p t x)
 
-/-- What Lean proves (`NSFormB.global_of_formB_strain_kato`). -/
+/-- What Lean proves (`NSFormB.global_of_formB_strain_real`). -/
 def formal_claim : Prop :=
   ∀ ν s : ℝ, 0 < ν → 5 / 2 < s →
   ∀ u₀ : VelocityField, IsPeriodicSmoothInitialData u₀ →
   ∀ (u : TimeDependentVelocity) (p : TimeDependentPressure),
     IsPeriodicMaximalSolution ν u₀ u p →
   ∀ Cstar : ℝ → ℝ → ℝ → ℝ,
-    NSFormB.LogMaximumInequalityAlong ν u₀ u →
     NSFormB.FormBAlong ν s u₀ u Cstar →
     NSFormB.ConstantLocallyBounded Cstar (NSFormB.hsNorm s u₀) ν →
     periodicTstar ν u₀ = ⊤ ∧ IsPeriodicSmoothSolution ν u₀ (fun _ _ => 0) u p
@@ -169,14 +164,9 @@ theorem global_iff (ν : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
 and `T*` (`TruthGate.solOn_iff`, `TruthGate.tstar_eq`), and identify the norms. -/
 theorem intended_correspondence : formal_claim ↔ paper_claim := by
   constructor
-  · intro h ν s hν hs u₀ hsm hd hp u p hmax Cstar hlog hB hC
+  · intro h ν s hν hs u₀ hsm hd hp u p hmax Cstar hB hC
     have hdata : IsPeriodicSmoothInitialData u₀ := (TruthGate.data_iff u₀).2 ⟨hsm, hd, hp⟩
     have hm : IsPeriodicMaximalSolution ν u₀ u p := (maximal_iff ν u₀ u p).2 hmax
-    have hlog' : NSFormB.LogMaximumInequalityAlong ν u₀ u := by
-      intro T hT hlt
-      have := hlog T hT (lt_of_lt_of_eq hlt (TruthGate.tstar_eq ν u₀))
-      rw [TruthGate.supNorm_eq, TruthGate.supNorm_eq]
-      simpa only [strain_eq] using this
     have hB' : NSFormB.FormBAlong ν s u₀ u Cstar := by
       intro T hT hlt
       have := hB T hT (lt_of_lt_of_eq hlt (TruthGate.tstar_eq ν u₀))
@@ -184,16 +174,11 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
     have hC' : NSFormB.ConstantLocallyBounded Cstar (NSFormB.hsNorm s u₀) ν := by
       intro T₀
       simpa only [hs_eq] using hC T₀
-    obtain ⟨htop, hsol⟩ := h ν s hν hs u₀ hdata u p hm Cstar hlog' hB' hC'
+    obtain ⟨htop, hsol⟩ := h ν s hν hs u₀ hdata u p hm Cstar hB' hC'
     exact ⟨(TruthGate.tstar_eq ν u₀).symm.trans htop, (global_iff ν u₀ u p).1 hsol⟩
-  · intro h ν s hν hs u₀ hdata u p hmax Cstar hlog hB hC
+  · intro h ν s hν hs u₀ hdata u p hmax Cstar hB hC
     obtain ⟨hsm, hd, hp⟩ := (TruthGate.data_iff u₀).1 hdata
     obtain ⟨htop, hsol⟩ := h ν s hν hs u₀ hsm hd hp u p ((maximal_iff ν u₀ u p).1 hmax) Cstar
-      (by
-        intro T hT hlt
-        have := hlog T hT (lt_of_lt_of_eq hlt (TruthGate.tstar_eq ν u₀).symm)
-        rw [TruthGate.supNorm_eq, TruthGate.supNorm_eq] at this
-        simpa only [strain_eq] using this)
       (by
         intro T hT hlt
         have := hB T hT (lt_of_lt_of_eq hlt (TruthGate.tstar_eq ν u₀).symm)

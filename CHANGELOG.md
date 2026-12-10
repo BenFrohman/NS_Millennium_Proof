@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-09: the log-maximum inequality is proved; Form B is the only hypothesis left
+
+`NSFormB/LogMax.lean` proves the log-maximum inequality `M(T) ≤ M(0) exp ∫₀ᵀ ‖S(t)‖_{L^∞} dt`
+along the real maximal periodic solution (`NSFormB.LogMax.logMaximumInequalityAlong_of_maximal`,
+first-touching argument on the vorticity equation at a spatial maximum of `|ω|`). The lock
+`FormBStrainReduction` now certifies `NSFormB.global_of_formB_strain_real`, whose only named
+hypothesis is Form B (`FormBAlong`, OPEN) with `C_*` bounded on bounded time intervals. The paper
+quote drops the log-maximum hypothesis accordingly (stronger statement; transcription PENDING
+AUTHOR APPROVAL). The version with the log-maximum hypothesis stays as
+`NSFormB.global_of_formB_strain_kato` (weaker, not locked). Form B stays open; not Clay (B).
+
 ## 2026-12-09: Form B in the strain norm for the real maximal Navier–Stokes solution
 
 New library `NSFormB` (`NSFormB.lean`, `NSFormB/`), built on the pinned companion library
