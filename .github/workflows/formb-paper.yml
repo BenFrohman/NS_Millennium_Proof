@@ -52,7 +52,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          grep -qF 'PENDING AUTHOR APPROVAL' FormB_Conditional_Theorem_T3.tex
+          grep -qF 'approved by the author on 2026-12-10' FormB_Conditional_Theorem_T3.tex
+          if grep -niF 'pending' FormB_Conditional_Theorem_T3.tex; then echo "pending wording left in the paper"; exit 1; fi
           grep -qF 'CC BY 4.0' FormB_Conditional_Theorem_T3.tex
           grep -qF 'Independent Researcher, Texas, United States' FormB_Conditional_Theorem_T3.tex
           grep -qF '10.5281/zenodo.25062169 (reserved Zenodo draft, not yet published; concept DOI 10.5281/zenodo.25062168)' FormB_Conditional_Theorem_T3.tex
