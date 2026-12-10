@@ -25,8 +25,13 @@ grep -q '^import NS_Millennium_Proof.Semantics$' NS_Millennium_Proof.lean || fai
 grep -q '^#eval TruthGate.runTruthGate "truth-gate.lock.json"$' NS_Millennium_Proof.lean || fail "root does not run the in-build gate"
 grep -q 'theorem intended_correspondence' NS_Millennium_Proof/Semantics.lean || fail "no intended_correspondence"
 grep -q 'PENDING AUTHOR APPROVAL' NS_Millennium_Proof/Semantics.lean || echo "note: transcriptions no longer marked PENDING AUTHOR APPROVAL"
+[ -f truth-gate-formb.lock.json ] || fail "truth-gate-formb.lock.json missing"
+grep -q '^import NSFormB.Semantics$' NSFormB.lean || fail "NSFormB root does not import NSFormB.Semantics"
+grep -q '^#eval TruthGate.runTruthGate "truth-gate-formb.lock.json"$' NSFormB.lean || fail "NSFormB root does not run the in-build gate"
+grep -q 'PENDING AUTHOR APPROVAL' NSFormB/Semantics.lean || echo "note: NSFormB transcription no longer marked PENDING AUTHOR APPROVAL"
 python3 scripts/check_forbidden_tokens.py NS_Millennium_Proof.lean NS_Millennium_Proof/Semantics.lean \
   NS_Millennium_Proof/TruthGate.lean NS_Millennium_Proof/Modules NS_Millennium_Proof/Definitions \
+  NSFormB.lean NSFormB \
   | tee truth-gate-report/static.txt
 
 echo "== 2/5 lake build (runs the axiom audit and the in-build Truth Gate)"
@@ -62,6 +67,7 @@ PY
 
 echo "== 5/5 provenance"
 sha256sum truth-gate.lock.json NS_Millennium_Proof/Semantics.lean NS_Millennium_Proof/TruthGate.lean \
+  truth-gate-formb.lock.json NSFormB/Semantics.lean \
   > truth-gate-report/sha256.txt
 cat truth-gate-report/sha256.txt
 

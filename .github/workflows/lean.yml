@@ -50,8 +50,9 @@ jobs:
         run: |
           python3 scripts/check_forbidden_tokens.py \
             --require-imported-by scripts/StrictAxiomAudit.lean \
+            --require-imported-by scripts/StrictAxiomAuditNSFormB.lean \
             NS_Millennium_Proof.lean NS_Millennium_Proof/Modules NS_Millennium_Proof/Definitions \
-            ForMathlib
+            ForMathlib NSFormB.lean NSFormB
 
       - name: Strict whole-library axiom audit (fails on any axiom beyond propext, Classical.choice, Quot.sound)
         run: |
@@ -61,6 +62,15 @@ jobs:
           grep -q '^STRICT AUDIT PASS' strict-axiom-audit.txt
           if grep -qE 'STRICT AUDIT FAIL|axioms: \[[^]]*(sorryAx|ofReduceBool)|error:' strict-axiom-audit.txt; then exit 1; fi
           grep '^STRICT AUDIT SUMMARY' strict-axiom-audit.txt
+
+      - name: Strict axiom audit of the NSFormB library (separate environment; same rules)
+        run: |
+          set -o pipefail
+          mkdir -p cert-out
+          lake env lean scripts/StrictAxiomAuditNSFormB.lean 2>&1 | tee strict-axiom-audit-nsformb.txt cert-out/strict-axiom-audit-nsformb.txt
+          grep -q '^STRICT AUDIT PASS' strict-axiom-audit-nsformb.txt
+          if grep -qE 'STRICT AUDIT FAIL|axioms: \[[^]]*(sorryAx|ofReduceBool)|error:' strict-axiom-audit-nsformb.txt; then exit 1; fi
+          grep '^STRICT AUDIT SUMMARY' strict-axiom-audit-nsformb.txt
 
       - name: Audit envelope correction and backwards-compatible API
         run: |
