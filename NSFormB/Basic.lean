@@ -92,7 +92,11 @@ def LogMaximumInequalityAlong (ν : ℝ) (u₀ : VelocityField) (u : TimeDepende
 
 /-- **Form B along `u` (named OPEN hypothesis).** For every finite `T` with `0 ≤ T < T*`,
 `∫₀ᵀ ‖S(t)‖_{L^∞} dt ≤ C*(‖u₀‖_{H^s}, ν, T)`. `C*` is applied to the data norm, the viscosity and
-`T` only, so it cannot contain `M(t)` or any other property of the solution. Open. -/
+`T` only. Note: this predicate is stated for one datum and one solution, so when `C*` is
+quantified after `u₀` and `(u, p)` (as in `global_of_formB_strain_real`) it may depend on the
+solution; then Form B for that solution is equivalent to `T* = ∞`
+(`NSFormB.formB_iff_tstar_eq_top`). The reading with `C*` fixed before the data is
+`NSFormB.FormBUniformAlong` in `NSFormB/Uniform.lean`. Open. -/
 def FormBAlong (ν s : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
     (Cstar : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ T : ℝ, 0 ≤ T → (T : EReal) < periodicTstar ν u₀ →

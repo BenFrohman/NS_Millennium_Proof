@@ -5,12 +5,14 @@ on:
     paths:
       - "paper/formb-conditional-theorem/**"
       - "NSFormB/Semantics.lean"
+      - "docs/FORMB_READINGS.md"
       - "truth-gate-formb.lock.json"
       - ".github/workflows/formb-paper.yml"
   pull_request:
     paths:
       - "paper/formb-conditional-theorem/**"
       - "NSFormB/Semantics.lean"
+      - "docs/FORMB_READINGS.md"
       - "truth-gate-formb.lock.json"
       - ".github/workflows/formb-paper.yml"
 
@@ -26,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Lock quote check (paper Thm 3.1 == locked PAPER_QUOTE, byte for byte)
+      - name: Lock quote check (paper theorems == locked PAPER_QUOTEs == lock file quotes, byte for byte)
         shell: bash
         run: |
           set -euo pipefail
@@ -52,7 +54,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          grep -qF 'approved by the author on 2026-12-10' FormB_Conditional_Theorem_T3.tex
+          # The author's approval of a transcription is private and is not stated in the paper.
+          if grep -niE 'approved by the author|signed off|sign-off' FormB_Conditional_Theorem_T3.tex; then echo "approval wording in the paper"; exit 1; fi
           if grep -niwE 'pending' FormB_Conditional_Theorem_T3.tex; then echo "pending wording left in the paper"; exit 1; fi
           grep -qF 'CC BY 4.0' FormB_Conditional_Theorem_T3.tex
           grep -qF 'Independent Researcher, Texas, United States' FormB_Conditional_Theorem_T3.tex

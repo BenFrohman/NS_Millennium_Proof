@@ -5,22 +5,29 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import NSFormB.LogMax
+import NSFormB.Uniform
 import PeriodicNSContinuation.Semantics
 
 /-!
 # Semantics lock (Truth Gate) for `FormBStrainReduction`
 
-PAPER_PATH: docs/OFFICIAL_CONDITIONAL_THEOREM.md
-PAPER_SHA256: 2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813
-PAPER_SECTION: "Lean-checked statement"
+PAPER_PATH: docs/FORMB_READINGS.md
+PAPER_SHA256: 02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c
+PAPER_SECTION: "1. Per-solution statement (lock `FormBStrainReduction`)"
 
 PAPER_QUOTE_BEGIN
-Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
+Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of three real variables, evaluated at \((\|u_0\|_{H^s}, \nu, T)\), that may be chosen after \((u, p)\) and is bounded in \(T\) on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
 PAPER_QUOTE_END
 
-**Transcription status: APPROVED** (Frohman, Benjamin Stanley): approved by the author on 2026-12-10.
-Evidence: Ben wrote "i sign off." at 10:38 AM CT on 2026-12-10 in the Zenodo Depositor chat, as a
-direct reply to a list of lock approvals awaiting sign-off that included this lock.
+**Transcription status: PENDING AUTHOR APPROVAL.** The quote was reworded on 2026-12-10 to say
+that `C*` may be chosen after `(u, p)`, which is what the Lean statement (unchanged) says; the
+earlier wording ("a real function of ‖u₀‖_{H^s}, ν and T only") read as a uniform constant. The
+earlier approval covered the earlier wording and does not carry over. The statement hashes are
+unchanged.
+
+The same file holds two further locks, `FormBPerSolutionEquivalence` and `FormBUniformReduction`,
+with their own quotes from `docs/FORMB_READINGS.md` (sections 2 and 3), also PENDING AUTHOR
+APPROVAL.
 
 `paper_claim` is written from the quote above with Mathlib notions only, plus the paper-side
 transcriptions `TruthGate.paperSolOn` (smooth periodic solution on `[0, T]`), `TruthGate.paperTstar`
@@ -57,8 +64,8 @@ noncomputable def paperHsNorm (s : ℝ)
           Complex.exp (-(2 * Real.pi * Complex.I) *
             ∑ j : Fin 3, ((q.1 j : ℝ) : ℂ) * (x j : ℂ))‖ ^ 2)
 
-/-- Paper, section "Lean-checked statement" of `docs/OFFICIAL_CONDITIONAL_THEOREM.md`
-(sha256 `2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813`), transcribed literally. -/
+/-- Paper, section 1 of `docs/FORMB_READINGS.md` (the quote above), transcribed literally. `C*` is
+quantified after the datum and the solution. -/
 def paper_claim : Prop :=
   ∀ ν s : ℝ, 0 < ν → 5 / 2 < s →
   ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
@@ -190,5 +197,242 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
 -- TRUTH-GATE LOCK END
 
 end FormBStrainReduction
+
+/-! ## Paper-side vocabulary for the locks `FormBPerSolutionEquivalence` and `FormBUniformReduction`
+
+Written from `docs/FORMB_READINGS.md` with Mathlib notions, the companion library's paper-side
+`TruthGate.paperSolOn` / `TruthGate.paperTstar`, and the paper-side norms
+`FormBStrainReduction.paperStrainLinf` / `FormBStrainReduction.paperHsNorm` above. Nothing here
+mentions an `NSFormB` definition. -/
+
+namespace FormBReadingsPaper
+
+/-- Paper: `u₀` is smooth, divergence-free and `ℤ³`-periodic (unit shifts). -/
+def Data (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) : Prop :=
+  ContDiff ℝ (⊤ : ℕ∞) u₀ ∧
+    (∀ x, ∑ i : Fin 3, fderiv ℝ (fun y => u₀ y i) x (EuclideanSpace.single i 1) = 0) ∧
+    (∀ x (j : Fin 3), u₀ (x + EuclideanSpace.single j 1) = u₀ x)
+
+/-- Paper: `(u, p)` is a maximal solution from `u₀`: a smooth periodic solution on `[0, T]` for
+every `0 < T < T*(u₀)`. -/
+def Maximal (ν : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+    (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ) : Prop :=
+  ∀ T : ℝ, 0 < T → (T : EReal) < TruthGate.paperTstar ν u₀ → TruthGate.paperSolOn ν u₀ T u p
+
+/-- Paper: `(u, p)` is `C^∞` on `[0, ∞) × ℝ³` and a `ℤ³`-periodic solution with datum `u₀` on
+`[0, ∞)`. -/
+def Global (ν : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+    (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ) : Prop :=
+    ContDiffOn ℝ ∞ (fun q : ℝ × EuclideanSpace ℝ (Fin 3) => u q.1 q.2)
+      (Set.Ici (0 : ℝ) ×ˢ Set.univ) ∧
+    ContDiffOn ℝ ∞ (fun q : ℝ × EuclideanSpace ℝ (Fin 3) => p q.1 q.2)
+      (Set.Ici (0 : ℝ) ×ˢ Set.univ) ∧
+    (∀ t ≥ (0 : ℝ), ∀ x,
+      derivWithin (fun s => u s x) (Set.Ici (0 : ℝ)) t + fderiv ℝ (u t) x (u t x) =
+        ν • ∑ i : Fin 3, fderiv ℝ (fun y => fderiv ℝ (u t) y (EuclideanSpace.single i 1)) x
+            (EuclideanSpace.single i 1) - ∇ (p t) x) ∧
+    (∀ t ≥ (0 : ℝ), ∀ x,
+      ∑ i : Fin 3, fderiv ℝ (fun y => u t y i) x (EuclideanSpace.single i 1) = 0) ∧
+    (∀ x, u 0 x = u₀ x) ∧
+    (∀ t ≥ (0 : ℝ), ∀ x (j : Fin 3),
+      u t (x + EuclideanSpace.single j 1) = u t x ∧ p t (x + EuclideanSpace.single j 1) = p t x)
+
+/-- Paper: `∫₀ᵀ ‖S(t)‖_{L^∞} dt ≤ C*(‖u₀‖_{H^s}, ν, T)` for every `0 ≤ T < T*`. -/
+def BoundBelowTstar (ν s : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+    (Cstar : ℝ → ℝ → ℝ → ℝ) : Prop :=
+  ∀ T : ℝ, 0 ≤ T → (T : EReal) < TruthGate.paperTstar ν u₀ →
+    ∫ t in (0 : ℝ)..T, FormBStrainReduction.paperStrainLinf (u t) ≤
+      Cstar (FormBStrainReduction.paperHsNorm s u₀) ν T
+
+/-- Paper: `∫₀ᵗ ‖S(τ)‖_{L^∞} dτ ≤ C*(‖u₀‖_{H^s}, ν, T)` for every real `T` and every `t` with
+`0 ≤ t ≤ T` and `t < T*`. -/
+def BoundEveryHorizon (ν s : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+    (Cstar : ℝ → ℝ → ℝ → ℝ) : Prop :=
+  ∀ T t : ℝ, 0 ≤ t → t ≤ T → (t : EReal) < TruthGate.paperTstar ν u₀ →
+    ∫ τ in (0 : ℝ)..t, FormBStrainReduction.paperStrainLinf (u τ) ≤
+      Cstar (FormBStrainReduction.paperHsNorm s u₀) ν T
+
+/-- Paper: `T ↦ C*(d, ν, T)` is bounded on every interval `[0, T₀]`. -/
+def BoundedOnIntervals (Cstar : ℝ → ℝ → ℝ → ℝ) (d ν : ℝ) : Prop :=
+  ∀ T₀ : ℝ, ∃ B : ℝ, ∀ T ∈ Set.Icc (0 : ℝ) T₀, Cstar d ν T ≤ B
+
+end FormBReadingsPaper
+
+/-! Translation lemmas between the formal and the paper vocabulary (used by the correspondences
+below; they are not lock statements). -/
+
+namespace FormBReadingsBridge
+
+open FormBReadingsPaper
+
+theorem data_iff (u₀ : VelocityField) : IsPeriodicSmoothInitialData u₀ ↔ Data u₀ := by
+  unfold Data
+  exact TruthGate.data_iff u₀
+
+theorem maximal_iff (ν : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
+    (p : TimeDependentPressure) : IsPeriodicMaximalSolution ν u₀ u p ↔ Maximal ν u₀ u p := by
+  unfold Maximal
+  exact FormBStrainReduction.maximal_iff ν u₀ u p
+
+theorem global_iff (ν : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
+    (p : TimeDependentPressure) :
+    IsPeriodicSmoothSolution ν u₀ (fun _ _ => 0) u p ↔ Global ν u₀ u p := by
+  unfold Global
+  exact FormBStrainReduction.global_iff ν u₀ u p
+
+theorem along_iff (ν s : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
+    (Cstar : ℝ → ℝ → ℝ → ℝ) : NSFormB.FormBAlong ν s u₀ u Cstar ↔ BoundBelowTstar ν s u₀ u Cstar := by
+  unfold NSFormB.FormBAlong BoundBelowTstar
+  simp only [FormBStrainReduction.strain_eq, FormBStrainReduction.hs_eq, TruthGate.tstar_eq,
+    iff_self]
+
+theorem upTo_iff (ν s : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
+    (Cstar : ℝ → ℝ → ℝ → ℝ) : NSFormB.FormBUpTo ν s u₀ u Cstar ↔ BoundEveryHorizon ν s u₀ u Cstar := by
+  unfold NSFormB.FormBUpTo BoundEveryHorizon
+  simp only [FormBStrainReduction.strain_eq, FormBStrainReduction.hs_eq, TruthGate.tstar_eq,
+    iff_self]
+
+theorem bdd_iff (Cstar : ℝ → ℝ → ℝ → ℝ) (d ν : ℝ) :
+    NSFormB.ConstantLocallyBounded Cstar d ν ↔ BoundedOnIntervals Cstar d ν := by
+  unfold NSFormB.ConstantLocallyBounded BoundedOnIntervals
+  exact Iff.rfl
+
+theorem uniform_iff (ν s : ℝ) (Cstar : ℝ → ℝ → ℝ → ℝ) :
+    NSFormB.FormBUniform ν s Cstar ↔
+      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), Data u₀ →
+        ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
+          Maximal ν u₀ u p → BoundEveryHorizon ν s u₀ u Cstar := by
+  unfold NSFormB.FormBUniform
+  simp only [FormBReadingsBridge.data_iff, FormBReadingsBridge.maximal_iff,
+    FormBReadingsBridge.upTo_iff, iff_self]
+
+theorem uniformAlong_iff (ν s : ℝ) (Cstar : ℝ → ℝ → ℝ → ℝ) :
+    NSFormB.FormBUniformAlong ν s Cstar ↔
+      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), Data u₀ →
+        ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
+          Maximal ν u₀ u p → BoundBelowTstar ν s u₀ u Cstar := by
+  unfold NSFormB.FormBUniformAlong
+  simp only [FormBReadingsBridge.data_iff, FormBReadingsBridge.maximal_iff,
+    FormBReadingsBridge.along_iff, iff_self]
+
+end FormBReadingsBridge
+
+/-!
+# Semantics lock (Truth Gate) for `FormBPerSolutionEquivalence`
+
+PAPER_PATH: docs/FORMB_READINGS.md
+PAPER_SECTION: "2. Per-solution reading: Form B for one solution is equivalent to \(T_* = \infty\) (lock `FormBPerSolutionEquivalence`)"
+
+PAPER_QUOTE_BEGIN FormBPerSolutionEquivalence
+Let \(\nu > 0\) and \(s \in \mathbb{R}\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field, let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Then (b) holds if and only if (a) holds, and (c) holds if and only if (a) holds, where: (a) \(T_* = \infty\); (b) there is a real function \(C_*\) of three real variables such that \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\) and \(T \mapsto C_*(\|u_0\|_{H^s}, \nu, T)\) is bounded on every interval \([0, T_0]\); (c) there is a real function \(C_*\) of three real variables such that \(\int_0^t \|S(\tau)\|_{L^\infty}\,d\tau \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every real \(T\) and every \(t\) with \(0 \le t \le T\) and \(t < T_*\). In (b) and (c), \(C_*\) may be chosen after \((u, p)\).
+PAPER_QUOTE_END FormBPerSolutionEquivalence
+
+**Transcription status: PENDING AUTHOR APPROVAL.**
+-/
+
+namespace FormBPerSolutionEquivalence
+
+-- TRUTH-GATE LOCK BEGIN
+/-- Paper, section 2 of `docs/FORMB_READINGS.md`, transcribed literally. `C*` is quantified after
+the datum and the solution. -/
+def paper_claim : Prop :=
+  ∀ ν s : ℝ, 0 < ν → ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+  ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ), FormBReadingsPaper.Maximal ν u₀ u p →
+    ((∃ Cstar : ℝ → ℝ → ℝ → ℝ, FormBReadingsPaper.BoundBelowTstar ν s u₀ u Cstar ∧
+        FormBReadingsPaper.BoundedOnIntervals Cstar (FormBStrainReduction.paperHsNorm s u₀) ν) ↔
+      TruthGate.paperTstar ν u₀ = ⊤) ∧
+    ((∃ Cstar : ℝ → ℝ → ℝ → ℝ, FormBReadingsPaper.BoundEveryHorizon ν s u₀ u Cstar) ↔
+      TruthGate.paperTstar ν u₀ = ⊤)
+
+/-- What Lean proves (`NSFormB.formB_perSolution_equivalence`). -/
+def formal_claim : Prop :=
+  ∀ ν s : ℝ, 0 < ν → ∀ u₀ : VelocityField, IsPeriodicSmoothInitialData u₀ →
+  ∀ (u : TimeDependentVelocity) (p : TimeDependentPressure), IsPeriodicMaximalSolution ν u₀ u p →
+    ((∃ Cstar : ℝ → ℝ → ℝ → ℝ, NSFormB.FormBAlong ν s u₀ u Cstar ∧
+        NSFormB.ConstantLocallyBounded Cstar (NSFormB.hsNorm s u₀) ν) ↔
+      periodicTstar ν u₀ = ⊤) ∧
+    ((∃ Cstar : ℝ → ℝ → ℝ → ℝ, NSFormB.FormBUpTo ν s u₀ u Cstar) ↔ periodicTstar ν u₀ = ⊤)
+
+/-- **Fixed once.** The correspondence: translate the data and maximal-solution predicates, `T*`,
+the two forms of Form B, the `H^s` norm and local boundedness. -/
+theorem intended_correspondence : formal_claim ↔ paper_claim := by
+  unfold formal_claim paper_claim
+  simp only [FormBReadingsBridge.data_iff, FormBReadingsBridge.maximal_iff,
+    FormBReadingsBridge.along_iff, FormBReadingsBridge.upTo_iff, FormBReadingsBridge.bdd_iff,
+    FormBStrainReduction.hs_eq, TruthGate.tstar_eq, iff_self]
+-- TRUTH-GATE LOCK END
+
+end FormBPerSolutionEquivalence
+
+/-!
+# Semantics lock (Truth Gate) for `FormBUniformReduction`
+
+PAPER_PATH: docs/FORMB_READINGS.md
+PAPER_SECTION: "3. Uniform reading: one \(C_*\) fixed before the data (lock `FormBUniformReduction`)"
+
+PAPER_QUOTE_BEGIN FormBUniformReduction
+Let \(\nu > 0\) and \(s \in \mathbb{R}\), and let \(C_*\) be one real function of three real variables, fixed before the data. For a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field \(u_0\), let \(T_*(u_0)\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and call \((u, p)\) a maximal solution from \(u_0\) if it is such a solution on \([0, T]\) for every \(0 < T < T_*(u_0)\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. (i) Suppose that uniform Form B holds: for every such \(u_0\), every maximal solution \((u, p)\) from \(u_0\), every real \(T\) and every \(t\) with \(0 \le t \le T\) and \(t < T_*(u_0)\), \(\int_0^t \|S(\tau)\|_{L^\infty}\,d\tau \le C_*(\|u_0\|_{H^s}, \nu, T)\). Then for every such \(u_0\): \(T_*(u_0) = \infty\), a maximal solution from \(u_0\) exists, and every maximal solution \((u, p)\) from \(u_0\) is \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\) and is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\). (ii) The same conclusion holds if instead, for every such \(u_0\), every maximal solution \((u, p)\) from \(u_0\) and every \(0 \le T < T_*(u_0)\), \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\), and for every real \(d\) the function \(T \mapsto C_*(d, \nu, T)\) is bounded on every interval \([0, T_0]\).
+PAPER_QUOTE_END FormBUniformReduction
+
+**Transcription status: PENDING AUTHOR APPROVAL.**
+-/
+
+namespace FormBUniformReduction
+
+-- TRUTH-GATE LOCK BEGIN
+/-- Paper, section 3 of `docs/FORMB_READINGS.md`, transcribed literally. `C*` is quantified before
+the data. -/
+def paper_claim : Prop :=
+  ∀ ν s : ℝ, 0 < ν → ∀ Cstar : ℝ → ℝ → ℝ → ℝ,
+    ((∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+        ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
+          FormBReadingsPaper.Maximal ν u₀ u p →
+            FormBReadingsPaper.BoundEveryHorizon ν s u₀ u Cstar) →
+      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+        TruthGate.paperTstar ν u₀ = ⊤ ∧
+        (∃ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
+          FormBReadingsPaper.Maximal ν u₀ u p) ∧
+        ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
+          FormBReadingsPaper.Maximal ν u₀ u p → FormBReadingsPaper.Global ν u₀ u p) ∧
+    ((∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+        ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
+          FormBReadingsPaper.Maximal ν u₀ u p →
+            FormBReadingsPaper.BoundBelowTstar ν s u₀ u Cstar) →
+      (∀ d : ℝ, FormBReadingsPaper.BoundedOnIntervals Cstar d ν) →
+      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+        TruthGate.paperTstar ν u₀ = ⊤ ∧
+        (∃ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
+          FormBReadingsPaper.Maximal ν u₀ u p) ∧
+        ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
+          FormBReadingsPaper.Maximal ν u₀ u p → FormBReadingsPaper.Global ν u₀ u p)
+
+/-- What Lean proves (`NSFormB.formB_uniform_reduction`). -/
+def formal_claim : Prop :=
+  ∀ ν s : ℝ, 0 < ν → ∀ Cstar : ℝ → ℝ → ℝ → ℝ,
+    (NSFormB.FormBUniform ν s Cstar →
+      ∀ u₀ : VelocityField, IsPeriodicSmoothInitialData u₀ →
+        periodicTstar ν u₀ = ⊤ ∧
+        (∃ (u : TimeDependentVelocity) (p : TimeDependentPressure),
+          IsPeriodicMaximalSolution ν u₀ u p) ∧
+        ∀ (u : TimeDependentVelocity) (p : TimeDependentPressure),
+          IsPeriodicMaximalSolution ν u₀ u p → IsPeriodicSmoothSolution ν u₀ (fun _ _ => 0) u p) ∧
+    (NSFormB.FormBUniformAlong ν s Cstar → (∀ d : ℝ, NSFormB.ConstantLocallyBounded Cstar d ν) →
+      ∀ u₀ : VelocityField, IsPeriodicSmoothInitialData u₀ →
+        periodicTstar ν u₀ = ⊤ ∧
+        (∃ (u : TimeDependentVelocity) (p : TimeDependentPressure),
+          IsPeriodicMaximalSolution ν u₀ u p) ∧
+        ∀ (u : TimeDependentVelocity) (p : TimeDependentPressure),
+          IsPeriodicMaximalSolution ν u₀ u p → IsPeriodicSmoothSolution ν u₀ (fun _ _ => 0) u p)
+
+/-- **Fixed once.** The correspondence: translate uniform Form B, the data predicate, the
+maximal-solution predicate, `T*`, local boundedness and the global conclusion. -/
+theorem intended_correspondence : formal_claim ↔ paper_claim := by
+  unfold formal_claim paper_claim
+  simp only [FormBReadingsBridge.uniform_iff, FormBReadingsBridge.uniformAlong_iff,
+    FormBReadingsBridge.data_iff, FormBReadingsBridge.maximal_iff, FormBReadingsBridge.global_iff,
+    FormBReadingsBridge.bdd_iff, TruthGate.tstar_eq, iff_self]
+-- TRUTH-GATE LOCK END
+
+end FormBUniformReduction
 
 end NSFormB.Semantics
