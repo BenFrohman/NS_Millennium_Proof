@@ -1,0 +1,287 @@
+% Copyright (c) 2026 Benjamin Stanley Frohman. This paper is licensed under CC BY 4.0.
+% The Lean code in the repository BenFrohman/NS_Millennium_Proof is licensed under Apache-2.0.
+% Typeset with frohman-paper.sty (XeLaTeX via Tectonic).
+% DRAFT. Main theorem copied verbatim from the Truth Gate lock FormBStrainReduction
+% (NSFormB/Semantics.lean, PAPER_QUOTE_BEGIN ... PAPER_QUOTE_END). See check_lock_quote.sh.
+\documentclass[11pt]{article}
+\usepackage{frohman-paper}
+\hypersetup{pdftitle={A conditional global regularity theorem for the Navier--Stokes equations on the three-torus: Form B of the strain integral implies T*=infinity and C-infinity solutions, checked in Lean 4},pdfauthor={Benjamin Stanley Frohman}}
+
+% ---- Licence footer: paper CC BY 4.0, code Apache-2.0 ----
+\fancyfoot[C]{}\fancyfoot[L]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ paper CC~BY~4.0 $\cdot$ code Apache-2.0}\fancyfoot[R]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ paper CC~BY~4.0 $\cdot$ code Apache-2.0}\fancyfoot[R]{\thepage}}
+
+\renewcommand{\shorttitle}{Form B implies global regularity on $\mathbb{T}^3$}
+\renewcommand{\paperdate}{Draft of December 10, 2026 (America/Chicago)}
+\renewcommand{\mscclasses}{35Q30, 76D05, 35B65, 68V15, 03B35}
+\newcommand{\paperdoiplaceholder}{[DOI to be assigned on deposit]}
+\renewcommand{\frohmantitle}[1]{%
+  \thispagestyle{plain}%
+  \begin{center}
+  {\small\scshape\color{red!60!black} Draft --- not peer reviewed --- conditional theorem; not a solution of the Clay problem\par}\vspace{10pt}
+  {\LARGE\bfseries #1\par}\vspace{8pt}
+  {\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
+  {\small Independent Researcher, Texas, United States\par}\vspace{2pt}
+  {\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad GitHub \href{https://github.com/BenFrohman/NS_Millennium_Proof}{\nolinkurl{BenFrohman/NS_Millennium_Proof}}\par}\vspace{2pt}
+  {\small\paperdate\par}\vspace{2pt}
+  {\small DOI: \paperdoiplaceholder\par}
+  \end{center}\vspace{4pt}}
+
+\DeclareUrlCommand\sha{\def\UrlFont{\upshape\ttfamily\small}}
+\newcommand{\Linf}{L^{\infty}}
+\newcommand{\Hs}{H^{s}}
+\newcommand{\Cstar}{C_{*}}
+\newcommand{\Mvort}{M}
+\newcommand{\FormB}{\mathrm{Form\ B}}
+\renewcommand{\Tstar}{T_{*}}
+
+\begin{document}
+\frohmantitle{A conditional global regularity theorem for Navier--Stokes on $\mathbb{T}^3$: Form~B of the strain integral implies $T_*=\infty$ and $C^\infty$ solutions, checked in Lean~4}
+
+\begin{abstract}
+We prove, and check in the Lean~4 proof assistant, a conditional theorem for the unmodified, unforced incompressible Navier--Stokes equations on $\mathbb{T}^3=\mathbb{R}^3/\mathbb{Z}^3$ with viscosity $\nu>0$. Let $u_0$ be smooth, divergence-free and $\mathbb{Z}^3$-periodic, and let $(u,p)$ be the maximal smooth periodic solution on $[0,\Tstar)$. Assume (i)~\emph{Form~B}: $\int_0^T\|S(t)\|_{L^\infty}\,dt\le \Cstar(\|u_0\|_{H^s},\nu,T)$ for every $0\le T<\Tstar$, where $S$ is the strain tensor and $s>5/2$; and (ii)~$\Cstar$ is bounded on every bounded time interval. Then $\Tstar=\infty$ and $(u,p)$ is a $\mathbb{Z}^3$-periodic solution that is $C^\infty$ on $[0,\infty)\times\mathbb{R}^3$. The log-maximum inequality $\|\omega(T)\|_{L^\infty}\le\|\omega(0)\|_{L^\infty}\exp\int_0^T\|S\|_{L^\infty}\,dt$ is proved in Lean for every maximal solution, and the Beale--Kato--Majda criterion, local existence and the $C^\infty$ conclusion are proved in Lean as well. The only assumptions are the two named hypotheses (i) and (ii). Form~B is an open estimate, so this is a conditional theorem. The data are smooth; rough $H^s$ data are not covered. The statement is locked by a Truth Gate whose author approval is pending.
+\end{abstract}
+\begin{mscblock}\msc\end{mscblock}
+
+\section{Introduction}\label{sec:intro}
+The global regularity problem for the three-dimensional Navier--Stokes equations on the torus is stated by Fefferman~\cite{Fefferman2006} as Statement~(B) of the Clay Millennium Problem: for smooth, divergence-free, periodic data, does a smooth periodic solution exist for all time? Local existence of smooth solutions is classical~\cite{Kato1972,FujitaKato1964}, and the Beale--Kato--Majda (BKM) theorem~\cite{BKM1984} reduces continuation to control of $\int_0^T\|\omega\|_{L^\infty}\,dt$, where $\omega=\nabla\times u$ is the vorticity. Constantin--Fefferman~\cite{ConstantinFefferman1993} and Majda--Bertozzi~\cite{MajdaBertozzi2002} give the standard vorticity-stretching picture in which the strain $S=\tfrac12(\nabla u+(\nabla u)^{\top})$ drives growth of $\omega$.
+
+This paper records one implication and its machine verification. The \emph{log-maximum inequality} bounds $\log\|\omega\|_{L^\infty}$ by the time integral of $\|S\|_{L^\infty}$. If that integral is bounded by a quantity depending only on the data norm, the viscosity and the time (\emph{Form~B}), vorticity stays bounded on every finite interval, BKM rules out finite-time blow-up, and the solution is global and $C^\infty$.
+
+\begin{scopebox}
+\textbf{What is and is not claimed.} \Cref{thm:main} is a conditional theorem. It assumes two named hypotheses, stated in \cref{sec:setting}: Form~B (\cref{hyp:formB}) and local boundedness of $\Cstar$ (\cref{hyp:Cbdd}). Form~B for arbitrary large data on arbitrary finite time intervals is an open estimate. Nothing here solves Clay Statement~(B). The data are smooth, divergence-free and $\mathbb{Z}^3$-periodic; rough $H^s$ data are not covered.
+\end{scopebox}
+
+\paragraph{Contents.} \Cref{sec:setting} fixes the setting and states the two hypotheses. \Cref{sec:main} states the main theorem, copied verbatim from the Truth Gate lock. \Cref{sec:proof} gives the proof, with each step matched to a Lean declaration. \Cref{sec:lean} describes the Lean development, the Truth Gate and the continuous-integration record. \Cref{sec:scope} states precisely what remains open. \Cref{sec:prov} records provenance, licensing and acknowledgments.
+
+\section{Setting, notation and the two named hypotheses}\label{sec:setting}
+Throughout, $\nu>0$ and $\mathbb{T}^3=\mathbb{R}^3/\mathbb{Z}^3$. A field on $\mathbb{R}^3$ is \emph{$\mathbb{Z}^3$-periodic} if it is invariant under translation by each standard basis vector. We write $\|\cdot\|$ for the Euclidean norm on vectors and the operator norm on matrices.
+
+\subsection*{Equations and solutions}
+The \emph{unmodified, unforced incompressible Navier--Stokes equations} for $(u,p)$ are
+\begin{equation}\label{eq:NS}
+\partial_t u+(u\cdot\nabla)u=\nu\Delta u-\nabla p,\qquad \nabla\cdot u=0,\qquad u(0,\cdot)=u_0 .
+\end{equation}
+For $T>0$, a \emph{smooth periodic solution on $[0,T]$} is a pair $(u,p)$ with $u(t,\cdot)$ and $p(t,\cdot)$ $\mathbb{Z}^3$-periodic for $t\in[0,T]$, both $C^\infty$ on $[0,T]\times\mathbb{R}^3$, satisfying \eqref{eq:NS} there. The \emph{maximal existence time} is
+\[
+\Tstar:=\sup\{T>0:\ \text{a smooth periodic solution on }[0,T]\text{ with datum }u_0\text{ exists}\}\in(0,\infty],
+\]
+and a \emph{maximal smooth solution} is a pair $(u,p)$ that is a smooth periodic solution on $[0,T]$ for every $0<T<\Tstar$. Such a solution exists for every smooth, divergence-free, periodic $u_0$ (\cref{lem:exist}).
+
+\subsection*{Vorticity, strain, norms}
+With $\omega=\nabla\times u$ and $\Mvort(t):=\|\omega(t)\|_{L^\infty}=\sup_x|\omega(t,x)|$, and with
+\[
+S=\tfrac12\bigl(\nabla u+(\nabla u)^{\top}\bigr),\qquad \|S(t)\|_{L^\infty}:=\sup_{x}\|S(t,x)\|,
+\]
+the transpose of $\nabla u(x)$ is its adjoint for the Euclidean inner product. For $s\in\mathbb{R}$ and a periodic field $v$ with unit-cell Fourier coefficients $\hat v_{k,i}=\int_{[0,1]^3}v_i(x)\,e^{-2\pi i k\cdot x}\,dx$,
+\[
+\|v\|_{H^s}:=\Bigl(\sum_{k\in\mathbb{Z}^3}\sum_{i=1}^3(1+|k|^2)^{s}\,|\hat v_{k,i}|^2\Bigr)^{1/2}.
+\]
+A smooth periodic field has $\|v\|_{H^s}<\infty$ for every $s$.
+
+\subsection*{The two named hypotheses}
+Let $(u,p)$ be the maximal smooth solution with datum $u_0$, let $s>5/2$, and let $\Cstar:\mathbb{R}\times\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ be a real function of three variables, evaluated at $(\|u_0\|_{H^s},\nu,T)$.
+
+\begin{hyp}[Form~B]\label{hyp:formB}
+For every $0\le T<\Tstar$,
+\[
+\int_0^T\|S(t)\|_{L^\infty}\,dt\ \le\ \Cstar\bigl(\|u_0\|_{H^s},\nu,T\bigr).
+\]
+Because $\Cstar$ takes only the data norm, the viscosity and $T$ as arguments, the bound cannot depend on $\Mvort(t)$ or on any other property of the solution. Form~B is open for arbitrary large data.
+\end{hyp}
+
+\begin{hyp}[Local boundedness of $\Cstar$]\label{hyp:Cbdd}
+For every $T_0\in\mathbb{R}$ there is $B\in\mathbb{R}$ with $\Cstar(\|u_0\|_{H^s},\nu,T)\le B$ for all $T\in[0,T_0]$.
+\end{hyp}
+
+\noindent Neither is an axiom. In Lean they are the hypotheses \lean{NSFormB.FormBAlong} and \lean{NSFormB.ConstantLocallyBounded}, and they appear as explicit premises of every theorem below that uses them. \Cref{hyp:Cbdd} is needed because without it \cref{hyp:formB} gives no bound near a finite $\Tstar$: $\Cstar(\cdot,\cdot,T)$ could tend to $\infty$ as $T\to\Tstar$.
+
+\section{The main theorem}\label{sec:main}
+The statement below is the paper claim of the Truth Gate lock \lean{FormBStrainReduction}, copied character for character from the section ``Lean-checked statement'' of \file{docs/OFFICIAL_CONDITIONAL_THEOREM.md} in the repository (\cref{sec:lean}).
+
+\begin{theorem}[Form~B implies global regularity on $\mathbb{T}^3$; conditional]\label{thm:main}
+%% LOCK-QUOTE-BEGIN
+Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
+%% LOCK-QUOTE-END
+\end{theorem}
+
+In the terminology of \cref{sec:setting}: the hypotheses of \cref{thm:main} are \cref{hyp:formB} and \cref{hyp:Cbdd}, and nothing else beyond the standing assumptions on $\nu$, $s$ and $u_0$. The conclusion is that the maximal solution is global and smooth.
+
+\begin{remark}[Role of $s$ and of the data norm]
+The proof uses $\|u_0\|_{H^s}$ only as an argument of $\Cstar$. The restriction $s>5/2$ is part of the locked statement and is carried by the Lean theorem as the hypothesis $5/2<s$; the argument below does not use it beyond that. Since the data are smooth, $\|u_0\|_{H^s}$ is finite for every $s$.
+\end{remark}
+
+\begin{remark}[Integrability of $\|S\|_{L^\infty}$]
+On every compact interval $[0,T]$ with $T<\Tstar$ the function $t\mapsto\|S(t)\|_{L^\infty}$ is continuous (\lean{NSFormB.LogMax.strainLinf_continuousOn}), so the integral in \cref{hyp:formB} is an ordinary Riemann integral of a continuous function.
+\end{remark}
+
+\section{Proof}\label{sec:proof}
+Each step below is proved in Lean; the correspondence is tabulated in \cref{tab:map}. Let $(u,p)$ be the maximal smooth solution with datum $u_0$, $\nu>0$, and write $\Mvort(t)=\|\omega(t)\|_{L^\infty}$ and $\sigma(t)=\|S(t)\|_{L^\infty}$.
+
+\subsection{Classical inputs, proved in Lean}
+\begin{lemma}[Existence of a maximal solution]\label{lem:exist}
+For $\nu>0$ and smooth, divergence-free, $\mathbb{Z}^3$-periodic $u_0$, a maximal smooth solution $(u,p)$ exists.
+\end{lemma}
+\noindent This is local existence~\cite{Kato1972,FujitaKato1964} with uniqueness and gluing. In Lean: \lean{NSFormB.exists_maximal_solution}.
+
+\begin{lemma}[Positive existence time]\label{lem:loc}
+$\Tstar>0$.
+\end{lemma}
+\noindent In Lean: \lean{PeriodicNSContinuation.periodicLocalExistence_of_nonneg}.
+
+\begin{lemma}[Continuity of $\Mvort$]\label{lem:cont}
+$t\mapsto\Mvort(t)$ is continuous on $[0,T]$ for every $T<\Tstar$.
+\end{lemma}
+\noindent In Lean: \lean{PeriodicNSContinuation.periodicSupNormContinuity}, packaged for the half-open interval as \lean{NSFormB.continuousOn_vorticity_Ico}.
+
+\begin{lemma}[Beale--Kato--Majda criterion, one direction]\label{lem:bkm}
+If $\Tstar<\infty$, then $t\mapsto\Mvort(t)$ is not integrable on $[0,\Tstar]$.
+\end{lemma}
+\noindent This is the continuation criterion of Beale, Kato and Majda~\cite{BKM1984} in the form used here, for the periodic problem. In Lean: \lean{PeriodicNSContinuation.periodicBKMCriterion}, stated for $\nu>0$, smooth periodic divergence-free data and a maximal solution, with conclusion $\neg\,\mathrm{IntegrableOn}\ \Mvort\ [0,T]$ whenever $\Tstar=T$.
+
+\begin{lemma}[Gluing to $[0,\infty)$]\label{lem:glue}
+If $(u,p)$ is a smooth periodic solution on $[0,T]$ for every $T>0$, then $(u,p)$ is $\mathbb{Z}^3$-periodic, $C^\infty$ on $[0,\infty)\times\mathbb{R}^3$, and solves \eqref{eq:NS} on $[0,\infty)$.
+\end{lemma}
+\noindent In Lean: \lean{FeffermanClayNS.isPeriodicSmoothSolution_of_forall_horizon}.
+
+\subsection{The log-maximum inequality}
+\begin{proposition}[Log-maximum inequality]\label{prop:logmax}
+Let $\nu>0$ and let $(u,p)$ be a smooth periodic solution of \eqref{eq:NS} on $[0,T']$. Then for every $0\le T<T'$,
+\[
+\Mvort(T)\ \le\ \Mvort(0)\,\exp\!\Bigl(\int_0^T\sigma(t)\,dt\Bigr).
+\]
+Consequently the inequality holds for every $0\le T<\Tstar$ along the maximal solution.
+\end{proposition}
+\noindent In Lean: \lean{NSFormB.LogMax.logMax_on} (for a solution on $[0,T']$) and \lean{NSFormB.LogMax.logMaximumInequalityAlong_of_maximal} (along the maximal solution). In the earlier development this inequality was a named hypothesis; it is now a theorem.
+
+\begin{proof}
+Taking the curl of \eqref{eq:NS}, $\omega$ solves
+\[
+\partial_t\omega+(u\cdot\nabla)\omega=\nu\Delta\omega+(\nabla u)\,\omega ,
+\]
+and $\langle\omega,(\nabla u)\omega\rangle=\langle\omega,S\omega\rangle\le\|S\|\,|\omega|^2$ because the antisymmetric part of $\nabla u$ contributes nothing to the quadratic form (\lean{NSFormB.LogMax.inner_apply_le_sym}; the vorticity equation at one point is \lean{NSFormB.LogMax.vorticity_transport_local}).
+
+Fix $0\le T<T'$ and $\varepsilon>0$, and put
+\[
+g_\varepsilon(t):=\bigl(\Mvort(0)^2+\varepsilon\bigr)\exp\!\Bigl(2\!\int_0^t\sigma(\tau)\,d\tau+\varepsilon t\Bigr).
+\]
+Since $\Mvort(0)^2<g_\varepsilon(0)$, if $\Mvort(t)^2\ge g_\varepsilon(t)$ for some $t\in[0,T]$, continuity of $\Mvort$ (\cref{lem:cont}) gives a first time $t_0\in(0,T]$ with $\Mvort(t_0)^2=g_\varepsilon(t_0)$ and $\Mvort(t)^2<g_\varepsilon(t)$ for $t<t_0$. By periodicity and continuity, $|\omega(t_0,\cdot)|$ attains its maximum at some $x_0$ (\lean{NSFormB.LogMax.exists_max_norm}), so $|\omega(t_0,x_0)|^2=\Mvort(t_0)^2$. The function $t\mapsto|\omega(t,x_0)|^2-g_\varepsilon(t)$ is negative for $t<t_0$ and vanishes at $t_0$, so its derivative at $t_0$ is $\ge 0$.
+
+At $(t_0,x_0)$, as a spatial maximum of $|\omega|^2$: $\nabla|\omega|^2=0$, hence $\langle\omega,(u\cdot\nabla)\omega\rangle=\tfrac12(u\cdot\nabla)|\omega|^2=0$ (\lean{NSFormB.LogMax.inner_fderiv_eq_zero_of_max}); and $\langle\omega,\Delta\omega\rangle\le0$ (\lean{NSFormB.LogMax.inner_laplacian_nonpos}, by the second-derivative test along each coordinate axis). The vorticity equation then gives
+\[
+\partial_t|\omega|^2(t_0,x_0)=2\langle\omega,\partial_t\omega\rangle\le 2\,\sigma(t_0)\,|\omega(t_0,x_0)|^2=2\,\sigma(t_0)\,g_\varepsilon(t_0)
+\]
+(\lean{NSFormB.LogMax.vort_sq_deriv_le}). But $g_\varepsilon'(t_0)=(2\sigma(t_0)+\varepsilon)\,g_\varepsilon(t_0)$, so the derivative of $|\omega(t,x_0)|^2-g_\varepsilon(t)$ at $t_0$ is at most $-\varepsilon\,g_\varepsilon(t_0)<0$, a contradiction. Hence $\Mvort(T)^2<g_\varepsilon(T)$ for every $\varepsilon>0$. Letting $\varepsilon\to0$ gives $\Mvort(T)^2\le\Mvort(0)^2\exp(2\int_0^T\sigma)$, and taking square roots gives the claim. For the maximal solution, apply this on $[0,T']$ with $T<T'<\Tstar$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{the main theorem}}
+\begin{proof}[Proof of \cref{thm:main}]
+Let $(u,p)$ be the maximal smooth solution with datum $u_0$ and assume \cref{hyp:formB,hyp:Cbdd}.
+
+\emph{Step 1: $\Tstar=\infty$.} Suppose $\Tstar<\infty$. By \cref{lem:loc}, $0<\Tstar<\infty$, so $T:=\Tstar$ is a real number. By \cref{hyp:Cbdd} with $T_0=T$ there is $B$ with $\Cstar(\|u_0\|_{H^s},\nu,t)\le B$ for all $t\in[0,T]$. For $0\le t<T$, \cref{prop:logmax} and \cref{hyp:formB} give
+\[
+\Mvort(t)\le\Mvort(0)\exp\!\Bigl(\int_0^t\sigma\Bigr)\le\Mvort(0)\,e^{B}.
+\]
+So $\Mvort$ is bounded on $[0,T)$, and it is continuous there (\cref{lem:cont}); hence it is integrable on $[0,T)$, and therefore on $[0,T]$ since a single point has measure zero. This contradicts \cref{lem:bkm}. So $\Tstar=\infty$.
+
+\emph{Step 2: smoothness on $[0,\infty)\times\mathbb{R}^3$.} Since $\Tstar=\infty$, the maximal solution is a smooth periodic solution on $[0,T]$ for every $T>0$. By \cref{lem:glue}, $(u,p)$ is $\mathbb{Z}^3$-periodic, $C^\infty$ on $[0,\infty)\times\mathbb{R}^3$, and a solution of \eqref{eq:NS} with datum $u_0$ on $[0,\infty)$.
+\end{proof}
+
+\paragraph{Lean form of the proof.} The Lean theorem \lean{NSFormB.global_of_formB_strain_kato} performs Steps~1 and~2 with the log-maximum inequality as an explicit premise; \lean{NSFormB.global_of_formB_strain_real} discharges that premise with \lean{NSFormB.LogMax.logMaximumInequalityAlong_of_maximal}. The bound on $\Mvort(0)$ by a function of the data is not needed: $\Mvort(0)$ is a finite real number for each solution, and the proof uses only that.
+
+\section{The Lean development, the Truth Gate and the verification record}\label{sec:lean}
+\subsection{Repository and pins}
+The development is the Lean library \lean{NSFormB} of the repository \url{https://github.com/BenFrohman/NS_Millennium_Proof}, at the merge commit
+\begin{center}\small\sha{da85f83264e415359b19e2d4a67cf05b45c38dd3}\end{center}
+(pull request~\#65, merged December 10, 2026, 12:24~a.m.\ CST). The toolchain is \texttt{leanprover/lean4:v4.30.0-rc1} with Mathlib at commit \sha{0c154d67103f74be3a0f2c509f72ccbf5be9f2a7}~\cite{Mathlib2020,Lean4}. The solution class, the maximal time, local existence and the BKM criterion come from the companion library \texttt{periodic-ns-classical-continuation}, pinned at commit \sha{f2efd9370ce77e599426b11b63ba8b06779989b6}, which depends on the library \texttt{FeffermanClayNS} (commit \sha{ebcf10921e02350e46b32b3bcded8dd8ca2c87c4}) for the definitions of the periodic solution classes.
+
+\subsection{The semantics lock}
+The Lean file \file{NSFormB/Semantics.lean} contains two propositions, a transcription \lean{paper_claim} of \cref{thm:main} written directly from the quoted English using Mathlib notions, and \lean{formal_claim}, what the development proves. The file proves \lean{intended_correspondence}, an equivalence $\texttt{formal\_claim}\leftrightarrow\texttt{paper\_claim}$, by unpacking the data predicate, translating the solution class and $\Tstar$, and identifying the strain and $H^s$ norms (\lean{strain_eq}, \lean{hs_eq}, \lean{maximal_iff}). The correspondence is not \lean{Iff.rfl}. The public theorem is
+\begin{center}\small
+\lean{NSFormB.global_of_formB_strain_kato_paper} \ \texttt{:} \ \lean{NSFormB.Semantics.FormBStrainReduction.paper_claim},
+\end{center}
+obtained as \lean{intended_correspondence.mp NSFormB.global_of_formB_strain_real}. The lock file \file{truth-gate-formb.lock.json} records the SHA-256 hashes of both statements and of the source document \file{docs/OFFICIAL_CONDITIONAL_THEOREM.md} (SHA-256 \sha{238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025}).
+
+\begin{scopebox}
+\textbf{Approval status of the lock: PENDING AUTHOR APPROVAL.} The Truth Gate check is a kernel certificate that the public theorem inhabits \lean{paper_claim} as transcribed. The author has not yet approved the transcription in writing; until then a passing gate certifies only that the theorem proves the transcription as written, not that the transcription is the reading the author intends. This paper does not claim that the gate is author-approved.
+\end{scopebox}
+
+\subsection{Continuous-integration record}
+The following runs were executed on the pull-request head \sha{8f11fa7516ab1f0cacfff20af0ef38f0bb5a1379}, whose Git tree is identical to the tree of the merge commit \sha{da85f83}\dots (tree \sha{2530f547df7ec8b33de25aabaf9785b7e5e31e0c}). Run identifiers are those of \texttt{BenFrohman/NS\_Millennium\_Proof} on GitHub Actions.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Workflow & Result recorded in the run log & Run \\
+\midrule
+Kernel certificate & \texttt{AUDIT PASS: 820 theorems in 40 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)}; external kernel re-check of every module & 48482531677 \\[4pt]
+Lean CI & \texttt{Build (lake)} and repository structure check: success & 48482531682 \\[4pt]
+truth-gate & \texttt{TRUTH GATE PASS FormBStrainReduction}; static check: no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declarations & 48482538045 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The axiom report for the public theorem reads
+\begin{center}\small
+\texttt{'NSFormB.global\_of\_formB\_strain\_kato\_paper' depends on axioms: [propext, Classical.choice, Quot.sound]}.
+\end{center}
+
+\subsection{Rebuilding}
+\begin{center}\small\ttfamily
+git clone https://github.com/BenFrohman/NS\_Millennium\_Proof\\
+cd NS\_Millennium\_Proof \&\& git checkout da85f83264e415359b19e2d4a67cf05b45c38dd3\\
+lake exe cache get \&\& lake build NSFormB \&\& bash scripts/verify-lock.sh
+\end{center}
+
+\subsection{Map from the statements of this paper to Lean}
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}X@{}}
+\toprule
+Statement & Lean declaration \\
+\midrule
+\cref{thm:main} (as locked) & \lean{NSFormB.global_of_formB_strain_kato_paper} : \lean{NSFormB.Semantics.FormBStrainReduction.paper_claim} \\
+\cref{thm:main} (formal side) & \lean{NSFormB.global_of_formB_strain_real} (\file{NSFormB/LogMax.lean}) \\
+Lock equivalence & \lean{NSFormB.Semantics.FormBStrainReduction.intended_correspondence} \\
+\cref{hyp:formB} & \lean{NSFormB.FormBAlong} \\
+\cref{hyp:Cbdd} & \lean{NSFormB.ConstantLocallyBounded} \\
+Strain norm, $H^s$ norm & \lean{NSFormB.strainLinf}, \lean{NSFormB.hsNorm}; paper side \lean{paperStrainLinf}, \lean{paperHsNorm} \\
+\cref{lem:exist} & \lean{NSFormB.exists_maximal_solution} \\
+\cref{lem:loc} & \lean{PeriodicNSContinuation.periodicLocalExistence_of_nonneg} \\
+\cref{lem:cont} & \lean{PeriodicNSContinuation.periodicSupNormContinuity}; \lean{NSFormB.continuousOn_vorticity_Ico} \\
+\cref{lem:bkm} & \lean{PeriodicNSContinuation.periodicBKMCriterion} \\
+\cref{lem:glue} & \lean{FeffermanClayNS.isPeriodicSmoothSolution_of_forall_horizon} \\
+\cref{prop:logmax} & \lean{NSFormB.LogMax.logMax_on}, \lean{NSFormB.LogMax.logMaximumInequalityAlong_of_maximal} \\
+Proof of \cref{thm:main}, with log-max as premise & \lean{NSFormB.global_of_formB_strain_kato} (\file{NSFormB/Basic.lean}) \\
+\bottomrule
+\end{tabularx}
+\caption{Statements of this paper and the Lean declarations that prove them.}\label{tab:map}
+\end{table}
+
+\section{What remains open}\label{sec:scope}
+\begin{enumerate}
+\item \textbf{Form B} (\cref{hyp:formB}) is not proved. Kato's local theory gives a bound of the required type on a short interval whose length depends on $\|u_0\|_{H^s}$ and $\nu$~\cite{Kato1972}; a bound for arbitrary large data on arbitrary finite intervals is an open estimate. The Lean development does not formalize the short-time statement.
+\item \textbf{Local boundedness of $\Cstar$} (\cref{hyp:Cbdd}) is assumed together with Form~B.
+\item \textbf{Data class.} The data are smooth. For rough $H^s$ data with $s>5/2$ that are not smooth the theorem says nothing, because the Lean library has no $H^s$ mild-solution theory.
+\item \textbf{Clay Statement (B)} is not solved here. The theorem is the implication from Form~B and local boundedness of $\Cstar$ to global smoothness.
+\end{enumerate}
+A related statement, in which the log-maximum inequality, the bound on $\Mvort(0)$ and BKM are all explicit hypotheses on an abstract solution interface, is the weaker lock \lean{FormBStrainReductionAbstract}; it is separate from \cref{thm:main} and is not used here.
+
+\section{Provenance, licence and acknowledgments}\label{sec:prov}
+\paragraph{Provenance.} The statement of the official conditional theorem (Form~B implies $\Tstar=\infty$ and $C^\infty$ regularity on $\mathbb{T}^3$) was recorded in the repository on November 23, 2026 (commit \texttt{e647a48}, 3:38~p.m.\ CST), where the cubic-sink estimate of the author's earlier tether programme was also recorded as an unproved hypothesis. The strain-norm formalization for abstract solutions followed on December 9, 2026 (commit \texttt{6ea30b6}, 4:20~a.m.\ CST). The version for the real maximal periodic solution, with the semantics lock \lean{FormBStrainReduction}, is commit \texttt{90e6ba0} (December 9, 2026, 11:10~p.m.\ CST), and the proof of the log-maximum inequality, which removed it from the hypotheses, is commit \texttt{63f2c73} (December 9, 2026, 11:49~p.m.\ CST). Pull request~\#65 was merged on December 10, 2026 at 12:24~a.m.\ CST. The author's definition of Form~B (``Definition~1 (H1)'') is recorded in the repository document as originating in the author's note ``The log-maximum identity and the type of H1'', revision of September~18, 2026; that note is a background document and is not kernel-checked.
+
+\paragraph{The tether programme.} The repository is the dated record of the author's Frohmanian symplectic tether programme for three-dimensional Navier--Stokes, which includes the Lean names \lean{frohmanian_tether_theorem} and the tether kernel with constant $\kappa=C_{\mathrm{CZ}}(3)=3/2$. The theorem of this paper does not depend on that programme: its proof uses the vorticity equation, the maximum principle, Beale--Kato--Majda and classical local theory only. The repository records that the tether layer does not imply Form~B.
+
+\paragraph{Licence.} This paper is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The Lean code is licensed under Apache-2.0. \copyright\ 2026 Benjamin Stanley Frohman.
+
+\paragraph{Acknowledgments.} Grok AI assisted with scaffolding of the Lean development, the continuous-integration workflows and this manuscript. The mathematics, the statements and the decisions are the author's. Grok AI is not an author of this paper.
+
+\begin{thebibliography}{99}
+\bibitem{BKM1984} J.~T.~Beale, T.~Kato and A.~Majda, \emph{Remarks on the breakdown of smooth solutions for the 3-D Euler equations}, Comm.\ Math.\ Phys.\ \textbf{94} (1984), no.~1, 61--66.
+\bibitem{Kato1972} T.~Kato, \emph{Nonstationary flows of viscous and ideal fluids in $\mathbb{R}^3$}, J.\ Funct.\ Anal.\ \textbf{9} (1972), 296--305.
+\bibitem{FujitaKato1964} H.~Fujita and T.~Kato, \emph{On the Navier--Stokes initial value problem.\ I}, Arch.\ Rational Mech.\ Anal.\ \textbf{16} (1964), 269--315.
+\bibitem{Fefferman2006} C.~L.~Fefferman, \emph{Existence and smoothness of the Navier--Stokes equation}, in: \emph{The Millennium Prize Problems}, Clay Mathematics Institute and American Mathematical Society, 2006, pp.~57--67.
+\bibitem{ConstantinFefferman1993} P.~Constantin and C.~Fefferman, \emph{Direction of vorticity and the problem of global regularity for the Navier--Stokes equations}, Indiana Univ.\ Math.\ J.\ \textbf{42} (1993), no.~3, 775--789.
+\bibitem{MajdaBertozzi2002} A.~J.~Majda and A.~L.~Bertozzi, \emph{Vorticity and Incompressible Flow}, Cambridge Texts in Applied Mathematics, Cambridge University Press, 2002.
+\bibitem{Mathlib2020} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+\bibitem{Lean4} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction --- CADE 28, Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, 625--635.
+\end{thebibliography}
+\end{document}
