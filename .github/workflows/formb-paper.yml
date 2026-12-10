@@ -1,0 +1,82 @@
+name: Form B paper
+
+on:
+  push:
+    paths:
+      - "paper/formb-conditional-theorem/**"
+      - "NSFormB/Semantics.lean"
+      - "truth-gate-formb.lock.json"
+      - ".github/workflows/formb-paper.yml"
+  pull_request:
+    paths:
+      - "paper/formb-conditional-theorem/**"
+      - "NSFormB/Semantics.lean"
+      - "truth-gate-formb.lock.json"
+      - ".github/workflows/formb-paper.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-paper:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: paper/formb-conditional-theorem
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lock quote check (paper Thm 3.1 == locked PAPER_QUOTE, byte for byte)
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash check_lock_quote.sh
+
+      - name: Install Tectonic (XeLaTeX)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          ./tectonic --version
+
+      - name: Build the PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./tectonic -k --print FormB_Conditional_Theorem_T3.tex
+          test -s FormB_Conditional_Theorem_T3.pdf
+          head -c 5 FormB_Conditional_Theorem_T3.pdf | grep -q '%PDF-'
+          sha256sum FormB_Conditional_Theorem_T3.pdf
+
+      - name: Required notices in the source
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -qF 'PENDING AUTHOR APPROVAL' FormB_Conditional_Theorem_T3.tex
+          grep -qF 'CC BY 4.0' FormB_Conditional_Theorem_T3.tex
+          grep -qF 'Independent Researcher, Texas, United States' FormB_Conditional_Theorem_T3.tex
+          grep -qF '[DOI to be assigned on deposit]' FormB_Conditional_Theorem_T3.tex
+          grep -qF 'conditional theorem' FormB_Conditional_Theorem_T3.tex
+          grep -qF 'Benjamin Stanley Frohman' NOTICE
+          # Forbidden overclaim phrases: equivalence with Clay, or a claim to solve or prove Clay.
+          # A line is a denial when it contains the word "not" or "nothing" (for example
+          # "not a solution of the Clay problem", "Nothing here solves Clay Statement (B)").
+          python3 - <<'PY'
+          import re, sys
+          bad = re.compile(r"equivalent in strength|proved clay|solves clay|prove clay|proof of (the )?clay|"
+                           r"clay \(b\) (is )?(solved|proved)|"
+                           r"solution of (the )?clay[^.]{0,40}\b(is )?(given|established|obtained)", re.I)
+          denial = re.compile(r"\bnot\b|nothing", re.I)
+          hits = [f"{n}: {l.rstrip()}" for n, l in enumerate(open('FormB_Conditional_Theorem_T3.tex', encoding='utf-8'), 1)
+                  if bad.search(l) and not denial.search(l)]
+          print("\n".join(hits))
+          print("OVERCLAIM CHECK:", "FAIL" if hits else "PASS (no claim to solve or prove Clay, no equivalence claim)")
+          sys.exit(1 if hits else 0)
+          PY
+
+      - name: Upload the PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: formb-paper-pdf
+          path: paper/formb-conditional-theorem/FormB_Conditional_Theorem_T3.pdf
+          if-no-files-found: error
