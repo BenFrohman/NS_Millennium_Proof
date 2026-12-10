@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "repo": "BenFrohman/NS_Millennium_Proof",
+  "library": "NSFormB",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "dependencies": {
+    "PeriodicNSContinuation": "f2efd9370ce77e599426b11b63ba8b06779989b6"
+  },
+  "approver": {
+    "name": "Frohman, Benjamin Stanley",
+    "status": "PENDING AUTHOR APPROVAL",
+    "note": "The transcription of this lock has not been approved by the author. It stays PENDING AUTHOR APPROVAL until the author signs off in writing."
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scan_prefix": "NSFormB",
+  "semantics_module": "NSFormB.Semantics",
+  "headline_conclusions": [],
+  "locks": [
+    {
+      "id": "FormBStrainReduction",
+      "namespace": "NSFormB.Semantics.FormBStrainReduction",
+      "status": "locked",
+      "approval": "PENDING AUTHOR APPROVAL",
+      "paper": {
+        "path": "docs/OFFICIAL_CONDITIONAL_THEOREM.md",
+        "sha256": "238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025",
+        "section": "Lean-checked statement",
+        "quote": "Let \\(\\nu > 0\\) and \\(s > 5/2\\). Let \\(u_0\\) be a smooth, divergence-free, \\(\\mathbb{Z}^3\\)-periodic velocity field (so \\(u_0 \\in H^s(\\mathbb{T}^3)\\)). Let \\(T_*\\) be the supremum of the times \\(T\\) for which a smooth \\(\\mathbb{Z}^3\\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \\(u_0\\) exists on \\([0, T]\\), and let \\((u, p)\\) be such a solution on \\([0, T]\\) for every \\(0 < T < T_*\\). Write \\(\\|S(t)\\|_{L^\\infty} = \\sup_x \\|S(t,x)\\|\\) with \\(S = \\tfrac12(\\nabla u + (\\nabla u)^\\top)\\) and \\(\\|\\cdot\\|\\) the operator norm. Suppose that Form B holds: \\(\\int_0^T \\|S(t)\\|_{L^\\infty}\\,dt \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\) for every \\(0 \\le T < T_*\\), where \\(C_*\\) is a real function of \\(\\|u_0\\|_{H^s}\\), \\(\\nu\\) and \\(T\\) only that is bounded on every bounded time interval. Then \\(T_* = \\infty\\), \\(u\\) and \\(p\\) are \\(C^\\infty\\) on \\([0, \\infty) \\times \\mathbb{R}^3\\), and \\((u, p)\\) is a \\(\\mathbb{Z}^3\\)-periodic solution of the Navier–Stokes equations with datum \\(u_0\\) on \\([0, \\infty)\\)."
+      },
+      "formal_proof": "NSFormB.global_of_formB_strain_real",
+      "shared_vocabulary": [],
+      "public": [
+        "NSFormB.global_of_formB_strain_kato_paper"
+      ],
+      "paper_claim_sha256": "74b9383daf53d33a58b2c243b2a7c4b918bc13fbbb5795697b112c10e0462c5d",
+      "formal_claim_sha256": "fe0badba0b3c69f8facd1ca7b44eae587396436e0648433d7abe7bcfd818f972",
+      "named_hypotheses": [
+        "NSFormB.FormBAlong (Form B, OPEN)",
+        "NSFormB.ConstantLocallyBounded (C* bounded on bounded time intervals)"
+      ],
+      "proved_former_hypotheses": [
+        "NSFormB.LogMaximumInequalityAlong (NSFormB.LogMax.logMaximumInequalityAlong_of_maximal)"
+      ],
+      "supersedes": "FormBStrainReductionAbstract (truth-gate.lock.json), kept as a separate weaker lock"
+    }
+  ],
+  "intermediate": [],
+  "note": "A pass means only that the kernel-checked certificate inhabits the locked proposition. Form B is open. Nothing here claims a Clay problem is solved."
+}

@@ -26,6 +26,13 @@ package NS_Millennium_Proof where
 -- Novel core must remain free of `Lean.trustCompiler`.
 require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.30.0-rc1"
 
+-- Real periodic Navier–Stokes solution class, maximal time, local existence, uniqueness and the
+-- proved Beale–Kato–Majda criterion (same Lean and Mathlib pin). Used only by the `NSFormB`
+-- library below: its `NavierStokes3D` names clash with `NS_Millennium_Proof/Modules`, so it is
+-- never imported into the `NS_Millennium_Proof` library.
+require PeriodicNSContinuation from git
+  "https://github.com/BenFrohman/periodic-ns-classical-continuation.git" @ "f2efd9370ce77e599426b11b63ba8b06779989b6"
+
 -- Reusable, Mathlib-oriented lemmas as a standalone target so downstream
 -- projects can depend on just the general results without the novel core:
 --   lake build ForMathlib
@@ -52,3 +59,10 @@ lean_lib NS_Millennium_Proof where
   -- (public theorems) from classical black boxes (implementation details).
 set_option linter.unusedVariables false
 set_option linter.unusedVariables false
+
+-- Form B in the strain norm for the real maximal periodic solution (Truth Gate lock
+-- `FormBStrainReduction`, `truth-gate-formb.lock.json`, checked in-build by `NSFormB.lean`).
+@[default_target]
+lean_lib NSFormB where
+  roots := #[`NSFormB]
+  globs := #[.andSubmodules `NSFormB]

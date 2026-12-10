@@ -1,5 +1,37 @@
 # Changelog
 
+## 2026-12-09: the log-maximum inequality is proved; Form B is the only hypothesis left
+
+`NSFormB/LogMax.lean` proves the log-maximum inequality `M(T) ≤ M(0) exp ∫₀ᵀ ‖S(t)‖_{L^∞} dt`
+along the real maximal periodic solution (`NSFormB.LogMax.logMaximumInequalityAlong_of_maximal`,
+first-touching argument on the vorticity equation at a spatial maximum of `|ω|`). The lock
+`FormBStrainReduction` now certifies `NSFormB.global_of_formB_strain_real`, whose only named
+hypothesis is Form B (`FormBAlong`, OPEN) with `C_*` bounded on bounded time intervals. The paper
+quote drops the log-maximum hypothesis accordingly (stronger statement; transcription PENDING
+AUTHOR APPROVAL). The version with the log-maximum hypothesis stays as
+`NSFormB.global_of_formB_strain_kato` (weaker, not locked). Form B stays open; not Clay (B).
+
+## 2026-12-09: Form B in the strain norm for the real maximal Navier–Stokes solution
+
+New library `NSFormB` (`NSFormB.lean`, `NSFormB/`), built on the pinned companion library
+`periodic-ns-classical-continuation` (`PeriodicNSContinuation` @ `f2efd93`). It is a separate
+library because `FeffermanClayNS` and `NS_Millennium_Proof/Modules` both declare the
+`NavierStokes3D` names, so they cannot share one Lean environment.
+`NSFormB.global_of_formB_strain_kato` states the official conditional theorem for the real
+maximal smooth periodic solution of the unmodified, unforced equations: the log-maximum inequality
+(named hypothesis `LogMaximumInequalityAlong`) and Form B (named open hypothesis `FormBAlong`, with
+`C_*(‖u₀‖_{H^s}, ν, T)` bounded on bounded time intervals) give `T* = ∞` and a `C^∞` periodic
+solution on `[0, ∞) × ℝ³`. Beale–Kato–Majda, local existence and the `C^∞` step are the proved
+theorems of the companion library; the bound on `M(0)`, the monotonicity of `C_*` and the
+integrability of `‖S‖_{L^∞}` are no longer assumed. New Truth Gate lock `FormBStrainReduction` in
+`truth-gate-formb.lock.json` (`NSFormB/Semantics.lean`, public theorem
+`NSFormB.global_of_formB_strain_kato_paper`), transcription PENDING AUTHOR APPROVAL. The abstract
+lock is kept as a separate, weaker theorem, renamed `FormBStrainReductionAbstract` in
+`truth-gate.lock.json` (its statements and hashes are unchanged; only the paper sha256 is updated,
+in the lock file and in its doc comment, so `TRUTH_GATE.lock` records the new lock-region hash).
+CI: separate strict axiom audit (`scripts/StrictAxiomAuditNSFormB.lean`) and kernel-certificate
+audit file for `NSFormB`. Form B stays open. Clay (A), (B), (C) and (D) stay open.
+
 ## 2026-12-09: Form B in the strain norm, and Definition 1 (H1) of the log-maximum note
 
 `FormBConditional.lean` now states the Form B of `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, the

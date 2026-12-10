@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Kernel-certificate helper: list this repository's built Lean modules and write a Lean
 file that runs `collectAxioms` (the function behind `#print axioms`) on every theorem
-declared in them.  Usage: python3 certificates/tools/gen_audit.py OUT.lean MODULES.txt"""
+declared in them.  Usage: python3 certificates/tools/gen_audit.py OUT.lean MODULES.txt
+
+The `NSFormB` library imports `PeriodicNSContinuation` / `FeffermanClayNS`, whose `NavierStokes3D`
+names clash with `NS_Millennium_Proof`, so the two cannot share one Lean environment. Its modules
+go into a second audit file, OUT with `.lean` replaced by `NSFormB.lean`. MODULES.txt lists every
+module of both groups. Every built module is audited by exactly one of the two files."""
 import os, subprocess, sys
 out, modlist = sys.argv[1], sys.argv[2]
 files = subprocess.check_output(['git', 'ls-files', '*.lean']).decode().split()
@@ -15,9 +20,10 @@ for f in files:
         mods.append(rel.replace('/', '.'))
 mods.sort()
 open(modlist, 'w').write('\n'.join(mods) + '\n')
-names = ', '.join('`' + '.'.join('«' + p + '»' for p in m.split('.')) for m in mods)
-imports = '\n'.join('import ' + '.'.join('«' + p + '»' for p in m.split('.')) for m in mods)
-open(out, 'w').write(f"""import Lean
+def write_audit(path, group):
+    names = ', '.join('`' + '.'.join('«' + p + '»' for p in m.split('.')) for m in group)
+    imports = '\n'.join('import ' + '.'.join('«' + p + '»' for p in m.split('.')) for m in group)
+    open(path, 'w').write(f"""import Lean
 {imports}
 
 open Lean Elab Command
@@ -42,4 +48,10 @@ elab "#kernel_certificate_audit" : command => do
 
 #kernel_certificate_audit
 """)
-print(f'{len(mods)} modules')
+
+formb = [m for m in mods if m == 'NSFormB' or m.startswith('NSFormB.')]
+main = [m for m in mods if m not in formb]
+write_audit(out, main)
+out2 = out[:-len('.lean')] + 'NSFormB.lean'
+write_audit(out2, formb)
+print(f'{len(mods)} modules ({len(main)} in {out}, {len(formb)} in {out2})')
