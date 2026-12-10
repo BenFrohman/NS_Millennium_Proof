@@ -108,7 +108,7 @@ For every real viscosity $\nu$, the zero velocity and the zero pressure form a c
 
 Kept as a separate, weaker theorem. The headline lock is `FormBStrainReduction` of the `NSFormB` library below.
 
-* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025`
+* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813`
 * section: Lean-checked statement, subsection "Earlier abstract version (kept as a separate, weaker theorem)"
 * formal proof: `NavierStokes.FormB.global_of_formB_strain`
 * public theorem(s): `NavierStokes.FormB.global_of_formB_strain_paper`
@@ -126,7 +126,7 @@ Suppose that along every solution the log-maximum inequality holds in the expone
 
 ### `FormBStrainReduction` (LOCKED; library `NSFormB`, lock file `truth-gate-formb.lock.json`)
 
-* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025`
+* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813`
 * section: Lean-checked statement
 * formal proof: `NSFormB.global_of_formB_strain_real` (`NSFormB/LogMax.lean`)
 * public theorem(s): `NSFormB.global_of_formB_strain_kato_paper` (`NSFormB/Public.lean`)

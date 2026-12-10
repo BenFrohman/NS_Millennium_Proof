@@ -9,23 +9,9 @@ This is the official proposed theorem for unmodified 3D incompressible Navier–
 
 ## The theorem (Form B \(\Rightarrow\) global regularity)
 
-Let \(s > 5/2\) and let \(u_0 \in H^s(\mathbb{T}^3; \mathbb{R}^3)\) be divergence-free. Let \(u\) be the Kato solution of the unmodified incompressible Navier–Stokes equations on its maximal interval of existence \([0, T_*)\). Write \(\omega = \nabla \times u\),
+The theorem of this note is the statement locked as `FormBStrainReduction` in the section "Lean-checked statement" below, which is reproduced there verbatim. In short: let \(\nu > 0\) and \(s > 5/2\), let \(u_0\) be smooth, divergence-free and \(\mathbb{Z}^3\)-periodic, and let \((u, p)\) be the maximal smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) on \([0, T_*)\). If Form B holds, \(\int_0^T \|S(t)\|_{L^\infty}\, dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), with \(C_*\) a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval, then \(T_* = \infty\) and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution that is \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\).
 
-\[
-M(t) := \|\omega(t)\|_{L^\infty(\mathbb{T}^3)},
-\]
-
-and let \(S = \tfrac12\bigl(\nabla u + (\nabla u)^\top\bigr)\) be the strain.
-
-**Assumption (Form B of H1).** For every finite \(T < T_*\),
-
-\[
-\int_0^T \|S(t)\|_{L^\infty(\mathbb{T}^3)}\, dt \le C_*\bigl(\|u_0\|_{H^s}, \nu, T\bigr)
-\]
-
-with \(C_*\) finite and depending only on the initial datum, viscosity, and \(T\) (it cannot contain \(M(t)\)), and nondecreasing in \(T\); the integrand \(t \mapsto \|S(t)\|_{L^\infty}\) is integrable on \([0,T]\).
-
-**Conclusion.** \(T_* = \infty\) and \(u \in C^\infty(\mathbb{T}^3 \times [0,\infty))\).
+Form B is an **open** hypothesis, so this is a conditional theorem. It is not a solution of the Clay Navier–Stokes problem. The log-maximum inequality, Beale–Kato–Majda, local existence and the \(C^\infty\) conclusion are proved in Lean. The data are smooth; rough \(H^s\) data are not covered.
 
 ### Definition 1 (H1), final form
 
@@ -71,7 +57,7 @@ The vorticity of the unmodified equations satisfies the transport-diffusion equa
 
 Integration and Form B keep \(M(t)\) finite on every compact subinterval of \([0,T_*)\). One-directional Beale–Kato–Majda then forces \(T_* = \infty\). Parabolic regularity bootstraps to \(C^\infty\).
 
-Form B is an explicit hypothesis and is **not proved**. For classical solutions on \(\mathbb{T}^3\) it is equivalent in strength to the Clay statement. It remains open.
+Form B is an explicit hypothesis and is **not proved**. It remains open.
 
 ### Known regimes, and what is still open
 

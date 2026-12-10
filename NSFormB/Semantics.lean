@@ -11,7 +11,7 @@ import PeriodicNSContinuation.Semantics
 # Semantics lock (Truth Gate) for `FormBStrainReduction`
 
 PAPER_PATH: docs/OFFICIAL_CONDITIONAL_THEOREM.md
-PAPER_SHA256: 238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025
+PAPER_SHA256: 2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813
 PAPER_SECTION: "Lean-checked statement"
 
 PAPER_QUOTE_BEGIN
@@ -58,7 +58,7 @@ noncomputable def paperHsNorm (s : ℝ)
             ∑ j : Fin 3, ((q.1 j : ℝ) : ℂ) * (x j : ℂ))‖ ^ 2)
 
 /-- Paper, section "Lean-checked statement" of `docs/OFFICIAL_CONDITIONAL_THEOREM.md`
-(sha256 `238f41e1917e4a38e3846beb3a10d4c627f7abd2cfa4c0c3202342eefcf3c025`), transcribed literally. -/
+(sha256 `2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813`), transcribed literally. -/
 def paper_claim : Prop :=
   ∀ ν s : ℝ, 0 < ν → 5 / 2 < s →
   ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
