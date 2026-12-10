@@ -208,20 +208,20 @@ mentions an `NSFormB` definition. -/
 namespace FormBReadingsPaper
 
 /-- Paper: `u₀` is smooth, divergence-free and `ℤ³`-periodic (unit shifts). -/
-def Data (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) : Prop :=
+def paperData (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) : Prop :=
   ContDiff ℝ (⊤ : ℕ∞) u₀ ∧
     (∀ x, ∑ i : Fin 3, fderiv ℝ (fun y => u₀ y i) x (EuclideanSpace.single i 1) = 0) ∧
     (∀ x (j : Fin 3), u₀ (x + EuclideanSpace.single j 1) = u₀ x)
 
 /-- Paper: `(u, p)` is a maximal solution from `u₀`: a smooth periodic solution on `[0, T]` for
 every `0 < T < T*(u₀)`. -/
-def Maximal (ν : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+def paperMaximal (ν : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → (T : EReal) < TruthGate.paperTstar ν u₀ → TruthGate.paperSolOn ν u₀ T u p
 
 /-- Paper: `(u, p)` is `C^∞` on `[0, ∞) × ℝ³` and a `ℤ³`-periodic solution with datum `u₀` on
 `[0, ∞)`. -/
-def Global (ν : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+def paperGlobal (ν : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ) : Prop :=
     ContDiffOn ℝ ∞ (fun q : ℝ × EuclideanSpace ℝ (Fin 3) => u q.1 q.2)
       (Set.Ici (0 : ℝ) ×ˢ Set.univ) ∧
@@ -238,7 +238,7 @@ def Global (ν : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ 
       u t (x + EuclideanSpace.single j 1) = u t x ∧ p t (x + EuclideanSpace.single j 1) = p t x)
 
 /-- Paper: `∫₀ᵀ ‖S(t)‖_{L^∞} dt ≤ C*(‖u₀‖_{H^s}, ν, T)` for every `0 ≤ T < T*`. -/
-def BoundBelowTstar (ν s : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+def paperBoundBelowTstar (ν s : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (Cstar : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ T : ℝ, 0 ≤ T → (T : EReal) < TruthGate.paperTstar ν u₀ →
     ∫ t in (0 : ℝ)..T, FormBStrainReduction.paperStrainLinf (u t) ≤
@@ -246,14 +246,14 @@ def BoundBelowTstar (ν s : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → Euclidea
 
 /-- Paper: `∫₀ᵗ ‖S(τ)‖_{L^∞} dτ ≤ C*(‖u₀‖_{H^s}, ν, T)` for every real `T` and every `t` with
 `0 ≤ t ≤ T` and `t < T*`. -/
-def BoundEveryHorizon (ν s : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+def paperBoundEveryHorizon (ν s : ℝ) (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (Cstar : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ T t : ℝ, 0 ≤ t → t ≤ T → (t : EReal) < TruthGate.paperTstar ν u₀ →
     ∫ τ in (0 : ℝ)..t, FormBStrainReduction.paperStrainLinf (u τ) ≤
       Cstar (FormBStrainReduction.paperHsNorm s u₀) ν T
 
 /-- Paper: `T ↦ C*(d, ν, T)` is bounded on every interval `[0, T₀]`. -/
-def BoundedOnIntervals (Cstar : ℝ → ℝ → ℝ → ℝ) (d ν : ℝ) : Prop :=
+def paperBoundedOnIntervals (Cstar : ℝ → ℝ → ℝ → ℝ) (d ν : ℝ) : Prop :=
   ∀ T₀ : ℝ, ∃ B : ℝ, ∀ T ∈ Set.Icc (0 : ℝ) T₀, Cstar d ν T ≤ B
 
 end FormBReadingsPaper
@@ -265,52 +265,52 @@ namespace FormBReadingsBridge
 
 open FormBReadingsPaper
 
-theorem data_iff (u₀ : VelocityField) : IsPeriodicSmoothInitialData u₀ ↔ Data u₀ := by
-  unfold Data
+theorem data_iff (u₀ : VelocityField) : IsPeriodicSmoothInitialData u₀ ↔ paperData u₀ := by
+  unfold paperData
   exact TruthGate.data_iff u₀
 
 theorem maximal_iff (ν : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
-    (p : TimeDependentPressure) : IsPeriodicMaximalSolution ν u₀ u p ↔ Maximal ν u₀ u p := by
-  unfold Maximal
+    (p : TimeDependentPressure) : IsPeriodicMaximalSolution ν u₀ u p ↔ paperMaximal ν u₀ u p := by
+  unfold paperMaximal
   exact FormBStrainReduction.maximal_iff ν u₀ u p
 
 theorem global_iff (ν : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
     (p : TimeDependentPressure) :
-    IsPeriodicSmoothSolution ν u₀ (fun _ _ => 0) u p ↔ Global ν u₀ u p := by
-  unfold Global
+    IsPeriodicSmoothSolution ν u₀ (fun _ _ => 0) u p ↔ paperGlobal ν u₀ u p := by
+  unfold paperGlobal
   exact FormBStrainReduction.global_iff ν u₀ u p
 
 theorem along_iff (ν s : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
-    (Cstar : ℝ → ℝ → ℝ → ℝ) : NSFormB.FormBAlong ν s u₀ u Cstar ↔ BoundBelowTstar ν s u₀ u Cstar := by
-  unfold NSFormB.FormBAlong BoundBelowTstar
+    (Cstar : ℝ → ℝ → ℝ → ℝ) : NSFormB.FormBAlong ν s u₀ u Cstar ↔ paperBoundBelowTstar ν s u₀ u Cstar := by
+  unfold NSFormB.FormBAlong paperBoundBelowTstar
   simp only [FormBStrainReduction.strain_eq, FormBStrainReduction.hs_eq, TruthGate.tstar_eq,
     iff_self]
 
 theorem upTo_iff (ν s : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity)
-    (Cstar : ℝ → ℝ → ℝ → ℝ) : NSFormB.FormBUpTo ν s u₀ u Cstar ↔ BoundEveryHorizon ν s u₀ u Cstar := by
-  unfold NSFormB.FormBUpTo BoundEveryHorizon
+    (Cstar : ℝ → ℝ → ℝ → ℝ) : NSFormB.FormBUpTo ν s u₀ u Cstar ↔ paperBoundEveryHorizon ν s u₀ u Cstar := by
+  unfold NSFormB.FormBUpTo paperBoundEveryHorizon
   simp only [FormBStrainReduction.strain_eq, FormBStrainReduction.hs_eq, TruthGate.tstar_eq,
     iff_self]
 
 theorem bdd_iff (Cstar : ℝ → ℝ → ℝ → ℝ) (d ν : ℝ) :
-    NSFormB.ConstantLocallyBounded Cstar d ν ↔ BoundedOnIntervals Cstar d ν := by
-  unfold NSFormB.ConstantLocallyBounded BoundedOnIntervals
+    NSFormB.ConstantLocallyBounded Cstar d ν ↔ paperBoundedOnIntervals Cstar d ν := by
+  unfold NSFormB.ConstantLocallyBounded paperBoundedOnIntervals
   exact Iff.rfl
 
 theorem uniform_iff (ν s : ℝ) (Cstar : ℝ → ℝ → ℝ → ℝ) :
     NSFormB.FormBUniform ν s Cstar ↔
-      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), Data u₀ →
+      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), paperData u₀ →
         ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
-          Maximal ν u₀ u p → BoundEveryHorizon ν s u₀ u Cstar := by
+          paperMaximal ν u₀ u p → paperBoundEveryHorizon ν s u₀ u Cstar := by
   unfold NSFormB.FormBUniform
   simp only [FormBReadingsBridge.data_iff, FormBReadingsBridge.maximal_iff,
     FormBReadingsBridge.upTo_iff, iff_self]
 
 theorem uniformAlong_iff (ν s : ℝ) (Cstar : ℝ → ℝ → ℝ → ℝ) :
     NSFormB.FormBUniformAlong ν s Cstar ↔
-      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), Data u₀ →
+      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), paperData u₀ →
         ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
-          Maximal ν u₀ u p → BoundBelowTstar ν s u₀ u Cstar := by
+          paperMaximal ν u₀ u p → paperBoundBelowTstar ν s u₀ u Cstar := by
   unfold NSFormB.FormBUniformAlong
   simp only [FormBReadingsBridge.data_iff, FormBReadingsBridge.maximal_iff,
     FormBReadingsBridge.along_iff, iff_self]
@@ -336,12 +336,12 @@ namespace FormBPerSolutionEquivalence
 /-- Paper, section 2 of `docs/FORMB_READINGS.md`, transcribed literally. `C*` is quantified after
 the datum and the solution. -/
 def paper_claim : Prop :=
-  ∀ ν s : ℝ, 0 < ν → ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
-  ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ), FormBReadingsPaper.Maximal ν u₀ u p →
-    ((∃ Cstar : ℝ → ℝ → ℝ → ℝ, FormBReadingsPaper.BoundBelowTstar ν s u₀ u Cstar ∧
-        FormBReadingsPaper.BoundedOnIntervals Cstar (FormBStrainReduction.paperHsNorm s u₀) ν) ↔
+  ∀ ν s : ℝ, 0 < ν → ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.paperData u₀ →
+  ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ), FormBReadingsPaper.paperMaximal ν u₀ u p →
+    ((∃ Cstar : ℝ → ℝ → ℝ → ℝ, FormBReadingsPaper.paperBoundBelowTstar ν s u₀ u Cstar ∧
+        FormBReadingsPaper.paperBoundedOnIntervals Cstar (FormBStrainReduction.paperHsNorm s u₀) ν) ↔
       TruthGate.paperTstar ν u₀ = ⊤) ∧
-    ((∃ Cstar : ℝ → ℝ → ℝ → ℝ, FormBReadingsPaper.BoundEveryHorizon ν s u₀ u Cstar) ↔
+    ((∃ Cstar : ℝ → ℝ → ℝ → ℝ, FormBReadingsPaper.paperBoundEveryHorizon ν s u₀ u Cstar) ↔
       TruthGate.paperTstar ν u₀ = ⊤)
 
 /-- What Lean proves (`NSFormB.formB_perSolution_equivalence`). -/
@@ -384,27 +384,27 @@ namespace FormBUniformReduction
 the data. -/
 def paper_claim : Prop :=
   ∀ ν s : ℝ, 0 < ν → ∀ Cstar : ℝ → ℝ → ℝ → ℝ,
-    ((∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+    ((∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.paperData u₀ →
         ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
-          FormBReadingsPaper.Maximal ν u₀ u p →
-            FormBReadingsPaper.BoundEveryHorizon ν s u₀ u Cstar) →
-      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+          FormBReadingsPaper.paperMaximal ν u₀ u p →
+            FormBReadingsPaper.paperBoundEveryHorizon ν s u₀ u Cstar) →
+      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.paperData u₀ →
         TruthGate.paperTstar ν u₀ = ⊤ ∧
         (∃ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
-          FormBReadingsPaper.Maximal ν u₀ u p) ∧
+          FormBReadingsPaper.paperMaximal ν u₀ u p) ∧
         ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
-          FormBReadingsPaper.Maximal ν u₀ u p → FormBReadingsPaper.Global ν u₀ u p) ∧
-    ((∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+          FormBReadingsPaper.paperMaximal ν u₀ u p → FormBReadingsPaper.paperGlobal ν u₀ u p) ∧
+    ((∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.paperData u₀ →
         ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
-          FormBReadingsPaper.Maximal ν u₀ u p →
-            FormBReadingsPaper.BoundBelowTstar ν s u₀ u Cstar) →
-      (∀ d : ℝ, FormBReadingsPaper.BoundedOnIntervals Cstar d ν) →
-      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.Data u₀ →
+          FormBReadingsPaper.paperMaximal ν u₀ u p →
+            FormBReadingsPaper.paperBoundBelowTstar ν s u₀ u Cstar) →
+      (∀ d : ℝ, FormBReadingsPaper.paperBoundedOnIntervals Cstar d ν) →
+      ∀ u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), FormBReadingsPaper.paperData u₀ →
         TruthGate.paperTstar ν u₀ = ⊤ ∧
         (∃ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
-          FormBReadingsPaper.Maximal ν u₀ u p) ∧
+          FormBReadingsPaper.paperMaximal ν u₀ u p) ∧
         ∀ (u : ℝ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (p : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ),
-          FormBReadingsPaper.Maximal ν u₀ u p → FormBReadingsPaper.Global ν u₀ u p)
+          FormBReadingsPaper.paperMaximal ν u₀ u p → FormBReadingsPaper.paperGlobal ν u₀ u p)
 
 /-- What Lean proves (`NSFormB.formB_uniform_reduction`). -/
 def formal_claim : Prop :=
