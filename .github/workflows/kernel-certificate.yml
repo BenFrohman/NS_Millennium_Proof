@@ -62,6 +62,8 @@ jobs:
           lake env lean cert-out/KernelCertificateAudit.lean > cert-out/axioms.raw.txt 2>&1 || { cat cert-out/axioms.raw.txt; exit 1; }
           lake env lean cert-out/KernelCertificateAuditNSFormB.lean > cert-out/axioms.raw.NSFormB.txt 2>&1 || { cat cert-out/axioms.raw.NSFormB.txt; exit 1; }
           grep -q "NSFormB.global_of_formB_strain_kato_paper" cert-out/axioms.raw.NSFormB.txt
+          grep -q "NSFormB.formB_perSolution_equivalence_paper" cert-out/axioms.raw.NSFormB.txt
+          grep -q "NSFormB.formB_uniform_reduction_paper" cert-out/axioms.raw.NSFormB.txt
           cat cert-out/axioms.raw.NSFormB.txt >> cert-out/axioms.raw.txt
           python3 certificates/tools/check_audit.py cert-out/axioms.raw.txt > cert-out/axioms.txt || { tail -50 cert-out/axioms.txt; exit 1; }
           tail -1 cert-out/axioms.txt

@@ -1,8 +1,9 @@
 % Copyright (c) 2026 Benjamin Stanley Frohman. This paper is licensed under CC BY 4.0.
 % The Lean code in the repository BenFrohman/NS_Millennium_Proof is licensed under Apache-2.0.
 % Typeset with frohman-paper.sty (XeLaTeX via Tectonic).
-% DRAFT. Main theorem copied verbatim from the Truth Gate lock FormBStrainReduction
-% (NSFormB/Semantics.lean, PAPER_QUOTE_BEGIN ... PAPER_QUOTE_END). See check_lock_quote.sh.
+% DRAFT. Theorems 3.1, 4.1 and 4.2 are copied verbatim from the Truth Gate locks FormBStrainReduction,
+% FormBPerSolutionEquivalence and FormBUniformReduction (NSFormB/Semantics.lean, PAPER_QUOTE blocks).
+% See check_lock_quote.sh.
 \documentclass[11pt]{article}
 \usepackage{frohman-paper}
 \hypersetup{pdftitle={A conditional global regularity theorem for the Navier--Stokes equations on the three-torus: Form B of the strain integral implies T*=infinity and C-infinity solutions, checked in Lean 4},pdfauthor={Benjamin Stanley Frohman}}
@@ -39,20 +40,20 @@
 \frohmantitle{A conditional global regularity theorem for Navier--Stokes on $\mathbb{T}^3$: Form~B of the strain integral implies $T_*=\infty$ and $C^\infty$ solutions, checked in Lean~4}
 
 \begin{abstract}
-We prove, and check in the Lean~4 proof assistant, a conditional theorem for the unmodified, unforced incompressible Navier--Stokes equations on $\mathbb{T}^3=\mathbb{R}^3/\mathbb{Z}^3$ with viscosity $\nu>0$. Let $u_0$ be smooth, divergence-free and $\mathbb{Z}^3$-periodic, and let $(u,p)$ be the maximal smooth periodic solution on $[0,\Tstar)$. Assume (i)~\emph{Form~B}: $\int_0^T\|S(t)\|_{L^\infty}\,dt\le \Cstar(\|u_0\|_{H^s},\nu,T)$ for every $0\le T<\Tstar$, where $S$ is the strain tensor and $s>5/2$; and (ii)~$\Cstar$ is bounded on every bounded time interval. Then $\Tstar=\infty$ and $(u,p)$ is a $\mathbb{Z}^3$-periodic solution that is $C^\infty$ on $[0,\infty)\times\mathbb{R}^3$. The log-maximum inequality $\|\omega(T)\|_{L^\infty}\le\|\omega(0)\|_{L^\infty}\exp\int_0^T\|S\|_{L^\infty}\,dt$ is proved in Lean for every maximal solution, and the Beale--Kato--Majda criterion, local existence and the $C^\infty$ conclusion are proved in Lean as well. The only assumptions are the two named hypotheses (i) and (ii). Form~B is an open estimate, so this is a conditional theorem. The data are smooth; rough $H^s$ data are not covered. The statement is locked by a Truth Gate, and its transcription was approved by the author on 2026-12-10.
+We prove, and check in the Lean~4 proof assistant, conditional statements for the unmodified, unforced incompressible Navier--Stokes equations on $\mathbb{T}^3=\mathbb{R}^3/\mathbb{Z}^3$ with viscosity $\nu>0$ and smooth, divergence-free, $\mathbb{Z}^3$-periodic data $u_0$. Write $\Tstar$ for the maximal existence time and $S$ for the strain tensor. \emph{Form~B} is the bound $\int_0^T\|S(t)\|_{L^\infty}\,dt\le \Cstar(\|u_0\|_{H^s},\nu,T)$ for $0\le T<\Tstar$. The quantifier order matters, and we state both readings exactly as Lean proves them. (1)~\emph{Per solution}, with $\Cstar$ chosen after the solution and bounded on bounded time intervals, Form~B implies $\Tstar=\infty$ and a global $C^\infty$ solution; in this reading Form~B for one solution is in fact \emph{equivalent} to $\Tstar=\infty$ for that solution, so it is a restatement of global existence rather than an estimate. (2)~\emph{Uniformly}, with one function $\Cstar$ fixed before the data, Form~B for every datum and every maximal solution implies $\Tstar=\infty$ and global $C^\infty$ solutions for all smooth periodic data. If the bound is asked for every horizon $T$ over the times $t\le T$ with $t<\Tstar$, no boundedness condition on $\Cstar$ is needed. The log-maximum inequality $\|\omega(T)\|_{L^\infty}\le\|\omega(0)\|_{L^\infty}\exp\int_0^T\|S\|_{L^\infty}\,dt$, the Beale--Kato--Majda criterion, local existence and the $C^\infty$ conclusion are proved in Lean. Uniform Form~B is an open estimate, so the uniform statement is conditional; it is not a solution of the Clay problem. The data are smooth; rough $H^s$ data are not covered. Each statement is locked by a Truth Gate.
 \end{abstract}
 \begin{mscblock}\msc\end{mscblock}
 
 \section{Introduction}\label{sec:intro}
 The global regularity problem for the three-dimensional Navier--Stokes equations on the torus is stated by Fefferman~\cite{Fefferman2006} as Statement~(B) of the Clay Millennium Problem: for smooth, divergence-free, periodic data, does a smooth periodic solution exist for all time? Local existence of smooth solutions is classical~\cite{Kato1972,FujitaKato1964}, and the Beale--Kato--Majda (BKM) theorem~\cite{BKM1984} reduces continuation to control of $\int_0^T\|\omega\|_{L^\infty}\,dt$, where $\omega=\nabla\times u$ is the vorticity. Constantin--Fefferman~\cite{ConstantinFefferman1993} and Majda--Bertozzi~\cite{MajdaBertozzi2002} give the standard vorticity-stretching picture in which the strain $S=\tfrac12(\nabla u+(\nabla u)^{\top})$ drives growth of $\omega$.
 
-This paper records one implication and its machine verification. The \emph{log-maximum inequality} bounds $\log\|\omega\|_{L^\infty}$ by the time integral of $\|S\|_{L^\infty}$. If that integral is bounded by a quantity depending only on the data norm, the viscosity and the time (\emph{Form~B}), vorticity stays bounded on every finite interval, BKM rules out finite-time blow-up, and the solution is global and $C^\infty$.
+This paper records one implication and its machine verification. The \emph{log-maximum inequality} bounds $\log\|\omega\|_{L^\infty}$ by the time integral of $\|S\|_{L^\infty}$. If that integral is bounded by a quantity depending only on the data norm, the viscosity and the time (\emph{Form~B}), vorticity stays bounded on every finite interval, BKM rules out finite-time blow-up, and the solution is global and $C^\infty$. Whether the bounding function $\Cstar$ is fixed before the data or may be chosen after the solution changes the strength of the hypothesis completely. \Cref{sec:readings} states both readings as Lean proves them: chosen after the solution, Form~B for that solution is equivalent to $\Tstar=\infty$ (\cref{thm:persol}); fixed before the data, it gives global regularity for all smooth periodic data (\cref{thm:uniform}).
 
 \begin{scopebox}
-\textbf{What is and is not claimed.} \Cref{thm:main} is a conditional theorem. It assumes two named hypotheses, stated in \cref{sec:setting}: Form~B (\cref{hyp:formB}) and local boundedness of $\Cstar$ (\cref{hyp:Cbdd}). Form~B for arbitrary large data on arbitrary finite time intervals is an open estimate. Nothing here solves Clay Statement~(B). The data are smooth, divergence-free and $\mathbb{Z}^3$-periodic; rough $H^s$ data are not covered.
+\textbf{What is and is not claimed.} \Cref{thm:main} is a conditional theorem. It assumes two named hypotheses, stated in \cref{sec:setting}: Form~B (\cref{hyp:formB}) and local boundedness of $\Cstar$ (\cref{hyp:Cbdd}). In \cref{thm:main} the function $\Cstar$ is quantified after the solution, and \cref{thm:persol} shows that in this reading the two hypotheses together say exactly that the solution is global. The uniform reading, with $\Cstar$ fixed before the data, is \cref{thm:uniform}; uniform Form~B for arbitrary large data is an open estimate. Nothing here solves Clay Statement~(B). The data are smooth, divergence-free and $\mathbb{Z}^3$-periodic; rough $H^s$ data are not covered.
 \end{scopebox}
 
-\paragraph{Contents.} \Cref{sec:setting} fixes the setting and states the two hypotheses. \Cref{sec:main} states the main theorem, copied verbatim from the Truth Gate lock. \Cref{sec:proof} gives the proof, with each step matched to a Lean declaration. \Cref{sec:lean} describes the Lean development, the Truth Gate and the continuous-integration record. \Cref{sec:scope} states precisely what remains open. \Cref{sec:prov} records provenance, licensing and acknowledgments.
+\paragraph{Contents.} \Cref{sec:setting} fixes the setting and states the two hypotheses. \Cref{sec:main} states the main theorem, copied verbatim from the Truth Gate lock. \Cref{sec:readings} states the per-solution and the uniform readings and explains when local boundedness of $\Cstar$ can be dropped. \Cref{sec:proof} gives the proof, with each step matched to a Lean declaration. \Cref{sec:lean} describes the Lean development, the Truth Gate and the continuous-integration record. \Cref{sec:scope} states precisely what remains open. \Cref{sec:prov} records provenance, licensing and acknowledgments.
 
 \section{Setting, notation and the two named hypotheses}\label{sec:setting}
 Throughout, $\nu>0$ and $\mathbb{T}^3=\mathbb{R}^3/\mathbb{Z}^3$. A field on $\mathbb{R}^3$ is \emph{$\mathbb{Z}^3$-periodic} if it is invariant under translation by each standard basis vector. We write $\|\cdot\|$ for the Euclidean norm on vectors and the operator norm on matrices.
@@ -87,21 +88,21 @@ For every $0\le T<\Tstar$,
 \[
 \int_0^T\|S(t)\|_{L^\infty}\,dt\ \le\ \Cstar\bigl(\|u_0\|_{H^s},\nu,T\bigr).
 \]
-Because $\Cstar$ takes only the data norm, the viscosity and $T$ as arguments, the bound cannot depend on $\Mvort(t)$ or on any other property of the solution. Form~B is open for arbitrary large data.
+$\Cstar$ takes only the data norm, the viscosity and $T$ as arguments. In \cref{thm:main}, however, $\Cstar$ is quantified after $(u,p)$, so the function itself may be chosen depending on the solution; \cref{thm:persol} shows that, read this way, \cref{hyp:formB,hyp:Cbdd} hold for some $\Cstar$ exactly when $\Tstar=\infty$. The reading in which one $\Cstar$ is fixed before the data is \cref{thm:uniform}, and it is open for arbitrary large data.
 \end{hyp}
 
 \begin{hyp}[Local boundedness of $\Cstar$]\label{hyp:Cbdd}
 For every $T_0\in\mathbb{R}$ there is $B\in\mathbb{R}$ with $\Cstar(\|u_0\|_{H^s},\nu,T)\le B$ for all $T\in[0,T_0]$.
 \end{hyp}
 
-\noindent Neither is an axiom. In Lean they are the hypotheses \lean{NSFormB.FormBAlong} and \lean{NSFormB.ConstantLocallyBounded}, and they appear as explicit premises of every theorem below that uses them. \Cref{hyp:Cbdd} is needed because without it \cref{hyp:formB} gives no bound near a finite $\Tstar$: $\Cstar(\cdot,\cdot,T)$ could tend to $\infty$ as $T\to\Tstar$.
+\noindent Neither is an axiom. In Lean they are the hypotheses \lean{NSFormB.FormBAlong} and \lean{NSFormB.ConstantLocallyBounded}, and they appear as explicit premises of every theorem below that uses them. \Cref{hyp:Cbdd} is needed in this form because without it \cref{hyp:formB} gives no bound near a finite $\Tstar$: $\Cstar(\cdot,\cdot,T)$ could tend to $\infty$ as $T\to\Tstar$. \Cref{subsec:Cbdd} shows that it can be dropped when Form~B is asked for every horizon $T$.
 
 \section{The main theorem}\label{sec:main}
-The statement below is the paper claim of the Truth Gate lock \lean{FormBStrainReduction}, copied character for character from the section ``Lean-checked statement'' of \file{docs/OFFICIAL_CONDITIONAL_THEOREM.md} in the repository (\cref{sec:lean}).
+The statement below is the paper claim of the Truth Gate lock \lean{FormBStrainReduction}, copied character for character from section~1 of \file{docs/FORMB_READINGS.md} in the repository (\cref{sec:lean}). Compared with the earlier wording in \file{docs/OFFICIAL_CONDITIONAL_THEOREM.md}, it says explicitly that $\Cstar$ may be chosen after $(u,p)$, which is what the Lean statement says; the Lean statement is unchanged.
 
 \begin{theorem}[Form~B implies global regularity on $\mathbb{T}^3$; conditional]\label{thm:main}
 %% LOCK-QUOTE-BEGIN
-Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
+Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of three real variables, evaluated at \((\|u_0\|_{H^s}, \nu, T)\), that may be chosen after \((u, p)\) and is bounded in \(T\) on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
 %% LOCK-QUOTE-END
 \end{theorem}
 
@@ -114,6 +115,44 @@ The proof uses $\|u_0\|_{H^s}$ only as an argument of $\Cstar$. The restriction 
 \begin{remark}[Integrability of $\|S\|_{L^\infty}$]
 On every compact interval $[0,T]$ with $T<\Tstar$ the function $t\mapsto\|S(t)\|_{L^\infty}$ is continuous (\lean{NSFormB.LogMax.strainLinf_continuousOn}), so the integral in \cref{hyp:formB} is an ordinary Riemann integral of a continuous function.
 \end{remark}
+
+\section{The two readings of Form~B}\label{sec:readings}
+The statements of this section are the paper claims of the Truth Gate locks \lean{FormBPerSolutionEquivalence} and \lean{FormBUniformReduction}, copied character for character from sections~2 and~3 of \file{docs/FORMB_READINGS.md}.
+
+\subsection{Per solution: Form~B is equivalent to global existence}
+\begin{theorem}[Per-solution reading; unconditional]\label{thm:persol}
+%% LOCK-QUOTE-BEGIN FormBPerSolutionEquivalence
+Let \(\nu > 0\) and \(s \in \mathbb{R}\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field, let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Then (b) holds if and only if (a) holds, and (c) holds if and only if (a) holds, where: (a) \(T_* = \infty\); (b) there is a real function \(C_*\) of three real variables such that \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\) and \(T \mapsto C_*(\|u_0\|_{H^s}, \nu, T)\) is bounded on every interval \([0, T_0]\); (c) there is a real function \(C_*\) of three real variables such that \(\int_0^t \|S(\tau)\|_{L^\infty}\,d\tau \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every real \(T\) and every \(t\) with \(0 \le t \le T\) and \(t < T_*\). In (b) and (c), \(C_*\) may be chosen after \((u, p)\).
+%% LOCK-QUOTE-END FormBPerSolutionEquivalence
+\end{theorem}
+\begin{proof}
+(b)$\Rightarrow$(a) is \cref{thm:main}, where the restriction $s>5/2$ is removed by evaluating a re-indexed function at $s=3$ (the data are smooth and $s$ only selects the norm at which $\Cstar$ is evaluated); (c)$\Rightarrow$(a) is \cref{prop:upto} below. If $\Tstar=\infty$, then $t\mapsto\|S(t)\|_{L^\infty}$ is continuous and nonnegative on every $[0,T]$, so $T\mapsto\int_0^T\|S\|_{L^\infty}$ is finite and nondecreasing on $[0,\infty)$. For (b) take $\Cstar(\cdot,\cdot,T):=\int_0^T\|S\|_{L^\infty}$, bounded on $[0,T_0]$ by its value at $\max(T_0,1)$; for (c) take $\Cstar(\cdot,\cdot,T):=\int_0^{\max(T,1)}\|S\|_{L^\infty}$. In Lean: \lean{NSFormB.formB_iff_tstar_eq_top}.
+\end{proof}
+In both directions from (a), $\Cstar$ is built from the solution, so it is not a function of the data norm alone. Read per solution, Form~B therefore carries no information beyond global existence of that solution, and \cref{thm:main} is, in content, a regularity statement under the hypothesis that the solution does not blow up. The informative reading is the uniform one.
+
+\subsection{Uniform: one \texorpdfstring{$\Cstar$}{C*} fixed before the data}
+\begin{theorem}[Uniform reading; conditional]\label{thm:uniform}
+%% LOCK-QUOTE-BEGIN FormBUniformReduction
+Let \(\nu > 0\) and \(s \in \mathbb{R}\), and let \(C_*\) be one real function of three real variables, fixed before the data. For a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field \(u_0\), let \(T_*(u_0)\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and call \((u, p)\) a maximal solution from \(u_0\) if it is such a solution on \([0, T]\) for every \(0 < T < T_*(u_0)\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. (i) Suppose that uniform Form B holds: for every such \(u_0\), every maximal solution \((u, p)\) from \(u_0\), every real \(T\) and every \(t\) with \(0 \le t \le T\) and \(t < T_*(u_0)\), \(\int_0^t \|S(\tau)\|_{L^\infty}\,d\tau \le C_*(\|u_0\|_{H^s}, \nu, T)\). Then for every such \(u_0\): \(T_*(u_0) = \infty\), a maximal solution from \(u_0\) exists, and every maximal solution \((u, p)\) from \(u_0\) is \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\) and is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\). (ii) The same conclusion holds if instead, for every such \(u_0\), every maximal solution \((u, p)\) from \(u_0\) and every \(0 \le T < T_*(u_0)\), \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\), and for every real \(d\) the function \(T \mapsto C_*(d, \nu, T)\) is bounded on every interval \([0, T_0]\).
+%% LOCK-QUOTE-END FormBUniformReduction
+\end{theorem}
+\begin{proof}
+A maximal solution exists by \cref{lem:exist}. For (i), apply \cref{prop:upto} to it; for (ii), apply \cref{thm:main} (in the $s$-free form above) with $d=\|u_0\|_{H^s}$. Either gives $\Tstar(u_0)=\infty$, and then every maximal solution from $u_0$ is a smooth periodic solution on $[0,T]$ for every $T>0$, so \cref{lem:glue} applies. In Lean: \lean{NSFormB.global_of_formBUniform}.
+\end{proof}
+The hypothesis of \cref{thm:uniform}, uniform Form~B, is open for arbitrary large data. In part~(ii) local boundedness of $\Cstar$ is kept as a named hypothesis, for every $d$.
+
+\subsection{When local boundedness of \texorpdfstring{$\Cstar$}{C*} can be dropped}\label{subsec:Cbdd}
+\begin{proposition}[Form~B up to every horizon]\label{prop:upto}
+Let $\nu>0$, $s\in\mathbb{R}$, $u_0$ smooth, divergence-free and $\mathbb{Z}^3$-periodic, and $(u,p)$ a maximal smooth solution. Suppose that for every real $T$ and every $t$ with $0\le t\le T$ and $t<\Tstar$,
+\[
+\int_0^t\|S(\tau)\|_{L^\infty}\,d\tau\ \le\ \Cstar\bigl(\|u_0\|_{H^s},\nu,T\bigr).
+\]
+Then $\Tstar=\infty$ and $(u,p)$ is a $\mathbb{Z}^3$-periodic solution that is $C^\infty$ on $[0,\infty)\times\mathbb{R}^3$. No condition on $\Cstar$ is assumed.
+\end{proposition}
+\begin{proof}
+If $\Tstar<\infty$, the single real number $B:=\Cstar(\|u_0\|_{H^s},\nu,\Tstar)$ bounds $\int_0^t\|S\|_{L^\infty}$ for every $0\le t<\Tstar$. The constant function $B$ then satisfies \cref{hyp:formB,hyp:Cbdd}, and \cref{thm:main} gives $\Tstar=\infty$, a contradiction. In Lean: \lean{NSFormB.global_of_formBUpTo}.
+\end{proof}
+This hypothesis is the bound $\int_0^{\min(T,\Tstar)}\|S\|_{L^\infty}\le\Cstar(\|u_0\|_{H^s},\nu,T)$ for every $T$, read as a bound on every $\int_0^t$ with $t<\min(T,\Tstar)$ or $t=T<\Tstar$. It is not a weaker hypothesis than \cref{hyp:formB} at the same $\Cstar$: it adds the horizons $T\ge\Tstar$, and at a finite $\Tstar$ those horizons are what bound the integral up to $\Tstar$. So local boundedness of $\Cstar$ is dropped by asking for more, not by assuming less. For one solution, ``some $\Cstar$ satisfies \cref{hyp:formB,hyp:Cbdd}'' and ``some $\Cstar$ satisfies the hypothesis of \cref{prop:upto}'' are both equivalent to $\Tstar=\infty$ (\cref{thm:persol}), so neither is stronger there. For the uniform reading, part~(i) of \cref{thm:uniform} uses this form and needs no boundedness condition, while part~(ii) keeps the original form and keeps local boundedness as a named hypothesis. The bound is stated for $t\le T$ and not with an integral up to $\min(T,\Tstar)$ because in Lean the integral of a function that is not integrable is $0$; an endpoint form would hold trivially in exactly the blow-up case.
 
 \section{Proof}\label{sec:proof}
 Each step below is proved in Lean; the correspondence is tabulated in \cref{tab:map}. Let $(u,p)$ be the maximal smooth solution with datum $u_0$, $\nu>0$, and write $\Mvort(t)=\|\omega(t)\|_{L^\infty}$ and $\sigma(t)=\|S(t)\|_{L^\infty}$.
@@ -191,23 +230,25 @@ So $\Mvort$ is bounded on $[0,T)$, and it is continuous there (\cref{lem:cont});
 
 \section{The Lean development, the Truth Gate and the verification record}\label{sec:lean}
 \subsection{Repository and pins}
-The development is the Lean library \lean{NSFormB} of the repository \url{https://github.com/BenFrohman/NS_Millennium_Proof}, at the merge commit
+The development is the Lean library \lean{NSFormB} of the repository \url{https://github.com/BenFrohman/NS_Millennium_Proof}. \Cref{thm:main} and its proof are on \texttt{main} unchanged since the merge of pull request~\#65; the continuous-integration record below is for the merge commit
 \begin{center}\small\sha{7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef}\end{center}
-(pull request~\#68, merged December 10, 2026, 12:50~p.m.\ CST). This is the current state of \texttt{main}; the Lean proofs and the locked region are unchanged since the merge of pull request~\#65, and the only later change to a Lean file is the approval-status note in the module documentation of \file{NSFormB/Semantics.lean}, outside the lock region. The toolchain is \texttt{leanprover/lean4:v4.30.0-rc1} with Mathlib at commit \sha{0c154d67103f74be3a0f2c509f72ccbf5be9f2a7}~\cite{Mathlib2020,Lean4}. The solution class, the maximal time, local existence and the BKM criterion come from the companion library \texttt{periodic-ns-classical-continuation}, pinned at commit \sha{f2efd9370ce77e599426b11b63ba8b06779989b6}, which depends on the library \texttt{FeffermanClayNS} (commit \sha{ebcf10921e02350e46b32b3bcded8dd8ca2c87c4}) for the definitions of the periodic solution classes.
+(pull request~\#68, merged December 10, 2026, 12:50~p.m.\ CST). \Cref{thm:persol,thm:uniform,prop:upto} are added by pull request~\#70 (module \file{NSFormB/Uniform.lean}), on top of the \texttt{main} commit \sha{4238520a8e8e67dc8a38bda1ee4fe558f60a8d99} (merge of pull request~\#69); the same pull request rewords the quote of \cref{thm:main} without changing its Lean statement. The toolchain is \texttt{leanprover/lean4:v4.30.0-rc1} with Mathlib at commit \sha{0c154d67103f74be3a0f2c509f72ccbf5be9f2a7}~\cite{Mathlib2020,Lean4}. The solution class, the maximal time, local existence and the BKM criterion come from the companion library \texttt{periodic-ns-classical-continuation}, pinned at commit \sha{f2efd9370ce77e599426b11b63ba8b06779989b6}, which depends on the library \texttt{FeffermanClayNS} (commit \sha{ebcf10921e02350e46b32b3bcded8dd8ca2c87c4}) for the definitions of the periodic solution classes.
 
-\subsection{The semantics lock}
-The Lean file \file{NSFormB/Semantics.lean} contains two propositions, a transcription \lean{paper_claim} of \cref{thm:main} written directly from the quoted English using Mathlib notions, and \lean{formal_claim}, what the development proves. The file proves \lean{intended_correspondence}, an equivalence $\texttt{formal\_claim}\leftrightarrow\texttt{paper\_claim}$, by unpacking the data predicate, translating the solution class and $\Tstar$, and identifying the strain and $H^s$ norms (\lean{strain_eq}, \lean{hs_eq}, \lean{maximal_iff}). The correspondence is not \lean{Iff.rfl}. The public theorem is
+\subsection{The semantics locks}
+The Lean file \file{NSFormB/Semantics.lean} contains, for each of the three locks \lean{FormBStrainReduction} (\cref{thm:main}), \lean{FormBPerSolutionEquivalence} (\cref{thm:persol}) and \lean{FormBUniformReduction} (\cref{thm:uniform}), two propositions: a transcription \lean{paper_claim} of the theorem written directly from the quoted English using Mathlib notions, and \lean{formal_claim}, what the development proves. For each lock the file proves \lean{intended_correspondence}, an equivalence $\texttt{formal\_claim}\leftrightarrow\texttt{paper\_claim}$, by unpacking the data predicate, translating the solution class and $\Tstar$, and identifying the strain and $H^s$ norms (\lean{strain_eq}, \lean{hs_eq}, \lean{maximal_iff}). No correspondence is \lean{Iff.rfl}. The public theorems are
 \begin{center}\small
-\lean{NSFormB.global_of_formB_strain_kato_paper} \ \texttt{:} \ \lean{NSFormB.Semantics.FormBStrainReduction.paper_claim},
+\lean{NSFormB.global_of_formB_strain_kato_paper} \ \texttt{:} \ \lean{NSFormB.Semantics.FormBStrainReduction.paper_claim},\\
+\lean{NSFormB.formB_perSolution_equivalence_paper} \ \texttt{:} \ \lean{NSFormB.Semantics.FormBPerSolutionEquivalence.paper_claim},\\
+\lean{NSFormB.formB_uniform_reduction_paper} \ \texttt{:} \ \lean{NSFormB.Semantics.FormBUniformReduction.paper_claim},
 \end{center}
-obtained as \lean{intended_correspondence.mp NSFormB.global_of_formB_strain_real}. The lock file \file{truth-gate-formb.lock.json} records the SHA-256 hashes of both statements and of the source document \file{docs/OFFICIAL_CONDITIONAL_THEOREM.md} (SHA-256 \sha{2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813}).
+each obtained as \lean{intended_correspondence.mp} applied to the formal proof (\lean{NSFormB.global_of_formB_strain_real}, \lean{NSFormB.formB_perSolution_equivalence}, \lean{NSFormB.formB_uniform_reduction}). The lock file \file{truth-gate-formb.lock.json} records the SHA-256 hashes of both statements of each lock and of the source document \file{docs/FORMB_READINGS.md} (SHA-256 \sha{02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c}).
 
 \begin{scopebox}
-\textbf{Approval status of the lock: approved by the author on 2026-12-10.} The Truth Gate check is a kernel certificate that the public theorem inhabits \lean{paper_claim} as transcribed. The author signed off on the transcription in writing on 2026-12-10. Approval of the transcription does not change the scope of the theorem: Form~B remains an open hypothesis, and the theorem is conditional.
+\textbf{What the Truth Gate certifies.} A Truth Gate pass is a kernel certificate that each public theorem inhabits its \lean{paper_claim} as transcribed, and that the transcription is not definitionally the formal statement. Whether a transcription matches the intended mathematics is a judgment about the English text, not a kernel fact. It does not change the scope of the theorems: uniform Form~B remains an open hypothesis, and \cref{thm:main,thm:uniform} are conditional.
 \end{scopebox}
 
 \subsection{Continuous-integration record}
-The following runs were executed on pushes to \texttt{main} at the merge commit \sha{7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef} (tree \sha{e16f0d8ff4b02c3632e0945ce2e7bd280d833429}). Run identifiers are those of \texttt{BenFrohman/NS\_Millennium\_Proof} on GitHub Actions.
+For \cref{thm:main}, the following runs were executed on pushes to \texttt{main} at the merge commit \sha{7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef} (tree \sha{e16f0d8ff4b02c3632e0945ce2e7bd280d833429}). Run identifiers are those of \texttt{BenFrohman/NS\_Millennium\_Proof} on GitHub Actions.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lXl@{}}
 \toprule
@@ -230,6 +271,7 @@ git clone https://github.com/BenFrohman/NS\_Millennium\_Proof\\
 cd NS\_Millennium\_Proof \&\& git checkout 7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef\\
 lake exe cache get \&\& lake build NSFormB \&\& bash scripts/verify-lock.sh
 \end{center}
+\Cref{thm:persol,thm:uniform} are built the same way from the \texttt{main} commit that merges pull request~\#70 or any later one.
 
 \subsection{Map from the statements of this paper to Lean}
 \begin{table}[h]
@@ -251,6 +293,11 @@ Strain norm, $H^s$ norm & \lean{NSFormB.strainLinf}, \lean{NSFormB.hsNorm}; pape
 \cref{lem:glue} & \lean{FeffermanClayNS.isPeriodicSmoothSolution_of_forall_horizon} \\
 \cref{prop:logmax} & \lean{NSFormB.LogMax.logMax_on}, \lean{NSFormB.LogMax.logMaximumInequalityAlong_of_maximal} \\
 Proof of \cref{thm:main}, with log-max as premise & \lean{NSFormB.global_of_formB_strain_kato} (\file{NSFormB/Basic.lean}) \\
+\cref{thm:persol} (as locked) & \lean{NSFormB.formB_perSolution_equivalence_paper} : \lean{NSFormB.Semantics.FormBPerSolutionEquivalence.paper_claim} \\
+\cref{thm:persol} (formal side) & \lean{NSFormB.formB_perSolution_equivalence}, \lean{NSFormB.formB_iff_tstar_eq_top} (\file{NSFormB/Uniform.lean}) \\
+\cref{thm:uniform} (as locked) & \lean{NSFormB.formB_uniform_reduction_paper} : \lean{NSFormB.Semantics.FormBUniformReduction.paper_claim} \\
+\cref{thm:uniform} (formal side) & \lean{NSFormB.formB_uniform_reduction}, \lean{NSFormB.global_of_formBUniform}; hypotheses \lean{NSFormB.FormBUniform}, \lean{NSFormB.FormBUniformAlong} \\
+\cref{prop:upto} & \lean{NSFormB.global_of_formBUpTo}; hypothesis \lean{NSFormB.FormBUpTo} \\
 \bottomrule
 \end{tabularx}
 \caption{Statements of this paper and the Lean declarations that prove them.}\label{tab:map}
@@ -258,10 +305,11 @@ Proof of \cref{thm:main}, with log-max as premise & \lean{NSFormB.global_of_form
 
 \section{What remains open}\label{sec:scope}
 \begin{enumerate}
-\item \textbf{Form B} (\cref{hyp:formB}) is not proved. Kato's local theory gives a bound of the required type on a short interval whose length depends on $\|u_0\|_{H^s}$ and $\nu$~\cite{Kato1972}; a bound for arbitrary large data on arbitrary finite intervals is an open estimate. The Lean development does not formalize the short-time statement.
-\item \textbf{Local boundedness of $\Cstar$} (\cref{hyp:Cbdd}) is assumed together with Form~B.
-\item \textbf{Data class.} The data are smooth. For rough $H^s$ data with $s>5/2$ that are not smooth the theorem says nothing, because the Lean library has no $H^s$ mild-solution theory.
-\item \textbf{Clay Statement (B)} is not solved here. The theorem is the implication from Form~B and local boundedness of $\Cstar$ to global smoothness.
+\item \textbf{Uniform Form B} (the hypothesis of \cref{thm:uniform}) is not proved. Kato's local theory gives a bound of the required type on a short interval whose length depends on $\|u_0\|_{H^s}$ and $\nu$~\cite{Kato1972}; a bound for arbitrary large data on arbitrary finite intervals is an open estimate. The Lean development does not formalize the short-time statement.
+\item \textbf{Per-solution Form B} (\cref{hyp:formB,hyp:Cbdd} with $\Cstar$ chosen after the solution) is equivalent to $\Tstar=\infty$ for that solution (\cref{thm:persol}). Proving it for every solution is the same as proving global existence.
+\item \textbf{Local boundedness of $\Cstar$} (\cref{hyp:Cbdd}) is a named hypothesis of \cref{thm:main} and of part~(ii) of \cref{thm:uniform}. It is not needed when Form~B is asked for every horizon (\cref{prop:upto}, part~(i) of \cref{thm:uniform}).
+\item \textbf{Data class.} The data are smooth. For rough $H^s$ data with $s>5/2$ that are not smooth the theorems say nothing, because the Lean library has no $H^s$ mild-solution theory.
+\item \textbf{Clay Statement (B)} is not solved here. \Cref{thm:uniform} is the implication from uniform Form~B to global smoothness for all smooth periodic data.
 \end{enumerate}
 A related statement, in which the log-maximum inequality, the bound on $\Mvort(0)$ and BKM are all explicit hypotheses on an abstract solution interface, is the weaker lock \lean{FormBStrainReductionAbstract}; it is separate from \cref{thm:main} and is not used here.
 

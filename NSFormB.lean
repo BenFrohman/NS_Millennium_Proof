@@ -6,6 +6,7 @@ Authors: Benjamin Stanley Frohman
 
 import NSFormB.Basic
 import NSFormB.LogMax
+import NSFormB.Uniform
 import NSFormB.Semantics
 import NSFormB.Public
 import NS_Millennium_Proof.TruthGate

@@ -9,8 +9,8 @@
   },
   "approver": {
     "name": "Frohman, Benjamin Stanley",
-    "status": "APPROVED",
-    "note": "The transcription of this lock is approved by the author on 2026-12-10. Evidence: Ben wrote \"i sign off.\" at 10:38 AM CT on 2026-12-10 in the Zenodo Depositor chat, as a direct reply to a list of lock approvals awaiting sign-off that included the NS Form B FormBStrainReduction lock."
+    "status": "PENDING AUTHOR APPROVAL",
+    "note": "All three transcriptions are PENDING AUTHOR APPROVAL. The 2026-12-10 approval (\"i sign off.\", 10:38 AM CT) covered the earlier wording of FormBStrainReduction in docs/OFFICIAL_CONDITIONAL_THEOREM.md, which read as if C* were fixed before the data. On 2026-12-10 at 3:34 PM CT the author said he approves only the corrected statements. The quote was reworded (C* may be chosen after (u, p)) and moved to docs/FORMB_READINGS.md; its Lean statements and hashes are unchanged. The approval does not carry over to the new wording or to the two new locks."
   },
   "standard_axioms": [
     "propext",
@@ -25,12 +25,12 @@
       "id": "FormBStrainReduction",
       "namespace": "NSFormB.Semantics.FormBStrainReduction",
       "status": "locked",
-      "approval": "APPROVED",
+      "approval": "PENDING AUTHOR APPROVAL",
       "paper": {
-        "path": "docs/OFFICIAL_CONDITIONAL_THEOREM.md",
-        "sha256": "2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813",
-        "section": "Lean-checked statement",
-        "quote": "Let \\(\\nu > 0\\) and \\(s > 5/2\\). Let \\(u_0\\) be a smooth, divergence-free, \\(\\mathbb{Z}^3\\)-periodic velocity field (so \\(u_0 \\in H^s(\\mathbb{T}^3)\\)). Let \\(T_*\\) be the supremum of the times \\(T\\) for which a smooth \\(\\mathbb{Z}^3\\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \\(u_0\\) exists on \\([0, T]\\), and let \\((u, p)\\) be such a solution on \\([0, T]\\) for every \\(0 < T < T_*\\). Write \\(\\|S(t)\\|_{L^\\infty} = \\sup_x \\|S(t,x)\\|\\) with \\(S = \\tfrac12(\\nabla u + (\\nabla u)^\\top)\\) and \\(\\|\\cdot\\|\\) the operator norm. Suppose that Form B holds: \\(\\int_0^T \\|S(t)\\|_{L^\\infty}\\,dt \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\) for every \\(0 \\le T < T_*\\), where \\(C_*\\) is a real function of \\(\\|u_0\\|_{H^s}\\), \\(\\nu\\) and \\(T\\) only that is bounded on every bounded time interval. Then \\(T_* = \\infty\\), \\(u\\) and \\(p\\) are \\(C^\\infty\\) on \\([0, \\infty) \\times \\mathbb{R}^3\\), and \\((u, p)\\) is a \\(\\mathbb{Z}^3\\)-periodic solution of the Navier–Stokes equations with datum \\(u_0\\) on \\([0, \\infty)\\)."
+        "path": "docs/FORMB_READINGS.md",
+        "sha256": "02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c",
+        "section": "1. Per-solution statement (lock `FormBStrainReduction`)",
+        "quote": "Let \\(\\nu > 0\\) and \\(s > 5/2\\). Let \\(u_0\\) be a smooth, divergence-free, \\(\\mathbb{Z}^3\\)-periodic velocity field (so \\(u_0 \\in H^s(\\mathbb{T}^3)\\)). Let \\(T_*\\) be the supremum of the times \\(T\\) for which a smooth \\(\\mathbb{Z}^3\\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \\(u_0\\) exists on \\([0, T]\\), and let \\((u, p)\\) be such a solution on \\([0, T]\\) for every \\(0 < T < T_*\\). Write \\(\\|S(t)\\|_{L^\\infty} = \\sup_x \\|S(t,x)\\|\\) with \\(S = \\tfrac12(\\nabla u + (\\nabla u)^\\top)\\) and \\(\\|\\cdot\\|\\) the operator norm. Suppose that Form B holds: \\(\\int_0^T \\|S(t)\\|_{L^\\infty}\\,dt \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\) for every \\(0 \\le T < T_*\\), where \\(C_*\\) is a real function of three real variables, evaluated at \\((\\|u_0\\|_{H^s}, \\nu, T)\\), that may be chosen after \\((u, p)\\) and is bounded in \\(T\\) on every bounded time interval. Then \\(T_* = \\infty\\), \\(u\\) and \\(p\\) are \\(C^\\infty\\) on \\([0, \\infty) \\times \\mathbb{R}^3\\), and \\((u, p)\\) is a \\(\\mathbb{Z}^3\\)-periodic solution of the Navier–Stokes equations with datum \\(u_0\\) on \\([0, \\infty)\\)."
       },
       "formal_proof": "NSFormB.global_of_formB_strain_real",
       "shared_vocabulary": [],
@@ -40,13 +40,58 @@
       "paper_claim_sha256": "74b9383daf53d33a58b2c243b2a7c4b918bc13fbbb5795697b112c10e0462c5d",
       "formal_claim_sha256": "fe0badba0b3c69f8facd1ca7b44eae587396436e0648433d7abe7bcfd818f972",
       "named_hypotheses": [
-        "NSFormB.FormBAlong (Form B, OPEN)",
+        "NSFormB.FormBAlong (Form B, OPEN; C* quantified after the solution)",
         "NSFormB.ConstantLocallyBounded (C* bounded on bounded time intervals)"
       ],
       "proved_former_hypotheses": [
         "NSFormB.LogMaximumInequalityAlong (NSFormB.LogMax.logMaximumInequalityAlong_of_maximal)"
       ],
       "supersedes": "FormBStrainReductionAbstract (truth-gate.lock.json), kept as a separate weaker lock"
+    },
+    {
+      "id": "FormBPerSolutionEquivalence",
+      "namespace": "NSFormB.Semantics.FormBPerSolutionEquivalence",
+      "status": "locked",
+      "approval": "PENDING AUTHOR APPROVAL",
+      "paper": {
+        "path": "docs/FORMB_READINGS.md",
+        "sha256": "02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c",
+        "section": "2. Per-solution reading: Form B for one solution is equivalent to \\(T_* = \\infty\\) (lock `FormBPerSolutionEquivalence`)",
+        "quote": "Let \\(\\nu > 0\\) and \\(s \\in \\mathbb{R}\\). Let \\(u_0\\) be a smooth, divergence-free, \\(\\mathbb{Z}^3\\)-periodic velocity field, let \\(T_*\\) be the supremum of the times \\(T\\) for which a smooth \\(\\mathbb{Z}^3\\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \\(u_0\\) exists on \\([0, T]\\), and let \\((u, p)\\) be such a solution on \\([0, T]\\) for every \\(0 < T < T_*\\). Write \\(\\|S(t)\\|_{L^\\infty} = \\sup_x \\|S(t,x)\\|\\) with \\(S = \\tfrac12(\\nabla u + (\\nabla u)^\\top)\\) and \\(\\|\\cdot\\|\\) the operator norm. Then (b) holds if and only if (a) holds, and (c) holds if and only if (a) holds, where: (a) \\(T_* = \\infty\\); (b) there is a real function \\(C_*\\) of three real variables such that \\(\\int_0^T \\|S(t)\\|_{L^\\infty}\\,dt \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\) for every \\(0 \\le T < T_*\\) and \\(T \\mapsto C_*(\\|u_0\\|_{H^s}, \\nu, T)\\) is bounded on every interval \\([0, T_0]\\); (c) there is a real function \\(C_*\\) of three real variables such that \\(\\int_0^t \\|S(\\tau)\\|_{L^\\infty}\\,d\\tau \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\) for every real \\(T\\) and every \\(t\\) with \\(0 \\le t \\le T\\) and \\(t < T_*\\). In (b) and (c), \\(C_*\\) may be chosen after \\((u, p)\\)."
+      },
+      "formal_proof": "NSFormB.formB_perSolution_equivalence",
+      "shared_vocabulary": [],
+      "public": [
+        "NSFormB.formB_perSolution_equivalence_paper"
+      ],
+      "paper_claim_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "formal_claim_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "named_hypotheses": [],
+      "note": "Unconditional equivalence for one solution: with C* chosen after the solution, Form B says exactly that this solution is global. It is not a regularity result."
+    },
+    {
+      "id": "FormBUniformReduction",
+      "namespace": "NSFormB.Semantics.FormBUniformReduction",
+      "status": "locked",
+      "approval": "PENDING AUTHOR APPROVAL",
+      "paper": {
+        "path": "docs/FORMB_READINGS.md",
+        "sha256": "02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c",
+        "section": "3. Uniform reading: one \\(C_*\\) fixed before the data (lock `FormBUniformReduction`)",
+        "quote": "Let \\(\\nu > 0\\) and \\(s \\in \\mathbb{R}\\), and let \\(C_*\\) be one real function of three real variables, fixed before the data. For a smooth, divergence-free, \\(\\mathbb{Z}^3\\)-periodic velocity field \\(u_0\\), let \\(T_*(u_0)\\) be the supremum of the times \\(T\\) for which a smooth \\(\\mathbb{Z}^3\\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \\(u_0\\) exists on \\([0, T]\\), and call \\((u, p)\\) a maximal solution from \\(u_0\\) if it is such a solution on \\([0, T]\\) for every \\(0 < T < T_*(u_0)\\). Write \\(\\|S(t)\\|_{L^\\infty} = \\sup_x \\|S(t,x)\\|\\) with \\(S = \\tfrac12(\\nabla u + (\\nabla u)^\\top)\\) and \\(\\|\\cdot\\|\\) the operator norm. (i) Suppose that uniform Form B holds: for every such \\(u_0\\), every maximal solution \\((u, p)\\) from \\(u_0\\), every real \\(T\\) and every \\(t\\) with \\(0 \\le t \\le T\\) and \\(t < T_*(u_0)\\), \\(\\int_0^t \\|S(\\tau)\\|_{L^\\infty}\\,d\\tau \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\). Then for every such \\(u_0\\): \\(T_*(u_0) = \\infty\\), a maximal solution from \\(u_0\\) exists, and every maximal solution \\((u, p)\\) from \\(u_0\\) is \\(C^\\infty\\) on \\([0, \\infty) \\times \\mathbb{R}^3\\) and is a \\(\\mathbb{Z}^3\\)-periodic solution of the Navier–Stokes equations with datum \\(u_0\\) on \\([0, \\infty)\\). (ii) The same conclusion holds if instead, for every such \\(u_0\\), every maximal solution \\((u, p)\\) from \\(u_0\\) and every \\(0 \\le T < T_*(u_0)\\), \\(\\int_0^T \\|S(t)\\|_{L^\\infty}\\,dt \\le C_*(\\|u_0\\|_{H^s}, \\nu, T)\\), and for every real \\(d\\) the function \\(T \\mapsto C_*(d, \\nu, T)\\) is bounded on every interval \\([0, T_0]\\)."
+      },
+      "formal_proof": "NSFormB.formB_uniform_reduction",
+      "shared_vocabulary": [],
+      "public": [
+        "NSFormB.formB_uniform_reduction_paper"
+      ],
+      "paper_claim_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "formal_claim_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "named_hypotheses": [
+        "NSFormB.FormBUniform (uniform Form B up to every horizon, OPEN)",
+        "NSFormB.FormBUniformAlong (uniform Form B, OPEN)",
+        "forall d, NSFormB.ConstantLocallyBounded Cstar d nu (part (ii) only)"
+      ]
     }
   ],
   "intermediate": [],

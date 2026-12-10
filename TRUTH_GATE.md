@@ -30,9 +30,20 @@ nothing, and the gate would pass anything. That is forbidden.
 * `truth-gate.lock.json` records, per lock, the paper path/sha256/section/quote, the sha256 of
   both canonical statements, the formal proof, the public theorems and the shared vocabulary.
   Changing a locked statement needs the author's explicit approval and a new lock.
-* **Every `paper_claim` transcription is PENDING AUTHOR APPROVAL** until the author signs off.
+* **Approval status, per lock.** A transcription is PENDING AUTHOR APPROVAL until the author signs
+  off in his own words. Current status:
+  * `EnvelopeReduction`, `DirectionCurvatureReduction`, `PeriodicTetherReduction`,
+    `ConditionalGlobalRegularity`, `TetherTheorem` (`truth-gate.lock.json`): APPROVED, recorded
+    under the author's standing rule of 2026-11-17 00:55 CT on certifying commit `b8d0c6a`
+    (the `approver` block of `truth-gate.lock.json`).
+  * `FormBStrainReductionAbstract` (`truth-gate.lock.json`): added on 2026-12-09, after the
+    certifying commit `b8d0c6a`; no sign-off specific to this lock is recorded.
+  * `FormBStrainReduction`, `FormBPerSolutionEquivalence`, `FormBUniformReduction`
+    (`truth-gate-formb.lock.json`): PENDING AUTHOR APPROVAL. The quote of `FormBStrainReduction`
+    was reworded on 2026-12-10 (`C_*` may be chosen after `(u, p)`); the earlier approval of the
+    earlier wording does not carry over.
 
-## The locked claims (PENDING AUTHOR APPROVAL)
+## The locked claims
 
 Primary paper: PAPER_PATH `main.tex`, PAPER_SHA256 `53d52618b0f01c1dc37a885d763cd40a3e4a7c9b1e45627b20e2b8d5c79e0408`.
 
@@ -126,8 +137,8 @@ Suppose that along every solution the log-maximum inequality holds in the expone
 
 ### `FormBStrainReduction` (LOCKED; library `NSFormB`, lock file `truth-gate-formb.lock.json`)
 
-* paper: `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, sha256 `2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813`
-* section: Lean-checked statement
+* paper: `docs/FORMB_READINGS.md`, sha256 `02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c`
+* section: 1. Per-solution statement (lock `FormBStrainReduction`)
 * formal proof: `NSFormB.global_of_formB_strain_real` (`NSFormB/LogMax.lean`)
 * public theorem(s): `NSFormB.global_of_formB_strain_kato_paper` (`NSFormB/Public.lean`)
 * semantics: `NSFormB/Semantics.lean`, checked in-build by `NSFormB.lean`
@@ -138,14 +149,53 @@ Suppose that along every solution the log-maximum inequality holds in the expone
   equations (smooth divergence-free periodic data). Proved, not assumed: Beale–Kato–Majda, local
   existence, the log-maximum inequality (`NSFormB.LogMax.logMaximumInequalityAlong_of_maximal`),
   the `C^∞` conclusion; no bound on `M(0)`, no monotonicity of `C_*`, no integrability of
-  `‖S‖_{L^∞}` is assumed. Only named hypothesis: `FormBAlong` (OPEN), with `C_*` bounded on bounded
-  time intervals. Not Clay (B).
-* transcription: APPROVED, approved by the author on 2026-12-10.
+  `‖S‖_{L^∞}` is assumed. Named hypotheses: `FormBAlong`, with `C_*` bounded on bounded time
+  intervals. `C_*` is quantified after the solution, so by `FormBPerSolutionEquivalence` the two
+  hypotheses hold for some `C_*` exactly when `T* = ∞`. Not Clay (B).
+* transcription: PENDING AUTHOR APPROVAL (quote reworded on 2026-12-10; Lean statements and
+  statement hashes unchanged; previously paper `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, section
+  "Lean-checked statement").
 
 Verbatim quote:
 
 ```
-Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
+Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of three real variables, evaluated at \((\|u_0\|_{H^s}, \nu, T)\), that may be chosen after \((u, p)\) and is bounded in \(T\) on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
+```
+
+### `FormBPerSolutionEquivalence` (LOCKED; library `NSFormB`, lock file `truth-gate-formb.lock.json`)
+
+* paper: `docs/FORMB_READINGS.md`, sha256 `02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c`
+* section: 2. Per-solution reading
+* formal proof: `NSFormB.formB_perSolution_equivalence` (`NSFormB/Uniform.lean`)
+* public theorem(s): `NSFormB.formB_perSolution_equivalence_paper` (`NSFormB/Public.lean`)
+* scope: unconditional. For one maximal solution, with `C_*` chosen after the solution, Form B
+  with a locally bounded `C_*`, and Form B up to every horizon (`FormBUpTo`), each hold for some
+  `C_*` if and only if `T* = ∞`. Not a regularity result.
+* transcription: PENDING AUTHOR APPROVAL.
+
+Verbatim quote:
+
+```
+Let \(\nu > 0\) and \(s \in \mathbb{R}\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field, let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Then (b) holds if and only if (a) holds, and (c) holds if and only if (a) holds, where: (a) \(T_* = \infty\); (b) there is a real function \(C_*\) of three real variables such that \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\) and \(T \mapsto C_*(\|u_0\|_{H^s}, \nu, T)\) is bounded on every interval \([0, T_0]\); (c) there is a real function \(C_*\) of three real variables such that \(\int_0^t \|S(\tau)\|_{L^\infty}\,d\tau \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every real \(T\) and every \(t\) with \(0 \le t \le T\) and \(t < T_*\). In (b) and (c), \(C_*\) may be chosen after \((u, p)\).
+```
+
+### `FormBUniformReduction` (LOCKED; library `NSFormB`, lock file `truth-gate-formb.lock.json`)
+
+* paper: `docs/FORMB_READINGS.md`, sha256 `02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c`
+* section: 3. Uniform reading
+* formal proof: `NSFormB.formB_uniform_reduction` (`NSFormB/Uniform.lean`)
+* public theorem(s): `NSFormB.formB_uniform_reduction_paper` (`NSFormB/Public.lean`)
+* scope: conditional. One `C_*` fixed before the data. (i) Uniform Form B up to every horizon
+  (`FormBUniform`, OPEN) gives `T* = ∞` and global `C^∞` solutions for all smooth periodic data,
+  with no condition on `C_*`. (ii) The same from uniform Form B (`FormBUniformAlong`, OPEN) with
+  the named hypothesis that `C_*(d, ν, ·)` is bounded on bounded intervals for every `d`. Not
+  Clay (B).
+* transcription: PENDING AUTHOR APPROVAL.
+
+Verbatim quote:
+
+```
+Let \(\nu > 0\) and \(s \in \mathbb{R}\), and let \(C_*\) be one real function of three real variables, fixed before the data. For a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field \(u_0\), let \(T_*(u_0)\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and call \((u, p)\) a maximal solution from \(u_0\) if it is such a solution on \([0, T]\) for every \(0 < T < T_*(u_0)\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. (i) Suppose that uniform Form B holds: for every such \(u_0\), every maximal solution \((u, p)\) from \(u_0\), every real \(T\) and every \(t\) with \(0 \le t \le T\) and \(t < T_*(u_0)\), \(\int_0^t \|S(\tau)\|_{L^\infty}\,d\tau \le C_*(\|u_0\|_{H^s}, \nu, T)\). Then for every such \(u_0\): \(T_*(u_0) = \infty\), a maximal solution from \(u_0\) exists, and every maximal solution \((u, p)\) from \(u_0\) is \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\) and is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\). (ii) The same conclusion holds if instead, for every such \(u_0\), every maximal solution \((u, p)\) from \(u_0\) and every \(0 \le T < T_*(u_0)\), \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\), and for every real \(d\) the function \(T \mapsto C_*(d, \nu, T)\) is bounded on every interval \([0, T_0]\).
 ```
 
 ## What fails the gate (and therefore `lake build`)
