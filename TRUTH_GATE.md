@@ -140,7 +140,7 @@ Suppose that along every solution the log-maximum inequality holds in the expone
   the `C^∞` conclusion; no bound on `M(0)`, no monotonicity of `C_*`, no integrability of
   `‖S‖_{L^∞}` is assumed. Only named hypothesis: `FormBAlong` (OPEN), with `C_*` bounded on bounded
   time intervals. Not Clay (B).
-* transcription: PENDING AUTHOR APPROVAL.
+* transcription: APPROVED, approved by the author on 2026-12-10.
 
 Verbatim quote:
 

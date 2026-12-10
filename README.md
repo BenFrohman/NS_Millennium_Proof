@@ -47,6 +47,7 @@ source correction; their differential formulation must be read with that addendu
 Current status documents (November 2026):
 
 - [Official conditional theorem (Form B of H1, open)](docs/OFFICIAL_CONDITIONAL_THEOREM.md)
+- [Form B conditional theorem paper (draft)](paper/formb-conditional-theorem/FormB_Conditional_Theorem_T3.tex): reserved Zenodo draft DOI [10.5281/zenodo.25062169](https://doi.org/10.5281/zenodo.25062169) (not yet published; concept DOI 10.5281/zenodo.25062168). Conditional theorem; Form B is open.
 - [Lyapunov identities and the cubic sink (hypothesized majorant, not derived)](docs/LYAPUNOV_CUBIC_SINK_STATUS.md)
 - [Form B status note](STATUS-FORM-B-2026-11-23.md)
 - [Conditional dependency spine](docs/TETHER_CONDITIONAL_SPINE.md)

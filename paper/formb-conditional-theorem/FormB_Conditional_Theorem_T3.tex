@@ -14,7 +14,7 @@
 \renewcommand{\shorttitle}{Form B implies global regularity on $\mathbb{T}^3$}
 \renewcommand{\paperdate}{Draft of December 10, 2026 (America/Chicago)}
 \renewcommand{\mscclasses}{35Q30, 76D05, 35B65, 68V15, 03B35}
-\newcommand{\paperdoiplaceholder}{[DOI to be assigned on deposit]}
+\newcommand{\paperdoiplaceholder}{10.5281/zenodo.25062169 (reserved Zenodo draft, not yet published; concept DOI 10.5281/zenodo.25062168)}
 \renewcommand{\frohmantitle}[1]{%
   \thispagestyle{plain}%
   \begin{center}
@@ -39,7 +39,7 @@
 \frohmantitle{A conditional global regularity theorem for Navier--Stokes on $\mathbb{T}^3$: Form~B of the strain integral implies $T_*=\infty$ and $C^\infty$ solutions, checked in Lean~4}
 
 \begin{abstract}
-We prove, and check in the Lean~4 proof assistant, a conditional theorem for the unmodified, unforced incompressible Navier--Stokes equations on $\mathbb{T}^3=\mathbb{R}^3/\mathbb{Z}^3$ with viscosity $\nu>0$. Let $u_0$ be smooth, divergence-free and $\mathbb{Z}^3$-periodic, and let $(u,p)$ be the maximal smooth periodic solution on $[0,\Tstar)$. Assume (i)~\emph{Form~B}: $\int_0^T\|S(t)\|_{L^\infty}\,dt\le \Cstar(\|u_0\|_{H^s},\nu,T)$ for every $0\le T<\Tstar$, where $S$ is the strain tensor and $s>5/2$; and (ii)~$\Cstar$ is bounded on every bounded time interval. Then $\Tstar=\infty$ and $(u,p)$ is a $\mathbb{Z}^3$-periodic solution that is $C^\infty$ on $[0,\infty)\times\mathbb{R}^3$. The log-maximum inequality $\|\omega(T)\|_{L^\infty}\le\|\omega(0)\|_{L^\infty}\exp\int_0^T\|S\|_{L^\infty}\,dt$ is proved in Lean for every maximal solution, and the Beale--Kato--Majda criterion, local existence and the $C^\infty$ conclusion are proved in Lean as well. The only assumptions are the two named hypotheses (i) and (ii). Form~B is an open estimate, so this is a conditional theorem. The data are smooth; rough $H^s$ data are not covered. The statement is locked by a Truth Gate whose author approval is pending.
+We prove, and check in the Lean~4 proof assistant, a conditional theorem for the unmodified, unforced incompressible Navier--Stokes equations on $\mathbb{T}^3=\mathbb{R}^3/\mathbb{Z}^3$ with viscosity $\nu>0$. Let $u_0$ be smooth, divergence-free and $\mathbb{Z}^3$-periodic, and let $(u,p)$ be the maximal smooth periodic solution on $[0,\Tstar)$. Assume (i)~\emph{Form~B}: $\int_0^T\|S(t)\|_{L^\infty}\,dt\le \Cstar(\|u_0\|_{H^s},\nu,T)$ for every $0\le T<\Tstar$, where $S$ is the strain tensor and $s>5/2$; and (ii)~$\Cstar$ is bounded on every bounded time interval. Then $\Tstar=\infty$ and $(u,p)$ is a $\mathbb{Z}^3$-periodic solution that is $C^\infty$ on $[0,\infty)\times\mathbb{R}^3$. The log-maximum inequality $\|\omega(T)\|_{L^\infty}\le\|\omega(0)\|_{L^\infty}\exp\int_0^T\|S\|_{L^\infty}\,dt$ is proved in Lean for every maximal solution, and the Beale--Kato--Majda criterion, local existence and the $C^\infty$ conclusion are proved in Lean as well. The only assumptions are the two named hypotheses (i) and (ii). Form~B is an open estimate, so this is a conditional theorem. The data are smooth; rough $H^s$ data are not covered. The statement is locked by a Truth Gate, and its transcription was approved by the author on 2026-12-10.
 \end{abstract}
 \begin{mscblock}\msc\end{mscblock}
 
@@ -203,7 +203,7 @@ The Lean file \file{NSFormB/Semantics.lean} contains two propositions, a transcr
 obtained as \lean{intended_correspondence.mp NSFormB.global_of_formB_strain_real}. The lock file \file{truth-gate-formb.lock.json} records the SHA-256 hashes of both statements and of the source document \file{docs/OFFICIAL_CONDITIONAL_THEOREM.md} (SHA-256 \sha{2b731da00b886eb915397faa0b7bb75e3cdc91cb6f1136b4acd79d021d0d5813}).
 
 \begin{scopebox}
-\textbf{Approval status of the lock: PENDING AUTHOR APPROVAL.} The Truth Gate check is a kernel certificate that the public theorem inhabits \lean{paper_claim} as transcribed. The author has not yet approved the transcription in writing; until then a passing gate certifies only that the theorem proves the transcription as written, not that the transcription is the reading the author intends. This paper does not claim that the gate is author-approved.
+\textbf{Approval status of the lock: approved by the author on 2026-12-10.} The Truth Gate check is a kernel certificate that the public theorem inhabits \lean{paper_claim} as transcribed. The author signed off on the transcription in writing on 2026-12-10. Approval of the transcription does not change the scope of the theorem: Form~B remains an open hypothesis, and the theorem is conditional.
 \end{scopebox}
 
 \subsection{Continuous-integration record}
@@ -227,7 +227,7 @@ The axiom report for the public theorem reads
 \subsection{Rebuilding}
 \begin{center}\small\ttfamily
 git clone https://github.com/BenFrohman/NS\_Millennium\_Proof\\
-cd NS\_Millennium\_Proof \&\& git checkout da85f83264e415359b19e2d4a67cf05b45c38dd3\\
+cd NS\_Millennium\_Proof \&\& git checkout 6a0277a95c46cc8040b5148dc14b419c66439951\\
 lake exe cache get \&\& lake build NSFormB \&\& bash scripts/verify-lock.sh
 \end{center}
 

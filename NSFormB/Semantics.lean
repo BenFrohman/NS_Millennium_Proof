@@ -18,9 +18,9 @@ PAPER_QUOTE_BEGIN
 Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of \(\|u_0\|_{H^s}\), \(\nu\) and \(T\) only that is bounded on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
 PAPER_QUOTE_END
 
-**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). Until the author
-approves it in writing, a green gate certifies only that the public theorem inhabits the
-transcription as written, not that the transcription is the reading the author intends.
+**Transcription status: APPROVED** (Frohman, Benjamin Stanley): approved by the author on 2026-12-10.
+Evidence: Ben wrote "i sign off." at 10:38 AM CT on 2026-12-10 in the Zenodo Depositor chat, as a
+direct reply to a list of lock approvals awaiting sign-off that included this lock.
 
 `paper_claim` is written from the quote above with Mathlib notions only, plus the paper-side
 transcriptions `TruthGate.paperSolOn` (smooth periodic solution on `[0, T]`), `TruthGate.paperTstar`
