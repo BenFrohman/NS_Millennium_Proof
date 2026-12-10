@@ -58,13 +58,21 @@ jobs:
           grep -qF '[DOI to be assigned on deposit]' FormB_Conditional_Theorem_T3.tex
           grep -qF 'conditional theorem' FormB_Conditional_Theorem_T3.tex
           grep -qF 'Benjamin Stanley Frohman' NOTICE
-          # Forbidden overclaim phrases: equivalence with Clay, or a claim to solve / prove Clay.
-          # Denials such as "not a solution of the Clay problem" and names such as
-          # FeffermanClayNS or the Clay Mathematics Institute are allowed.
-          if grep -niE 'equivalent in strength|proved clay|solves clay|prove clay|proof of (the )?clay|clay \(b\) (is )?(solved|proved)|solution of (the )?clay[^.]{0,40}\b(is )?(given|established|obtained)' FormB_Conditional_Theorem_T3.tex \
-               | grep -viE '\bnot\b|nothing'; then
-            echo "forbidden overclaim wording found"; exit 1
-          fi
+          # Forbidden overclaim phrases: equivalence with Clay, or a claim to solve or prove Clay.
+          # A line is a denial when it contains the word "not" or "nothing" (for example
+          # "not a solution of the Clay problem", "Nothing here solves Clay Statement (B)").
+          python3 - <<'PY'
+          import re, sys
+          bad = re.compile(r"equivalent in strength|proved clay|solves clay|prove clay|proof of (the )?clay|"
+                           r"clay \(b\) (is )?(solved|proved)|"
+                           r"solution of (the )?clay[^.]{0,40}\b(is )?(given|established|obtained)", re.I)
+          denial = re.compile(r"\bnot\b|nothing", re.I)
+          hits = [f"{n}: {l.rstrip()}" for n, l in enumerate(open('FormB_Conditional_Theorem_T3.tex', encoding='utf-8'), 1)
+                  if bad.search(l) and not denial.search(l)]
+          print("\n".join(hits))
+          print("OVERCLAIM CHECK:", "FAIL" if hits else "PASS (no claim to solve or prove Clay, no equivalence claim)")
+          sys.exit(1 if hits else 0)
+          PY
 
       - name: Upload the PDF
         uses: actions/upload-artifact@v4
