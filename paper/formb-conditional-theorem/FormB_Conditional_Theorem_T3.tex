@@ -192,8 +192,8 @@ So $\Mvort$ is bounded on $[0,T)$, and it is continuous there (\cref{lem:cont});
 \section{The Lean development, the Truth Gate and the verification record}\label{sec:lean}
 \subsection{Repository and pins}
 The development is the Lean library \lean{NSFormB} of the repository \url{https://github.com/BenFrohman/NS_Millennium_Proof}, at the merge commit
-\begin{center}\small\sha{da85f83264e415359b19e2d4a67cf05b45c38dd3}\end{center}
-(pull request~\#65, merged December 10, 2026, 12:24~a.m.\ CST). The toolchain is \texttt{leanprover/lean4:v4.30.0-rc1} with Mathlib at commit \sha{0c154d67103f74be3a0f2c509f72ccbf5be9f2a7}~\cite{Mathlib2020,Lean4}. The solution class, the maximal time, local existence and the BKM criterion come from the companion library \texttt{periodic-ns-classical-continuation}, pinned at commit \sha{f2efd9370ce77e599426b11b63ba8b06779989b6}, which depends on the library \texttt{FeffermanClayNS} (commit \sha{ebcf10921e02350e46b32b3bcded8dd8ca2c87c4}) for the definitions of the periodic solution classes.
+\begin{center}\small\sha{7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef}\end{center}
+(pull request~\#68, merged December 10, 2026, 12:50~p.m.\ CST). This is the current state of \texttt{main}; the Lean proofs and the locked region are unchanged since the merge of pull request~\#65, and the only later change to a Lean file is the approval-status note in the module documentation of \file{NSFormB/Semantics.lean}, outside the lock region. The toolchain is \texttt{leanprover/lean4:v4.30.0-rc1} with Mathlib at commit \sha{0c154d67103f74be3a0f2c509f72ccbf5be9f2a7}~\cite{Mathlib2020,Lean4}. The solution class, the maximal time, local existence and the BKM criterion come from the companion library \texttt{periodic-ns-classical-continuation}, pinned at commit \sha{f2efd9370ce77e599426b11b63ba8b06779989b6}, which depends on the library \texttt{FeffermanClayNS} (commit \sha{ebcf10921e02350e46b32b3bcded8dd8ca2c87c4}) for the definitions of the periodic solution classes.
 
 \subsection{The semantics lock}
 The Lean file \file{NSFormB/Semantics.lean} contains two propositions, a transcription \lean{paper_claim} of \cref{thm:main} written directly from the quoted English using Mathlib notions, and \lean{formal_claim}, what the development proves. The file proves \lean{intended_correspondence}, an equivalence $\texttt{formal\_claim}\leftrightarrow\texttt{paper\_claim}$, by unpacking the data predicate, translating the solution class and $\Tstar$, and identifying the strain and $H^s$ norms (\lean{strain_eq}, \lean{hs_eq}, \lean{maximal_iff}). The correspondence is not \lean{Iff.rfl}. The public theorem is
@@ -207,15 +207,15 @@ obtained as \lean{intended_correspondence.mp NSFormB.global_of_formB_strain_real
 \end{scopebox}
 
 \subsection{Continuous-integration record}
-The following runs were executed on the pull-request head \sha{8f11fa7516ab1f0cacfff20af0ef38f0bb5a1379}, whose Git tree is identical to the tree of the merge commit \sha{da85f83}\dots (tree \sha{2530f547df7ec8b33de25aabaf9785b7e5e31e0c}). Run identifiers are those of \texttt{BenFrohman/NS\_Millennium\_Proof} on GitHub Actions.
+The following runs were executed on pushes to \texttt{main} at the merge commit \sha{7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef} (tree \sha{e16f0d8ff4b02c3632e0945ce2e7bd280d833429}). Run identifiers are those of \texttt{BenFrohman/NS\_Millennium\_Proof} on GitHub Actions.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lXl@{}}
 \toprule
 Workflow & Result recorded in the run log & Run \\
 \midrule
-Kernel certificate & \texttt{AUDIT PASS: 820 theorems in 40 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)}; external kernel re-check of every module & 48482531677 \\[4pt]
-Lean CI & \texttt{Build (lake)} and repository structure check: success & 48482531682 \\[4pt]
-truth-gate & \texttt{TRUTH GATE PASS FormBStrainReduction}; static check: no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declarations & 48482538045 \\
+Kernel certificate & \texttt{AUDIT PASS: 820 theorems in 40 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)}; external kernel re-check of every module & 48621015240 \\[4pt]
+Lean CI & \texttt{Build (lake)} and repository structure check: success & 48621015857 \\[4pt]
+truth-gate & \texttt{TRUTH GATE PASS FormBStrainReduction}; static check: no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declarations & 48621015397 \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -227,7 +227,7 @@ The axiom report for the public theorem reads
 \subsection{Rebuilding}
 \begin{center}\small\ttfamily
 git clone https://github.com/BenFrohman/NS\_Millennium\_Proof\\
-cd NS\_Millennium\_Proof \&\& git checkout 6a0277a95c46cc8040b5148dc14b419c66439951\\
+cd NS\_Millennium\_Proof \&\& git checkout 7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef\\
 lake exe cache get \&\& lake build NSFormB \&\& bash scripts/verify-lock.sh
 \end{center}
 
