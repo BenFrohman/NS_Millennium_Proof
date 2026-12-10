@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-10: the two readings of Form B; local boundedness of `C_*`
+
+The Form B theorem quantifies `C_*` after the datum and the solution. `NSFormB/Uniform.lean` proves
+what that reading amounts to and adds the uniform reading. Per solution
+(`NSFormB.formB_iff_tstar_eq_top`, lock `FormBPerSolutionEquivalence`): Form B with a locally
+bounded `C_*` holds for some `C_*` iff `T* = ∞`, and so does Form B up to every horizon
+(`FormBUpTo`). Uniform (`NSFormB.global_of_formBUniform`, lock `FormBUniformReduction`): one `C_*`
+fixed before the data; uniform `FormBUpTo` gives `T* = ∞` and global `C^∞` solutions for all
+smooth periodic data with no condition on `C_*`, and uniform `FormBAlong` does the same with local
+boundedness of `C_*` kept as a named hypothesis. `FormBUpTo` asks for more than `FormBAlong` at
+the same `C_*` (horizons `T ≥ T*`), so no hypothesis is weakened. The `FormBStrainReduction`
+quote is reworded to say that `C_*` may be chosen after `(u, p)` and moved to
+`docs/FORMB_READINGS.md`; its Lean statements are unchanged. All three NSFormB transcriptions are
+PENDING AUTHOR APPROVAL. The paper no longer states an approval. Uniform Form B stays open; not
+Clay (B).
+
 ## 2026-12-09: the log-maximum inequality is proved; Form B is the only hypothesis left
 
 `NSFormB/LogMax.lean` proves the log-maximum inequality `M(T) ≤ M(0) exp ∫₀ᵀ ‖S(t)‖_{L^∞} dt`
