@@ -21,7 +21,7 @@
 \renewcommand{\frohmantitle}[1]{%
   \thispagestyle{plain}%
   \begin{center}
-  {\small\scshape\color{red!60!black} Draft --- not peer reviewed --- conditional theorem; not a solution of the Clay problem\par}\vspace{10pt}
+  {\small\scshape\color{red!60!black} Conditional theorem; not a solution of the Clay problem\par}\vspace{10pt}
   {\LARGE\bfseries #1\par}\vspace{8pt}
   {\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
   {\small Independent Researcher, Texas, United States\par}\vspace{2pt}
@@ -233,8 +233,8 @@ So $\Mvort$ is bounded on $[0,T)$, and it is continuous there (\cref{lem:cont});
 \section{The Lean development, the Truth Gate and the verification record}\label{sec:lean}
 \subsection{Repository and pins}
 The development is the Lean library \lean{NSFormB} of the repository \url{https://github.com/BenFrohman/NS_Millennium_Proof}. \Cref{thm:main} and its proof are on \texttt{main} unchanged since the merge of pull request~\#65; the continuous-integration record below is for the merge commit
-\begin{center}\small\sha{7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef}\end{center}
-(pull request~\#68, merged December 10, 2026, 12:50~p.m.\ CST). \Cref{thm:persol,thm:uniform,prop:upto} are added by pull request~\#70 (module \file{NSFormB/Uniform.lean}), on top of the \texttt{main} commit \sha{4238520a8e8e67dc8a38bda1ee4fe558f60a8d99} (merge of pull request~\#69); the same pull request rewords the quote of \cref{thm:main} without changing its Lean statement. The toolchain is \texttt{leanprover/lean4:v4.30.0-rc1} with Mathlib at commit \sha{0c154d67103f74be3a0f2c509f72ccbf5be9f2a7}~\cite{Mathlib2020,Lean4}. The solution class, the maximal time, local existence and the BKM criterion come from the companion library \texttt{periodic-ns-classical-continuation}, pinned at commit \sha{f2efd9370ce77e599426b11b63ba8b06779989b6}, which depends on the library \texttt{FeffermanClayNS} (commit \sha{ebcf10921e02350e46b32b3bcded8dd8ca2c87c4}) for the definitions of the periodic solution classes.
+\begin{center}\small\sha{2ba4acf2ab6e23a8f83fdd79d9bc2851d46f1217}\end{center}
+(pull request~\#70, merged December 16, 2026, 9:20~a.m.\ CST). \Cref{thm:persol,thm:uniform,prop:upto} are added by pull request~\#70 (module \file{NSFormB/Uniform.lean}), on top of the \texttt{main} commit \sha{4238520a8e8e67dc8a38bda1ee4fe558f60a8d99} (merge of pull request~\#69); the same pull request rewords the quote of \cref{thm:main} without changing its Lean statement. The toolchain is \texttt{leanprover/lean4:v4.30.0-rc1} with Mathlib at commit \sha{0c154d67103f74be3a0f2c509f72ccbf5be9f2a7}~\cite{Mathlib2020,Lean4}. The solution class, the maximal time, local existence and the BKM criterion come from the companion library \texttt{periodic-ns-classical-continuation}, pinned at commit \sha{f2efd9370ce77e599426b11b63ba8b06779989b6}, which depends on the library \texttt{FeffermanClayNS} (commit \sha{ebcf10921e02350e46b32b3bcded8dd8ca2c87c4}) for the definitions of the periodic solution classes.
 
 \subsection{The semantics locks}
 The Lean file \file{NSFormB/Semantics.lean} contains, for each of the three locks \lean{FormBStrainReduction} (\cref{thm:main}), \lean{FormBPerSolutionEquivalence} (\cref{thm:persol}) and \lean{FormBUniformReduction} (\cref{thm:uniform}), two propositions: a transcription \lean{paper_claim} of the theorem written directly from the quoted English using Mathlib notions, and \lean{formal_claim}, what the development proves. For each lock the file proves \lean{intended_correspondence}, an equivalence $\texttt{formal\_claim}\leftrightarrow\texttt{paper\_claim}$, by unpacking the data predicate, translating the solution class and $\Tstar$, and identifying the strain and $H^s$ norms (\lean{strain_eq}, \lean{hs_eq}, \lean{maximal_iff}). No correspondence is \lean{Iff.rfl}. The public theorems are
@@ -250,15 +250,15 @@ each obtained as \lean{intended_correspondence.mp} applied to the formal proof (
 \end{scopebox}
 
 \subsection{Continuous-integration record}
-For \cref{thm:main}, the following runs were executed on pushes to \texttt{main} at the merge commit \sha{7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef} (tree \sha{e16f0d8ff4b02c3632e0945ce2e7bd280d833429}). Run identifiers are those of \texttt{BenFrohman/NS\_Millennium\_Proof} on GitHub Actions.
+For \cref{thm:main}, the following runs were executed on pushes to \texttt{main} at the merge commit \sha{2ba4acf2ab6e23a8f83fdd79d9bc2851d46f1217} (tree \sha{319776e932679da8297f63b26face99dfcd718f6}). Run identifiers are those of \texttt{BenFrohman/NS\_Millennium\_Proof} on GitHub Actions.
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lXl@{}}
 \toprule
 Workflow & Result recorded in the run log & Run \\
 \midrule
-Kernel certificate & \texttt{AUDIT PASS: 820 theorems in 40 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)}; external kernel re-check of every module & 48621015240 \\[4pt]
-Lean CI & \texttt{Build (lake)} and repository structure check: success & 48621015857 \\[4pt]
-truth-gate & \texttt{TRUTH GATE PASS FormBStrainReduction}; static check: no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declarations & 48621015397 \\
+Kernel certificate & \texttt{AUDIT PASS: 841 theorems in 41 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)}; external kernel re-check of every module: 45 of 45 modules replayed & 49831304724 \\[4pt]
+Lean CI & \texttt{Build (lake)} and repository structure check: success & 49831304884 \\[4pt]
+truth-gate & \texttt{TRUTH GATE PASS FormBStrainReduction}, \texttt{TRUTH GATE PASS FormBPerSolutionEquivalence}, \texttt{TRUTH GATE PASS FormBUniformReduction}; static check: no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declarations & 49831304825 \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -270,10 +270,10 @@ The axiom report for the public theorem reads
 \subsection{Rebuilding}
 \begin{center}\small\ttfamily
 git clone https://github.com/BenFrohman/NS\_Millennium\_Proof\\
-cd NS\_Millennium\_Proof \&\& git checkout 7f5ef2d58f7f3d7c6f1239c7adf42dc51362c1ef\\
+cd NS\_Millennium\_Proof \&\& git checkout 2ba4acf2ab6e23a8f83fdd79d9bc2851d46f1217\\
 lake exe cache get \&\& lake build NSFormB \&\& bash scripts/verify-lock.sh
 \end{center}
-\Cref{thm:persol,thm:uniform} are built the same way from the \texttt{main} commit that merges pull request~\#70 or any later one.
+\Cref{thm:persol,thm:uniform} are built the same way from the commit \sha{2ba4acf2ab6e23a8f83fdd79d9bc2851d46f1217}.
 
 \subsection{Map from the statements of this paper to Lean}
 \begin{table}[h]
