@@ -55,13 +55,13 @@ jobs:
       - name: Full verification (lake build with the in-build gate, static checks, provenance)
         run: bash scripts/verify-lock.sh
 
-      - name: NSFormB FormBStrainReduction gate report
+      - name: NSFormB gate report (FormBStrainReduction, FormBPerSolutionEquivalence, FormBUniformReduction)
         run: |
           set -euo pipefail
           mkdir -p truth-gate-report
           out=truth-gate-report/nsformb-formb-gate-report.txt
           {
-            echo "NSFormB Truth Gate report: lock FormBStrainReduction (truth-gate-formb.lock.json)"
+            echo "NSFormB Truth Gate report: locks FormBStrainReduction, FormBPerSolutionEquivalence, FormBUniformReduction (truth-gate-formb.lock.json)"
             echo "commit: $(git rev-parse HEAD)"
             echo "toolchain: $(cat lean-toolchain)"
           } > "$out"
@@ -72,8 +72,10 @@ jobs:
           [ "$rc" -eq 0 ] || { echo "NSFORMB GATE REPORT FAIL: lake build NSFormB exit $rc" | tee -a "$out"; exit 1; }
           grep -a 'TRUTH GATE' truth-gate-report/nsformb-build.log | sed 's/^info: //' >> "$out"
           grep -aq 'TRUTH GATE PASS FormBStrainReduction' "$out"
-          grep -aq 'TRUTH GATE SUMMARY locks=1 todo=0 failures=0' "$out"
-          echo "NSFORMB GATE REPORT PASS: TRUTH GATE PASS FormBStrainReduction found" | tee -a "$out"
+          grep -aq 'TRUTH GATE PASS FormBPerSolutionEquivalence' "$out"
+          grep -aq 'TRUTH GATE PASS FormBUniformReduction' "$out"
+          grep -aq 'TRUTH GATE SUMMARY locks=3 todo=0 failures=0' "$out"
+          echo "NSFORMB GATE REPORT PASS: TRUTH GATE PASS for FormBStrainReduction, FormBPerSolutionEquivalence, FormBUniformReduction" | tee -a "$out"
           cat "$out"
 
       - name: Upload reports
