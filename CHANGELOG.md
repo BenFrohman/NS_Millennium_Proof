@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16: Form B lock status under the standing rule of 2026-12-15
+
+The three NSFormB transcriptions (`FormBStrainReduction`, `FormBPerSolutionEquivalence`,
+`FormBUniformReduction`) are recorded as APPROVED UNDER STANDING RULE OF 2026-12-15 (the author's
+standing rule of 2026-12-15: no paper waits on his approval). No Lean statement, statement hash or
+locked quote changed. The paper states no approval. The paper's DOI and date are left as a marked
+slot for the new Zenodo version DOI. Uniform Form B stays open; not Clay (B).
+
 ## 2026-12-10: the two readings of Form B; local boundedness of `C_*`
 
 The Form B theorem quantifies `C_*` after the datum and the solution. `NSFormB/Uniform.lean` proves

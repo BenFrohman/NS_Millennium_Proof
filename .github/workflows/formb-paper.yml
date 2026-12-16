@@ -59,7 +59,9 @@ jobs:
           if grep -niwE 'pending' FormB_Conditional_Theorem_T3.tex; then echo "pending wording left in the paper"; exit 1; fi
           grep -qF 'CC BY 4.0' FormB_Conditional_Theorem_T3.tex
           grep -qF 'Independent Researcher, Texas, United States' FormB_Conditional_Theorem_T3.tex
-          grep -qF '10.5281/zenodo.25062169 (reserved Zenodo draft, not yet published; concept DOI 10.5281/zenodo.25062168)' FormB_Conditional_Theorem_T3.tex
+          grep -qF 'concept DOI 10.5281/zenodo.25062168' FormB_Conditional_Theorem_T3.tex
+          # DOI/date slot: either the marked slot or a reserved new-version DOI must be present.
+          grep -qE '\[DOI SLOT|10\.5281/zenodo\.[0-9]+' FormB_Conditional_Theorem_T3.tex
           grep -qF 'conditional theorem' FormB_Conditional_Theorem_T3.tex
           grep -qF 'Benjamin Stanley Frohman' NOTICE
           # Forbidden overclaim phrases: equivalence with Clay, or a claim to solve or prove Clay.

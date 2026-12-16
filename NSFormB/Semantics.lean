@@ -19,15 +19,15 @@ PAPER_QUOTE_BEGIN
 Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field (so \(u_0 \in H^s(\mathbb{T}^3)\)). Let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Suppose that Form B holds: \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\), where \(C_*\) is a real function of three real variables, evaluated at \((\|u_0\|_{H^s}, \nu, T)\), that may be chosen after \((u, p)\) and is bounded in \(T\) on every bounded time interval. Then \(T_* = \infty\), \(u\) and \(p\) are \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\), and \((u, p)\) is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\).
 PAPER_QUOTE_END
 
-**Transcription status: PENDING AUTHOR APPROVAL.** The quote was reworded on 2026-12-10 to say
+**Transcription status: APPROVED UNDER STANDING RULE OF 2026-12-15.** The quote was reworded on 2026-12-10 to say
 that `C*` may be chosen after `(u, p)`, which is what the Lean statement (unchanged) says; the
 earlier wording ("a real function of ‖u₀‖_{H^s}, ν and T only") read as a uniform constant. The
 earlier approval covered the earlier wording and does not carry over. The statement hashes are
 unchanged.
 
 The same file holds two further locks, `FormBPerSolutionEquivalence` and `FormBUniformReduction`,
-with their own quotes from `docs/FORMB_READINGS.md` (sections 2 and 3), also PENDING AUTHOR
-APPROVAL.
+with their own quotes from `docs/FORMB_READINGS.md` (sections 2 and 3), also APPROVED UNDER
+STANDING RULE OF 2026-12-15.
 
 `paper_claim` is written from the quote above with Mathlib notions only, plus the paper-side
 transcriptions `TruthGate.paperSolOn` (smooth periodic solution on `[0, T]`), `TruthGate.paperTstar`
@@ -327,7 +327,7 @@ PAPER_QUOTE_BEGIN FormBPerSolutionEquivalence
 Let \(\nu > 0\) and \(s \in \mathbb{R}\). Let \(u_0\) be a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field, let \(T_*\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and let \((u, p)\) be such a solution on \([0, T]\) for every \(0 < T < T_*\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. Then (b) holds if and only if (a) holds, and (c) holds if and only if (a) holds, where: (a) \(T_* = \infty\); (b) there is a real function \(C_*\) of three real variables such that \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every \(0 \le T < T_*\) and \(T \mapsto C_*(\|u_0\|_{H^s}, \nu, T)\) is bounded on every interval \([0, T_0]\); (c) there is a real function \(C_*\) of three real variables such that \(\int_0^t \|S(\tau)\|_{L^\infty}\,d\tau \le C_*(\|u_0\|_{H^s}, \nu, T)\) for every real \(T\) and every \(t\) with \(0 \le t \le T\) and \(t < T_*\). In (b) and (c), \(C_*\) may be chosen after \((u, p)\).
 PAPER_QUOTE_END FormBPerSolutionEquivalence
 
-**Transcription status: PENDING AUTHOR APPROVAL.**
+**Transcription status: APPROVED UNDER STANDING RULE OF 2026-12-15.**
 -/
 
 namespace FormBPerSolutionEquivalence
@@ -374,7 +374,7 @@ PAPER_QUOTE_BEGIN FormBUniformReduction
 Let \(\nu > 0\) and \(s \in \mathbb{R}\), and let \(C_*\) be one real function of three real variables, fixed before the data. For a smooth, divergence-free, \(\mathbb{Z}^3\)-periodic velocity field \(u_0\), let \(T_*(u_0)\) be the supremum of the times \(T\) for which a smooth \(\mathbb{Z}^3\)-periodic solution of the unmodified, unforced incompressible Navier–Stokes equations with datum \(u_0\) exists on \([0, T]\), and call \((u, p)\) a maximal solution from \(u_0\) if it is such a solution on \([0, T]\) for every \(0 < T < T_*(u_0)\). Write \(\|S(t)\|_{L^\infty} = \sup_x \|S(t,x)\|\) with \(S = \tfrac12(\nabla u + (\nabla u)^\top)\) and \(\|\cdot\|\) the operator norm. (i) Suppose that uniform Form B holds: for every such \(u_0\), every maximal solution \((u, p)\) from \(u_0\), every real \(T\) and every \(t\) with \(0 \le t \le T\) and \(t < T_*(u_0)\), \(\int_0^t \|S(\tau)\|_{L^\infty}\,d\tau \le C_*(\|u_0\|_{H^s}, \nu, T)\). Then for every such \(u_0\): \(T_*(u_0) = \infty\), a maximal solution from \(u_0\) exists, and every maximal solution \((u, p)\) from \(u_0\) is \(C^\infty\) on \([0, \infty) \times \mathbb{R}^3\) and is a \(\mathbb{Z}^3\)-periodic solution of the Navier–Stokes equations with datum \(u_0\) on \([0, \infty)\). (ii) The same conclusion holds if instead, for every such \(u_0\), every maximal solution \((u, p)\) from \(u_0\) and every \(0 \le T < T_*(u_0)\), \(\int_0^T \|S(t)\|_{L^\infty}\,dt \le C_*(\|u_0\|_{H^s}, \nu, T)\), and for every real \(d\) the function \(T \mapsto C_*(d, \nu, T)\) is bounded on every interval \([0, T_0]\).
 PAPER_QUOTE_END FormBUniformReduction
 
-**Transcription status: PENDING AUTHOR APPROVAL.**
+**Transcription status: APPROVED UNDER STANDING RULE OF 2026-12-15.**
 -/
 
 namespace FormBUniformReduction

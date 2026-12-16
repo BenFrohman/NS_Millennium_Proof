@@ -39,7 +39,7 @@ nothing, and the gate would pass anything. That is forbidden.
   * `FormBStrainReductionAbstract` (`truth-gate.lock.json`): added on 2026-12-09, after the
     certifying commit `b8d0c6a`; no sign-off specific to this lock is recorded.
   * `FormBStrainReduction`, `FormBPerSolutionEquivalence`, `FormBUniformReduction`
-    (`truth-gate-formb.lock.json`): PENDING AUTHOR APPROVAL. The quote of `FormBStrainReduction`
+    (`truth-gate-formb.lock.json`): APPROVED UNDER STANDING RULE OF 2026-12-15. The quote of `FormBStrainReduction`
     was reworded on 2026-12-10 (`C_*` may be chosen after `(u, p)`); the earlier approval of the
     earlier wording does not carry over.
 
@@ -152,7 +152,7 @@ Suppose that along every solution the log-maximum inequality holds in the expone
   `‖S‖_{L^∞}` is assumed. Named hypotheses: `FormBAlong`, with `C_*` bounded on bounded time
   intervals. `C_*` is quantified after the solution, so by `FormBPerSolutionEquivalence` the two
   hypotheses hold for some `C_*` exactly when `T* = ∞`. Not Clay (B).
-* transcription: PENDING AUTHOR APPROVAL (quote reworded on 2026-12-10; Lean statements and
+* transcription: APPROVED UNDER STANDING RULE OF 2026-12-15 (quote reworded on 2026-12-10; Lean statements and
   statement hashes unchanged; previously paper `docs/OFFICIAL_CONDITIONAL_THEOREM.md`, section
   "Lean-checked statement").
 
@@ -171,7 +171,7 @@ Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\ma
 * scope: unconditional. For one maximal solution, with `C_*` chosen after the solution, Form B
   with a locally bounded `C_*`, and Form B up to every horizon (`FormBUpTo`), each hold for some
   `C_*` if and only if `T* = ∞`. Not a regularity result.
-* transcription: PENDING AUTHOR APPROVAL.
+* transcription: APPROVED UNDER STANDING RULE OF 2026-12-15.
 
 Verbatim quote:
 
@@ -190,7 +190,7 @@ Let \(\nu > 0\) and \(s \in \mathbb{R}\). Let \(u_0\) be a smooth, divergence-fr
   with no condition on `C_*`. (ii) The same from uniform Form B (`FormBUniformAlong`, OPEN) with
   the named hypothesis that `C_*(d, ν, ·)` is bounded on bounded intervals for every `d`. Not
   Clay (B).
-* transcription: PENDING AUTHOR APPROVAL.
+* transcription: APPROVED UNDER STANDING RULE OF 2026-12-15.
 
 Verbatim quote:
 
