@@ -47,7 +47,7 @@ source correction; their differential formulation must be read with that addendu
 Current status documents (November 2026):
 
 - [Official conditional theorem (Form B of H1, open)](docs/OFFICIAL_CONDITIONAL_THEOREM.md)
-- [Form B conditional theorem paper](paper/formb-conditional-theorem/FormB_Conditional_Theorem_T3.tex): new version v1.1, reserved Zenodo DOI [10.5281/zenodo.25296174](https://doi.org/10.5281/zenodo.25296174) (concept DOI [10.5281/zenodo.25062168](https://doi.org/10.5281/zenodo.25062168); v1.0 is [10.5281/zenodo.25062169](https://doi.org/10.5281/zenodo.25062169)). Conditional theorem; Form B is open.
+- [Form B conditional theorem paper](paper/formb-conditional-theorem/FormB_Conditional_Theorem_T3.tex): version v1.2, Zenodo DOI [10.5281/zenodo.25372954](https://doi.org/10.5281/zenodo.25372954) (concept DOI [10.5281/zenodo.25062168](https://doi.org/10.5281/zenodo.25062168); prior versions: v1.1 [10.5281/zenodo.25296174](https://doi.org/10.5281/zenodo.25296174), v1.0 [10.5281/zenodo.25062169](https://doi.org/10.5281/zenodo.25062169)). Conditional theorem; Form B is open.
 - [Lyapunov identities and the cubic sink (hypothesized majorant, not derived)](docs/LYAPUNOV_CUBIC_SINK_STATUS.md)
 - [Form B status note](STATUS-FORM-B-2026-11-23.md)
 - [Conditional dependency spine](docs/TETHER_CONDITIONAL_SPINE.md)
@@ -87,71 +87,71 @@ In addition to this research repository (see fresh build/audit logs for declarat
 - **[`main.tex`](main.tex)** ([`manuscript/main.tex`](manuscript/main.tex)) — Complete LaTeX source with verbatim Lean 4 excerpts ([`manuscript/lean/`](manuscript/lean/)).
 - **[`SCOPE.md`](SCOPE.md)** ([`manuscript/SCOPE.md`](manuscript/SCOPE.md)) — Historical verification table; use fresh audit logs for current declaration counts, `IsPhysicalNSSolution` non-vacuity proofs, and preserved conjectured bridges.
 
-> ### Scope
-> Benjamin Stanley Frohman is the originator of the Frohmanian Symplectic Tether.
-> The Lean domain is `T3 := EuclideanSpace ℝ (Fin 3)`.
-> Fefferman's statement (B) is the periodic torus. Neither regularity head is that statement.
->
-> `ns_global_regularity_of_cubic_damped_rate` assumes the cubic rate
-> `M' ≤ C M² − κ'' M³` and does not derive it.
-> `global_regularity_for_NS` assumes a vorticity ceiling and does not derive it.
->
-> **Status: conditional formalization; the general analytic input remains unproved.**
-> Every original definition, theorem, and conjectured bridge from Benjamin Stanley Frohman's
-> programme is preserved in the active build (`lake build`; see its current theorem audit,
-> **0 `sorry`**, and **0 nonstandard axioms** — `#print axioms` reports only
-> `[propext, Classical.choice, Quot.sound]`, audited by `scripts/AxiomAudit.lean`):
-> - **Periodic torus kinematics & conditional Clay (B) reductions (`Modules/TorusStrainExclusion.lean`, `Modules/HighSetDepletionAndBKM.lean`):**
->   Proves unconditionally that spatial $\mathbb{Z}^3$-periodicity excludes any non-zero *global* linear background strain (`z3_periodic_linear_eq_zero`, `burgersLinearStrain_not_z3_periodic`; note that localized Burgers-like vortex structures can still form locally on $\mathbb{T}^3$, so this does **not** give unconditional Clay (B)), proves the pointwise Biot–Savart direction-alignment identities (`biot_savart_det_aligned_eq_zero`, `biot_savart_det_difference_identity`), parabolic $\lambda^6$ scaling homogeneity (`navier_stokes_scaling_homogeneity_deg6`), the ODE comparison ceiling (`comparison_ode_ceiling`), and the **conditional reductions** `clay_B_exact_of_periodic_tether_bound` and `clay_B_exact_of_torus_direction_depletion` whose analytic hypotheses (`PeriodicDirectionDepletionBound` / `PeriodicTetherClosingBound` and `PeriodicBKMContinuation`) remain **OPEN** and are stated explicitly as hypotheses.
-> - **Symplectic-metriplectic KKS bracket, Jacobi identity, and projector geometry (`Modules/SymplecticConstraint.lean`, 45 theorems):**
->   Proves unconditionally KKS skew-symmetry (`kks_skew_symmetric`), the cyclic Jacobi identity (`kks_jacobi_identity`), idempotence and self-adjointness of the Casimir-orthogonal projector (`Pi_u_idempotent`, `Pi_u_self_adjoint`), Casimir conservation (`tether_preserves_casimir`), and strict transverse metriplectic damping.
-> - **Casimir non-degeneracy of the Frohmanian Symplectic Tether (`Modules/SymplecticTether.lean`):**
->   Proves unconditionally `tetherPointwiseDensity_nonpos`, `tetherPointwiseDensity_strict_neg_of_noncasimir`, `tetherKernel_diagonal_nonpos`, `tetherKernel_strict_neg_of_orthogonal_component`, and `tetherKernel_nondegenerate_on_casimir_defect`.
-> - **Original conjectured bridges preserved and proved conditionally:**
->   `FrohmanianTetherRate` (`hDI`), `FrohmanianTetherBound` (`hRiccati`),
->   `ConjecturedUnmodifiedTetherPairing` and `reduced_pairing_of_unmodified_and_tether`
->   (proved with zero `sorry` via `reduced_pairing_iff_cancels_kappa_M4`),
->   `tethered_stretching_of_weight` (proved with zero `sorry` from `hweight`),
->   `ConjecturedSDiffPushforwardInvariance` and `tether_coadjoint_invariance_of_integral_eq`,
->   and both antisymmetric (`uniqueness_of_minimal_tether`) and symmetric
->   (`uniqueness_of_minimal_symmetric_tether`) uniqueness characterizations.
->   Named hypotheses (open, taken as explicit `Prop` arguments). Finite-horizon form, which is
->   what Clay statement (B) needs: `FiniteTimeVorticityBound`, `PhysicalFiniteTimeVorticityBound`
->   (for every `T` a bound `C(T)` on `sup_{[0,T]} ‖ω‖_∞`), `BKMIntegrability`,
->   `PhysicalBKMIntegrability` (`∫₀ᵀ ‖ω‖_∞ < ∞` for every `T`).
->   BKM step: `beale_kato_majda` takes `LocalExistenceTime` (`T* > 0`), `BKMContinuationCriterion`
->   (finite `T*` forces `∫₀^{T*} ‖ω‖_∞ = ∞`), `PathBKMIntegrable` and `SmoothBelowTstar`, and derives
->   `T* = ⊤` (`Tstar_eq_top_of_bkm`); the integrability is necessary
->   (`bkm_criterion_without_integrability_not_top`). `BKMContinuationCriterion` (u₀-level:
->   `BKMContinuationCriterionFor`, `PhysicalBKMContinuationCriterionFor`), `SmoothBelowTstar`
->   (`SmoothBelowTstarFor`) and `KatoUniquenessOnExistenceTimes` are classical and not formalized here.
->   `global_regularity`, `global_regularity_of_bkmIntegrability`, `global_regularity_of_bkm_uniqueness`,
->   `global_regularity_for_NS` and `frohmanian_global_regularity_of_closing_bound` go through this step.
->   Scaffolding that does not use integrability: `beale_kato_majda_scaffold` (takes `TstarIsTop`;
->   `beale_kato_majda_scaffold_integrability_unused`), `global_regularity_scaffold`,
->   `continuation_under_global_existence`, and `global_regularity_of_restart` /
->   `global_regularity_of_kato_estimates`, which derive `T* = ⊤` from `KatoUniformRestart` alone
->   (`Tstar_top_of_restart_without_vorticity_bound`).
->   Stronger uniform variants: `UniformVorticityCeiling`, `PhysicalUniformVorticityCeiling`,
->   `PhysicalVorticityCubicRate` (`TetheredLyapunov.lean`), `RiccatiMajorantExists`
->   (`ClosureBlueprint.lean`); proved bridges `finiteTimeVorticityBound_of_uniform`,
->   `physicalFiniteTimeVorticityBound_of_uniform`, `bkmIntegrability_of_finiteTime`,
->   `physicalBKMIntegrability_of_finiteTime`. `PointwiseStrainSupBound`
->   (`NS_Equations.lean`, `‖∇u(x)‖ ≤ C‖ω‖_∞`) and `PointwiseCZGradientBoundAtMax` are false in
->   general (Calderón–Zygmund fails at `p = ∞`); `strain_sup_le_of_CZ`,
->   `convective_norm_le_of_CZ`, `stretching_inner_le`, `stretching_inner_le_at_max`,
->   `stretching_quartic_le`, `calderon_zygmund_stretching_bound`, the `AssemblyGap` stretching lemmas and
->   `ConjecturedUnmodifiedTetherPairing` are conditional on a bound that is false in general.
-> - **Classical periodic solution (`IsPeriodicSmoothSolution`):** Clay (B) and (D) use joint
->   `ContDiffOn` smoothness, `navier_stokes_eq_Ici`, and `IsZ3Periodic` in
->   `NS_Millennium_Proof/Modules/NS_Equations.lean`. `FrohmanianTetherRate` quantifies over that
->   class with force 0. The rate is open. The zero field is one such solution
->   (`zero_isPeriodicSmoothSolution`). It is not `FrohmanianTetherRate 0 ν`, and it is not Clay (B) or (D).
-> - **Weak class (`IsPhysicalNSSolution`):** `KatoLocalWitness`, `existenceTimes`,
->   `restart_of_kato_quantitative`, `FrohmanianTetherBound`, and `conditional_regularity_of_open_hyps`
->   still use this predicate. It rules out the time-step field (`stepField_not_physical`).
->   `frohmanianTetherBound_zero` holds on this class. The Takagi field `U` lies in this class and
->   refutes `FrohmanianTetherBound`. `U` is not a classical solution and is not a Clay (D) witness.
+### Scope
+Benjamin Stanley Frohman is the originator of the Frohmanian Symplectic Tether.
+The Lean domain is `T3 := EuclideanSpace ℝ (Fin 3)`.
+Fefferman's statement (B) is the periodic torus. Neither regularity head is that statement.
+
+`ns_global_regularity_of_cubic_damped_rate` assumes the cubic rate
+`M' ≤ C M² − κ'' M³` and does not derive it.
+`global_regularity_for_NS` assumes a vorticity ceiling and does not derive it.
+
+This is a conditional formalization; the general analytic input remains unproved.
+Every original definition, theorem, and conjectured bridge from Benjamin Stanley Frohman's
+programme is preserved in the active build (`lake build`; see its current theorem audit,
+**0 `sorry`**, and **0 nonstandard axioms** — `#print axioms` reports only
+`[propext, Classical.choice, Quot.sound]`, audited by `scripts/AxiomAudit.lean`):
+- **Periodic torus kinematics & conditional Clay (B) reductions (`Modules/TorusStrainExclusion.lean`, `Modules/HighSetDepletionAndBKM.lean`):**
+  Proves unconditionally that spatial $\mathbb{Z}^3$-periodicity excludes any non-zero *global* linear background strain (`z3_periodic_linear_eq_zero`, `burgersLinearStrain_not_z3_periodic`; note that localized Burgers-like vortex structures can still form locally on $\mathbb{T}^3$, so this does **not** give unconditional Clay (B)), proves the pointwise Biot–Savart direction-alignment identities (`biot_savart_det_aligned_eq_zero`, `biot_savart_det_difference_identity`), parabolic $\lambda^6$ scaling homogeneity (`navier_stokes_scaling_homogeneity_deg6`), the ODE comparison ceiling (`comparison_ode_ceiling`), and the **conditional reductions** `clay_B_exact_of_periodic_tether_bound` and `clay_B_exact_of_torus_direction_depletion` whose analytic hypotheses (`PeriodicDirectionDepletionBound` / `PeriodicTetherClosingBound` and `PeriodicBKMContinuation`) remain **OPEN** and are stated explicitly as hypotheses.
+- **Symplectic-metriplectic KKS bracket, Jacobi identity, and projector geometry (`Modules/SymplecticConstraint.lean`, 45 theorems):**
+  Proves unconditionally KKS skew-symmetry (`kks_skew_symmetric`), the cyclic Jacobi identity (`kks_jacobi_identity`), idempotence and self-adjointness of the Casimir-orthogonal projector (`Pi_u_idempotent`, `Pi_u_self_adjoint`), Casimir conservation (`tether_preserves_casimir`), and strict transverse metriplectic damping.
+- **Casimir non-degeneracy of the Frohmanian Symplectic Tether (`Modules/SymplecticTether.lean`):**
+  Proves unconditionally `tetherPointwiseDensity_nonpos`, `tetherPointwiseDensity_strict_neg_of_noncasimir`, `tetherKernel_diagonal_nonpos`, `tetherKernel_strict_neg_of_orthogonal_component`, and `tetherKernel_nondegenerate_on_casimir_defect`.
+- **Original conjectured bridges preserved and proved conditionally:**
+  `FrohmanianTetherRate` (`hDI`), `FrohmanianTetherBound` (`hRiccati`),
+  `ConjecturedUnmodifiedTetherPairing` and `reduced_pairing_of_unmodified_and_tether`
+  (proved with zero `sorry` via `reduced_pairing_iff_cancels_kappa_M4`),
+  `tethered_stretching_of_weight` (proved with zero `sorry` from `hweight`),
+  `ConjecturedSDiffPushforwardInvariance` and `tether_coadjoint_invariance_of_integral_eq`,
+  and both antisymmetric (`uniqueness_of_minimal_tether`) and symmetric
+  (`uniqueness_of_minimal_symmetric_tether`) uniqueness characterizations.
+  Named hypotheses (open, taken as explicit `Prop` arguments). Finite-horizon form, which is
+  what Clay statement (B) needs: `FiniteTimeVorticityBound`, `PhysicalFiniteTimeVorticityBound`
+  (for every `T` a bound `C(T)` on `sup_{[0,T]} ‖ω‖_∞`), `BKMIntegrability`,
+  `PhysicalBKMIntegrability` (`∫₀ᵀ ‖ω‖_∞ < ∞` for every `T`).
+  BKM step: `beale_kato_majda` takes `LocalExistenceTime` (`T* > 0`), `BKMContinuationCriterion`
+  (finite `T*` forces `∫₀^{T*} ‖ω‖_∞ = ∞`), `PathBKMIntegrable` and `SmoothBelowTstar`, and derives
+  `T* = ⊤` (`Tstar_eq_top_of_bkm`); the integrability is necessary
+  (`bkm_criterion_without_integrability_not_top`). `BKMContinuationCriterion` (u₀-level:
+  `BKMContinuationCriterionFor`, `PhysicalBKMContinuationCriterionFor`), `SmoothBelowTstar`
+  (`SmoothBelowTstarFor`) and `KatoUniquenessOnExistenceTimes` are classical and not formalized here.
+  `global_regularity`, `global_regularity_of_bkmIntegrability`, `global_regularity_of_bkm_uniqueness`,
+  `global_regularity_for_NS` and `frohmanian_global_regularity_of_closing_bound` go through this step.
+  Scaffolding that does not use integrability: `beale_kato_majda_scaffold` (takes `TstarIsTop`;
+  `beale_kato_majda_scaffold_integrability_unused`), `global_regularity_scaffold`,
+  `continuation_under_global_existence`, and `global_regularity_of_restart` /
+  `global_regularity_of_kato_estimates`, which derive `T* = ⊤` from `KatoUniformRestart` alone
+  (`Tstar_top_of_restart_without_vorticity_bound`).
+  Stronger uniform variants: `UniformVorticityCeiling`, `PhysicalUniformVorticityCeiling`,
+  `PhysicalVorticityCubicRate` (`TetheredLyapunov.lean`), `RiccatiMajorantExists`
+  (`ClosureBlueprint.lean`); proved bridges `finiteTimeVorticityBound_of_uniform`,
+  `physicalFiniteTimeVorticityBound_of_uniform`, `bkmIntegrability_of_finiteTime`,
+  `physicalBKMIntegrability_of_finiteTime`. `PointwiseStrainSupBound`
+  (`NS_Equations.lean`, `‖∇u(x)‖ ≤ C‖ω‖_∞`) and `PointwiseCZGradientBoundAtMax` are false in
+  general (Calderón–Zygmund fails at `p = ∞`); `strain_sup_le_of_CZ`,
+  `convective_norm_le_of_CZ`, `stretching_inner_le`, `stretching_inner_le_at_max`,
+  `stretching_quartic_le`, `calderon_zygmund_stretching_bound`, the `AssemblyGap` stretching lemmas and
+  `ConjecturedUnmodifiedTetherPairing` are conditional on a bound that is false in general.
+- **Classical periodic solution (`IsPeriodicSmoothSolution`):** Clay (B) and (D) use joint
+  `ContDiffOn` smoothness, `navier_stokes_eq_Ici`, and `IsZ3Periodic` in
+  `NS_Millennium_Proof/Modules/NS_Equations.lean`. `FrohmanianTetherRate` quantifies over that
+  class with force 0. The rate is open. The zero field is one such solution
+  (`zero_isPeriodicSmoothSolution`). It is not `FrohmanianTetherRate 0 ν`, and it is not Clay (B) or (D).
+- **Weak class (`IsPhysicalNSSolution`):** `KatoLocalWitness`, `existenceTimes`,
+  `restart_of_kato_quantitative`, `FrohmanianTetherBound`, and `conditional_regularity_of_open_hyps`
+  still use this predicate. It rules out the time-step field (`stepField_not_physical`).
+  `frohmanianTetherBound_zero` holds on this class. The Takagi field `U` lies in this class and
+  refutes `FrohmanianTetherBound`. `U` is not a classical solution and is not a Clay (D) witness.
 
 ## Approach at a glance
 

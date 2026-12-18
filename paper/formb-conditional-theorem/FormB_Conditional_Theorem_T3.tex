@@ -14,14 +14,13 @@
 
 \renewcommand{\shorttitle}{Form B implies global regularity on $\mathbb{T}^3$}
 % Date of the new Zenodo version (America/Chicago).
-\renewcommand{\paperdate}{December 16, 2026 (America/Chicago)}
+\renewcommand{\paperdate}{December 18, 2026 (America/Chicago)}
 \renewcommand{\mscclasses}{35Q30, 76D05, 35B65, 68V15, 03B35}
-% New-version DOI (reserved Zenodo draft 25296174, version v1.1; concept DOI 10.5281/zenodo.25062168).
-\newcommand{\paperdoiplaceholder}{10.5281/zenodo.25296174 (version v1.1; concept DOI 10.5281/zenodo.25062168)}
+% New-version DOI (reserved Zenodo draft 25372954, version v1.2; concept DOI 10.5281/zenodo.25062168).
+\newcommand{\paperdoiplaceholder}{10.5281/zenodo.25372954 (version v1.2; concept DOI 10.5281/zenodo.25062168)}
 \renewcommand{\frohmantitle}[1]{%
   \thispagestyle{plain}%
   \begin{center}
-  {\small\scshape\color{red!60!black} Conditional theorem; not a solution of the Clay problem\par}\vspace{10pt}
   {\LARGE\bfseries #1\par}\vspace{8pt}
   {\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
   {\small Independent Researcher, Texas, United States\par}\vspace{2pt}
@@ -51,9 +50,7 @@ The global regularity problem for the three-dimensional Navier--Stokes equations
 
 This paper records one implication and its machine verification. The \emph{log-maximum inequality} bounds $\log\|\omega\|_{L^\infty}$ by the time integral of $\|S\|_{L^\infty}$. If that integral is bounded by a quantity depending only on the data norm, the viscosity and the time (\emph{Form~B}), vorticity stays bounded on every finite interval, BKM rules out finite-time blow-up, and the solution is global and $C^\infty$. Whether the bounding function $\Cstar$ is fixed before the data or may be chosen after the solution changes the strength of the hypothesis completely. \Cref{sec:readings} states both readings as Lean proves them: chosen after the solution, Form~B for that solution is equivalent to $\Tstar=\infty$ (\cref{thm:persol}); fixed before the data, it gives global regularity for all smooth periodic data (\cref{thm:uniform}).
 
-\begin{scopebox}
-\textbf{What is and is not claimed.} \Cref{thm:main} is a conditional theorem. It assumes two named hypotheses, stated in \cref{sec:setting}: Form~B (\cref{hyp:formB}) and local boundedness of $\Cstar$ (\cref{hyp:Cbdd}). In \cref{thm:main} the function $\Cstar$ is quantified after the solution, and \cref{thm:persol} shows that in this reading the two hypotheses together say exactly that the solution is global. The uniform reading, with $\Cstar$ fixed before the data, is \cref{thm:uniform}; uniform Form~B for arbitrary large data is an open estimate. Nothing here solves Clay Statement~(B). The data are smooth, divergence-free and $\mathbb{Z}^3$-periodic; rough $H^s$ data are not covered.
-\end{scopebox}
+\Cref{thm:main} is a conditional theorem. It assumes two named hypotheses, stated in \cref{sec:setting}: Form~B (\cref{hyp:formB}) and local boundedness of $\Cstar$ (\cref{hyp:Cbdd}). In \cref{thm:main} the function $\Cstar$ is quantified after the solution, and \cref{thm:persol} shows that in this reading the two hypotheses together say exactly that the solution is global. The uniform reading, with $\Cstar$ fixed before the data, is \cref{thm:uniform}; uniform Form~B for arbitrary large data is an open estimate. Nothing here solves Clay Statement~(B). The data are smooth, divergence-free and $\mathbb{Z}^3$-periodic; rough $H^s$ data are not covered.
 
 \paragraph{Contents.} \Cref{sec:setting} fixes the setting and states the two hypotheses. \Cref{sec:main} states the main theorem, copied verbatim from the Truth Gate lock. \Cref{sec:readings} states the per-solution and the uniform readings and explains when local boundedness of $\Cstar$ can be dropped. \Cref{sec:proof} gives the proof, with each step matched to a Lean declaration. \Cref{sec:lean} describes the Lean development, the Truth Gate and the continuous-integration record. \Cref{sec:scope} states precisely what remains open. \Cref{sec:prov} records provenance, licensing and acknowledgments.
 
@@ -243,11 +240,9 @@ The Lean file \file{NSFormB/Semantics.lean} contains, for each of the three lock
 \lean{NSFormB.formB_perSolution_equivalence_paper} \ \texttt{:} \ \lean{NSFormB.Semantics.FormBPerSolutionEquivalence.paper_claim},\\
 \lean{NSFormB.formB_uniform_reduction_paper} \ \texttt{:} \ \lean{NSFormB.Semantics.FormBUniformReduction.paper_claim},
 \end{center}
-each obtained as \lean{intended_correspondence.mp} applied to the formal proof (\lean{NSFormB.global_of_formB_strain_real}, \lean{NSFormB.formB_perSolution_equivalence}, \lean{NSFormB.formB_uniform_reduction}). The lock file \file{truth-gate-formb.lock.json} records the SHA-256 hashes of both statements of each lock and of the source document \file{docs/FORMB_READINGS.md} (SHA-256 \sha{02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c}).
+each obtained as \lean{intended_correspondence.mp} applied to the formal proof (\lean{NSFormB.global_of_formB_strain_real}, \lean{NSFormB.formB_perSolution_equivalence}, \lean{NSFormB.formB_uniform_reduction}). The lock file \file{truth-gate-formb.lock.json} records the SHA-256 hashes of both statements of each lock and of the source document \file{docs/FORMB_READINGS.md} (SHA-256 \sha{c409a0f055e45e28067550bd75649ba7e31658d00912ff7cbeb38af37113578e}).
 
-\begin{scopebox}
-\textbf{What the Truth Gate certifies.} A Truth Gate pass is a kernel certificate that each public theorem inhabits its \lean{paper_claim} as transcribed, and that the transcription is not definitionally the formal statement. Whether a transcription matches the intended mathematics is a judgment about the English text, not a kernel fact. It does not change the scope of the theorems: uniform Form~B remains an open hypothesis, and \cref{thm:main,thm:uniform} are conditional.
-\end{scopebox}
+A Truth Gate pass is a kernel certificate that each public theorem inhabits its \lean{paper_claim} as transcribed, and that the transcription is not definitionally the formal statement. Whether a transcription matches the intended mathematics is a judgment about the English text, not a kernel fact. It does not change the scope of the theorems: uniform Form~B remains an open hypothesis, and \cref{thm:main,thm:uniform} are conditional.
 
 \subsection{Continuous-integration record}
 For \cref{thm:main}, the following runs were executed on pushes to \texttt{main} at the merge commit \sha{2ba4acf2ab6e23a8f83fdd79d9bc2851d46f1217} (tree \sha{319776e932679da8297f63b26face99dfcd718f6}). Run identifiers are those of \texttt{BenFrohman/NS\_Millennium\_Proof} on GitHub Actions.

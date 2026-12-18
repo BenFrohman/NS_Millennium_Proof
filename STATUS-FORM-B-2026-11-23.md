@@ -1,8 +1,7 @@
 # Form B Conditional Theorem — Status Note (2026-11-23)
 
 **Author:** Benjamin Stanley Frohman  
-**Status:** Conditional. Form B (the integral bound on strain) is an open hypothesis.  
-**Purpose:** Clean handover statement for GitHub Actions and Zenodo bots. Do not claim an unconditional solution of the Clay problem.
+Form B (the integral bound on strain) is an open hypothesis, so this theorem is conditional and does not claim an unconditional solution of the Clay problem.
 
 ## Conditional theorem (Form B ⇒ global regularity)
 

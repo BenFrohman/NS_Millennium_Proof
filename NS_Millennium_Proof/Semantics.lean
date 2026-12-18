@@ -13,7 +13,7 @@ public import NS_Millennium_Proof.Modules.FormBConditional
 # Semantics lock (Truth Gate)
 
 PAPER_PATH: main.tex
-PAPER_SHA256: 53d52618b0f01c1dc37a885d763cd40a3e4a7c9b1e45627b20e2b8d5c79e0408
+PAPER_SHA256: 207956a7a6b0cc9fdbbc9841d96e223e26eaaeee0f00d51ce213e0aca6d83a09
 PAPER_SECTION: Abstract (main theorem `clay_reduces_to_direction_curvature_bound`); also §"The Periodic Clay (B) Statement and Scaling Analysis" (sec:clay) §1 Theorem 1.1 (thm:main) and §1 Proposition prop:classical-zero
 
 Locked paper claims in `main.tex`, quoted verbatim (locks `DirectionCurvatureReduction`,

@@ -12,7 +12,7 @@ import PeriodicNSContinuation.Semantics
 # Semantics lock (Truth Gate) for `FormBStrainReduction`
 
 PAPER_PATH: docs/FORMB_READINGS.md
-PAPER_SHA256: 02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c
+PAPER_SHA256: c409a0f055e45e28067550bd75649ba7e31658d00912ff7cbeb38af37113578e
 PAPER_SECTION: "1. Per-solution statement (lock `FormBStrainReduction`)"
 
 PAPER_QUOTE_BEGIN

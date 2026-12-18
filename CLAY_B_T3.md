@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 (see LICENSE). -->
 # Clay (B) on 𝕋³ = ℝ³/ℤ³: exact statement and how far the Frohmanian chain reaches (trial, 2026-10-23)
 
-**Status: Clay (B) is OPEN. Nothing here proves it.** This file is about a conditional
+Clay (B) remains open, and nothing here proves it. This file is about a conditional
 formalization. Lean: `NS_Millennium_Proof/Modules/ClayStatements.lean`.
 
 ## 1. Official statement (Fefferman, Clay 2000, verbatim, ASCII)
