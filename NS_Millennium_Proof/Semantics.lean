@@ -97,7 +97,7 @@ such that every represented local solution satisfies
 $M(t)\leq\max\{M(0),C/\kappa\},\qquad 0\leq t<T.$ Here $M(t)=\|\operatorname{curl}u(t)\|_\infty$."
 `M(0)` is read on the solution itself.
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def PaperUniformEnvelope (ν : ℝ) : Prop :=
   ∀ u₀ : VelocityField,
     ContDiff ℝ (⊤ : ℕ∞) u₀ → (∀ x, div u₀ x = 0) → IsZ3Periodic u₀ →
@@ -114,7 +114,7 @@ def PaperUniformEnvelope (ν : ℝ) : Prop :=
 (not a differential inequality)". Transcribed as one ceiling `Y` per smooth divergence-free
 periodic datum, valid along every local periodic smooth solution on its whole lifespan.
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def PaperUniformCeiling (ν : ℝ) : Prop :=
   ∀ u₀ : VelocityField,
     ContDiff ℝ (⊤ : ℕ∞) u₀ → (∀ x, div u₀ x = 0) → IsZ3Periodic u₀ →
@@ -131,7 +131,7 @@ namespace EnvelopeReduction
 "the uniform envelope for every positive viscosity, \emph{and} the separately assumed periodic
 BKM continuation principle, imply \lean{Clay_B_exact}." Conditional: both premises are open.
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def paper_claim : Prop :=
   ((∀ ν : ℝ, 0 < ν → PaperUniformEnvelope ν) ∧ (∀ ν : ℝ, 0 < ν → PeriodicBKMContinuation ν)) →
     Clay_B_exact
@@ -183,7 +183,7 @@ namespace DirectionCurvatureReduction
 differential inequality)". The hypothesis is transcribed from that description
 (`PaperUniformCeiling`), not from the Lean abbreviation.
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def paper_claim : Prop :=
   (∀ ν : ℝ, 0 < ν → PeriodicBKMContinuation ν) →
     (∀ ν : ℝ, 0 < ν → PaperUniformCeiling ν) → Clay_B_exact
@@ -231,7 +231,7 @@ namespace PeriodicTetherReduction
 \lean{PeriodicBKMContinuation} is proved axiom-clean". Both premises are named in the paper and
 are open; they are taken for every positive viscosity, as `Clay_B_exact` quantifies `ν > 0`.
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def paper_claim : Prop :=
   ((∀ ν : ℝ, 0 < ν → PeriodicTetherClosingBound ν) ∧
       (∀ ν : ℝ, 0 < ν → PeriodicBKMContinuation ν)) → Clay_B_exact
@@ -266,7 +266,7 @@ The classical solution is transcribed as the five conjuncts of `IsPeriodicSmooth
 condition, and `ℤ³` periodicity), each as its own hypothesis. The differential inequality is
 an assumption. This is not existence, and it is not Clay (B) or (D).
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def paper_claim : Prop :=
   ∀ (ν : ℝ) (u₀ : VelocityField) (u : TimeDependentVelocity) (p : TimeDependentPressure)
     (C κ'' : ℝ),
@@ -330,7 +330,7 @@ The initial-velocity clause is written again as `(fun _ => 0) 0 = 0`, outside
 therefore not the same definition. This is the zero datum only. It is not `Clay_B_exact`, and
 it is not a witness for `Clay_D_periodic`.
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def paper_claim : Prop :=
   ∀ ν : ℝ,
     ((fun _ : ℝ => (0 : VelocityField)) 0 = (0 : VelocityField)) ∧
@@ -378,7 +378,7 @@ structure `StrainInterface`. Beale–Kato–Majda is transcribed as: if `T* < �
 over `[0,T]` exceeds every bound for some `T < T*`. All five hypotheses are named and open. This is
 not Clay (B).
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def paper_claim : Prop :=
   ∀ (Sol : Type) (Tmax : Sol → ENNReal) (dataN visc : Sol → ℝ)
     (vortMax strainN : Sol → ℝ → ℝ) (K : ℝ → ℝ) (C : ℝ → ℝ → ℝ → ℝ),
@@ -422,7 +422,7 @@ end FormBStrainReduction
 
 /-- Conjunction of the locked paper claims (locks 1–6).
 
-**Transcription status: LOCKED** (Frohman, Benjamin Stanley). -/
+**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). -/
 def paper_claim : Prop :=
   EnvelopeReduction.paper_claim ∧ DirectionCurvatureReduction.paper_claim ∧
     PeriodicTetherReduction.paper_claim ∧ ConditionalGlobalRegularity.paper_claim ∧
