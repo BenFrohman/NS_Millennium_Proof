@@ -45,7 +45,7 @@ nothing, and the gate would pass anything. That is forbidden.
 
 ## The locked claims
 
-Primary paper: PAPER_PATH `main.tex`, PAPER_SHA256 `53d52618b0f01c1dc37a885d763cd40a3e4a7c9b1e45627b20e2b8d5c79e0408`.
+Primary paper: PAPER_PATH `main.tex`, PAPER_SHA256 `207956a7a6b0cc9fdbbc9841d96e223e26eaaeee0f00d51ce213e0aca6d83a09`.
 
 ### `EnvelopeReduction` (LOCKED)
 
@@ -63,7 +63,7 @@ conditional reduction: the uniform envelope for every positive viscosity,
 
 ### `DirectionCurvatureReduction` (LOCKED)
 
-* paper: `main.tex`, sha256 `53d52618b0f01c1dc37a885d763cd40a3e4a7c9b1e45627b20e2b8d5c79e0408`
+* paper: `main.tex`, sha256 `207956a7a6b0cc9fdbbc9841d96e223e26eaaeee0f00d51ce213e0aca6d83a09`
 * section: Abstract
 * public theorem(s): `FrohmanianTether.HighSetDepletionAndBKM.clay_reduces_to_direction_curvature_bound`
 
@@ -75,7 +75,7 @@ assuming \lean{PeriodicBKMContinuation}~$\nu$ for every $\nu>0$, the hypothesis 
 
 ### `PeriodicTetherReduction` (LOCKED)
 
-* paper: `main.tex`, sha256 `53d52618b0f01c1dc37a885d763cd40a3e4a7c9b1e45627b20e2b8d5c79e0408`
+* paper: `main.tex`, sha256 `207956a7a6b0cc9fdbbc9841d96e223e26eaaeee0f00d51ce213e0aca6d83a09`
 * section: §The Periodic Clay (B) Statement and Scaling Analysis (sec:clay)
 * public theorem(s): `FrohmanianTether.ClayStatements.clay_B_exact_of_periodic_tether_bound`
 
@@ -87,7 +87,7 @@ The reduction from \lean{Clay_B_exact} to the periodic closing bound \lean{Perio
 
 ### `ConditionalGlobalRegularity` (LOCKED)
 
-* paper: `main.tex`, sha256 `53d52618b0f01c1dc37a885d763cd40a3e4a7c9b1e45627b20e2b8d5c79e0408`
+* paper: `main.tex`, sha256 `207956a7a6b0cc9fdbbc9841d96e223e26eaaeee0f00d51ce213e0aca6d83a09`
 * section: §1 Introduction, Theorem 1.1 (thm:main)
 * formal proof: `CeilingFromRate.classical_vorticity_ceiling`
 * public theorem(s): `CeilingFromRate.theorem_1_1`
@@ -102,7 +102,7 @@ Along every classical periodic smooth solution of the unforced equations, if $M(
 
 ### `TetherTheorem` (LOCKED)
 
-* paper: `main.tex`, sha256 `53d52618b0f01c1dc37a885d763cd40a3e4a7c9b1e45627b20e2b8d5c79e0408`
+* paper: `main.tex`, sha256 `207956a7a6b0cc9fdbbc9841d96e223e26eaaeee0f00d51ce213e0aca6d83a09`
 * section: §1 Introduction, Proposition prop:classical-zero
 * formal proof: `NavierStokes3D.zero_isPeriodicSmoothSolution`
 * public theorem(s): `TetherRateCounterexample.zero_classical_periodic_solution`
@@ -137,7 +137,7 @@ Suppose that along every solution the log-maximum inequality holds in the expone
 
 ### `FormBStrainReduction` (LOCKED; library `NSFormB`, lock file `truth-gate-formb.lock.json`)
 
-* paper: `docs/FORMB_READINGS.md`, sha256 `02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c`
+* paper: `docs/FORMB_READINGS.md`, sha256 `c409a0f055e45e28067550bd75649ba7e31658d00912ff7cbeb38af37113578e`
 * section: 1. Per-solution statement (lock `FormBStrainReduction`)
 * formal proof: `NSFormB.global_of_formB_strain_real` (`NSFormB/LogMax.lean`)
 * public theorem(s): `NSFormB.global_of_formB_strain_kato_paper` (`NSFormB/Public.lean`)
@@ -164,7 +164,7 @@ Let \(\nu > 0\) and \(s > 5/2\). Let \(u_0\) be a smooth, divergence-free, \(\ma
 
 ### `FormBPerSolutionEquivalence` (LOCKED; library `NSFormB`, lock file `truth-gate-formb.lock.json`)
 
-* paper: `docs/FORMB_READINGS.md`, sha256 `02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c`
+* paper: `docs/FORMB_READINGS.md`, sha256 `c409a0f055e45e28067550bd75649ba7e31658d00912ff7cbeb38af37113578e`
 * section: 2. Per-solution reading
 * formal proof: `NSFormB.formB_perSolution_equivalence` (`NSFormB/Uniform.lean`)
 * public theorem(s): `NSFormB.formB_perSolution_equivalence_paper` (`NSFormB/Public.lean`)
@@ -181,7 +181,7 @@ Let \(\nu > 0\) and \(s \in \mathbb{R}\). Let \(u_0\) be a smooth, divergence-fr
 
 ### `FormBUniformReduction` (LOCKED; library `NSFormB`, lock file `truth-gate-formb.lock.json`)
 
-* paper: `docs/FORMB_READINGS.md`, sha256 `02943bcd3a5a38cfc4b21e8ece3f48117dff3d33fdac5f7815fe8017662ce68c`
+* paper: `docs/FORMB_READINGS.md`, sha256 `c409a0f055e45e28067550bd75649ba7e31658d00912ff7cbeb38af37113578e`
 * section: 3. Uniform reading
 * formal proof: `NSFormB.formB_uniform_reduction` (`NSFormB/Uniform.lean`)
 * public theorem(s): `NSFormB.formB_uniform_reduction_paper` (`NSFormB/Public.lean`)

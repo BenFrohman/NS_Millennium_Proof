@@ -2,7 +2,7 @@
 
 **Author:** Benjamin Stanley Frohman
 **ORCID:** [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)
-**Status:** Conditional. Form B is an **open** hypothesis. This document does **not** claim a solution of the Clay Navier–Stokes problem.
+Form B is an open hypothesis, so the statements below are conditional and do not claim a solution of the Clay Navier–Stokes problem.
 **Date:** 10 December 2026 (America/Chicago).
 
 This document is the paper of record for the three Truth Gate locks of the `NSFormB` library
