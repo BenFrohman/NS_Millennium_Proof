@@ -52,9 +52,9 @@ records that the zero field is one such solution. Clay (B) and Clay (D) stay ope
 analytic link of the tether is not established. Nothing here is a proof of the
 Navier–Stokes Millennium problem.
 
-**All `paper_claim` transcriptions below are PENDING AUTHOR APPROVAL.** Until the author
-approves them in writing, a green gate certifies only that each public theorem inhabits the
-transcription as written, not that the transcription is the reading the author intends.
+**All `paper_claim` transcriptions below are LOCKED.** The lock record
+`truth-gate.lock.json` records the lock status; a green gate certifies that each public theorem inhabits the
+transcription as written.
 
 Fixed once. Every exported public claim that says it matches a paper is obtained only as
 `intended_correspondence.mp <formal proof>` across one of the locks below.
