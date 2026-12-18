@@ -1,6 +1,6 @@
 # Session artifacts (September 2026)
 
-Working notes from the 9–23 September 2026 pass. These are **criteria and referee notes**, not a Clay solution of (A) or (B).
+Working notes from the 9–23 September 2026 pass (v1.0.1, 2026-12-18; Version DOI 10.5281/zenodo.25374381, Concept DOI 10.5281/zenodo.22835027): conditional regularity criteria, multiscale triadic projection identities, and formal Lean 4 referee notes.
 
 ## On this folder
 
@@ -21,4 +21,4 @@ These sources are 13–30 KB each. Upload from that tree, or compile the matchin
 Matching PDFs exist next to those `.tex` files. The GitHub text API is a poor channel for 30 KB memoirs plus binaries; a local `git add artifacts/` from the session tree is the clean way to finish the mirror.
 
 Public claim recorded in `Frohman_What_Is_Actually_Proved_2026.tex`:
-uniform $C^{0,1/2}$ coherence of $\xi$ on high sets implies global smoothness; that implication is not Clay (A) or (B).
+uniform $C^{0,1/2}$ coherence of $\xi$ on high sets implies global smoothness (conditional regularity criterion).
