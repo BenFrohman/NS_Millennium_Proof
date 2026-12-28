@@ -7,7 +7,9 @@ Authors: Benjamin Stanley Frohman
 import NS_Millennium_Proof
 import ForMathlib.NS.Tether
 import NS_Millennium_Proof.Modules.Kato.Galerkin
+import NS_Millennium_Proof.Modules.Kato.GalerkinEnergy
 import ForMathlib.Analysis.Sobolev.Torus.Basic
+import ForMathlib.Analysis.Sobolev.Torus.Norm
 
 /-!
 # Strict whole-library axiom audit
