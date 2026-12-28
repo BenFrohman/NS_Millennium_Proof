@@ -6,6 +6,7 @@ Authors: Benjamin Stanley Frohman
 
 import ForMathlib.NS.Tether
 import ForMathlib.Analysis.Sobolev.Torus.Basic
+import ForMathlib.Analysis.Sobolev.Torus.Norm
 
 /-!
 # ForMathlib
