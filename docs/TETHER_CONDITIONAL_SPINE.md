@@ -10,7 +10,7 @@ Concept DOI: [10.5281/zenodo.23627609](https://doi.org/10.5281/zenodo.23627609).
 
 These are **conditional reductions** only. No unconditional Clay (B) solution is claimed.
 
-Official kernel certificate on Lean-identical parent commit [`6b78ba7f59f1def862744e7325619c5f34e1f4d0`](https://github.com/BenFrohman/NS_Millennium_Proof/commit/6b78ba7f59f1def862744e7325619c5f34e1f4d0) ([run 45241230794](https://github.com/BenFrohman/NS_Millennium_Proof/actions/runs/45241230794); Lean 4.30.0-rc1): `AUDIT PASS: 691 theorems in 30 modules` depend only on `propext`, `Classical.choice`, and `Quot.sound`; `0` hits in the certified library (`historical/`, `docs/`, and `scripts/truth-gate-tests/` are still excluded by the scan on that run; see the interaction with [PR #44](https://github.com/BenFrohman/NS_Millennium_Proof/pull/44) below). Later documentation-only commits of `main` do not change the Lean sources.
+Official kernel certificate on Lean-identical parent commit [`6b78ba7f59f1def862744e7325619c5f34e1f4d0`](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/commit/6b78ba7f59f1def862744e7325619c5f34e1f4d0) ([run 45241230794](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/actions/runs/45241230794); Lean 4.30.0-rc1): `AUDIT PASS: 691 theorems in 30 modules` depend only on `propext`, `Classical.choice`, and `Quot.sound`; `0` hits in the certified library (`historical/`, `docs/`, and `scripts/truth-gate-tests/` are still excluded by the scan on that run; see the interaction with [PR #44](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/pull/44) below). Later documentation-only commits of `main` do not change the Lean sources.
 
 The following remain **OPEN** named hypotheses. They are not theorems, and they are not interchangeable.
 
@@ -92,7 +92,7 @@ This is the path whose terminal node is `clay_reduces_to_uniform_vorticity_envel
 
 ## Scan exclusions and PR #44
 
-On current `main`, `certificates/tools/sorry_scan.py` still excludes `historical/`, `docs/`, and `scripts/truth-gate-tests/`. Those trees contain `sorry` / `axiom` / `native_decide` (archived snapshots and intentional Truth Gate fixtures). Removing the exclusions without an archive decision makes the kernel-certificate job red: that work is already open as [PR #44](https://github.com/BenFrohman/NS_Millennium_Proof/pull/44) ("No skips… expected red until the archive decision") and is not duplicated here.
+On current `main`, `certificates/tools/sorry_scan.py` still excludes `historical/`, `docs/`, and `scripts/truth-gate-tests/`. Those trees contain `sorry` / `axiom` / `native_decide` (archived snapshots and intentional Truth Gate fixtures). Removing the exclusions without an archive decision makes the kernel-certificate job red: that work is already open as [PR #44](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/pull/44) ("No skips… expected red until the archive decision") and is not duplicated here.
 
 ## Build
 

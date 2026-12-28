@@ -241,7 +241,7 @@ One command (repository root, pinned Lean `v4.30.0-rc1`, Mathlib `0c154d67103f74
 lake exe cache get && lake build && python3 scripts/check_envelope_axioms.py
 ```
 
-CI run [42925945732](https://github.com/BenFrohman/NS_Millennium_Proof/actions/runs/42925945732) on commit `1bcbb3845f99543b1b77d07292188ce13eb74315` passed: `PASS: 37 declarations, standard axioms only` (each `[propext, Classical.choice, Quot.sound]`), inventory `TOTAL_THEOREM_DECLARATIONS 530`, `ShearSolution: theorems=33 nonstandard=0`. Paper v1.1: `docs/VorticityEnvelopeCorrection.tex` / `.pdf` (Independent Researcher, Texas, United States).
+CI run [42925945732](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/actions/runs/42925945732) on commit `1bcbb3845f99543b1b77d07292188ce13eb74315` passed: `PASS: 37 declarations, standard axioms only` (each `[propext, Classical.choice, Quot.sound]`), inventory `TOTAL_THEOREM_DECLARATIONS 530`, `ShearSolution: theorems=33 nonstandard=0`. Paper v1.1: `docs/VorticityEnvelopeCorrection.tex` / `.pdf` (Independent Researcher, Texas, United States).
 
 Older step-by-step commands:
 
@@ -261,9 +261,9 @@ not repair or republish earlier archives.
 
 ### Pinned source references (before this correction)
 
-* [Actual uniform-envelope definition and its reduction](https://github.com/BenFrohman/NS_Millennium_Proof/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/HighSetDepletionAndBKM.lean#L187-L223).
-* [Direction-coercivity premise and conditional bridge](https://github.com/BenFrohman/NS_Millennium_Proof/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/HighSetDepletionAndBKM.lean#L68-L91).
-* [Compact ODE comparison and all its premises](https://github.com/BenFrohman/NS_Millennium_Proof/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/HighSetDepletionAndBKM.lean#L142-L177).
-* [Actual half-open periodic solution representation](https://github.com/BenFrohman/NS_Millennium_Proof/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/ClayStatements.lean#L552-L560).
-* [Vorticity transport pairing with explicit PDE/regularity premises](https://github.com/BenFrohman/NS_Millennium_Proof/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/NS_Equations.lean#L2930-L2985).
-* [Existing component-wise shear/Beltrami calculus](https://github.com/BenFrohman/NS_Millennium_Proof/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/Stage6Calculus.lean#L117-L189).
+* [Actual uniform-envelope definition and its reduction](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/HighSetDepletionAndBKM.lean#L187-L223).
+* [Direction-coercivity premise and conditional bridge](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/HighSetDepletionAndBKM.lean#L68-L91).
+* [Compact ODE comparison and all its premises](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/HighSetDepletionAndBKM.lean#L142-L177).
+* [Actual half-open periodic solution representation](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/ClayStatements.lean#L552-L560).
+* [Vorticity transport pairing with explicit PDE/regularity premises](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/NS_Equations.lean#L2930-L2985).
+* [Existing component-wise shear/Beltrami calculus](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/blob/c98fe859867affeba4508b3e51583cfa6b20087c/NS_Millennium_Proof/Modules/Stage6Calculus.lean#L117-L189).

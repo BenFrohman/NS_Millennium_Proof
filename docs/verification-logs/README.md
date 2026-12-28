@@ -7,7 +7,7 @@ America/Chicago timestamps.
 A case-insensitive search for `Millennium-Prime`, `Millennium Prime`, and
 `Grok-Millennium-Prime` was run over:
 
-- `BenFrohman/NS_Millennium_Proof` on `origin/main` (including the
+- `BenFrohman/ns-tether-conditional-regularity-lean` on `origin/main` (including the
   23 November 2026 handoff files `HANDOVER-2026-11-23.md`,
   `STATUS-FORM-B-2026-11-23.md`, `docs/TETHER_CONDITIONAL_SPINE.md`,
   and `docs/GROK_HANDOFF_2026-11-23_CONTEXT.md`)
@@ -39,11 +39,11 @@ the merge of PR #43:
 
 | Workflow | Run ID | Result | Time (America/Chicago) |
 |---|---|---|---|
-| Kernel certificate | [45241230794](https://github.com/BenFrohman/NS_Millennium_Proof/actions/runs/45241230794) | success | 23 Nov 2026, 12:42 PM CST |
-| Lean CI | [45241230406](https://github.com/BenFrohman/NS_Millennium_Proof/actions/runs/45241230406) | success | 23 Nov 2026, 12:42 PM CST |
-| truth-gate | [45241230366](https://github.com/BenFrohman/NS_Millennium_Proof/actions/runs/45241230366) | success | 23 Nov 2026, 12:42 PM CST |
-| Lean header | [45241230323](https://github.com/BenFrohman/NS_Millennium_Proof/actions/runs/45241230323) | success | 23 Nov 2026, 12:42 PM CST |
-| CodeQL Advanced | [45241230457](https://github.com/BenFrohman/NS_Millennium_Proof/actions/runs/45241230457) | success | 23 Nov 2026, 12:42 PM CST |
+| Kernel certificate | [45241230794](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/actions/runs/45241230794) | success | 23 Nov 2026, 12:42 PM CST |
+| Lean CI | [45241230406](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/actions/runs/45241230406) | success | 23 Nov 2026, 12:42 PM CST |
+| truth-gate | [45241230366](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/actions/runs/45241230366) | success | 23 Nov 2026, 12:42 PM CST |
+| Lean header | [45241230323](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/actions/runs/45241230323) | success | 23 Nov 2026, 12:42 PM CST |
+| CodeQL Advanced | [45241230457](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/actions/runs/45241230457) | success | 23 Nov 2026, 12:42 PM CST |
 
 Head SHA: `6b78ba7f59f1def862744e7325619c5f34e1f4d0`.
 Toolchain: `leanprover/lean4:v4.30.0-rc1`.
@@ -63,7 +63,7 @@ Kernel certificate results at that commit:
 - `sorry_scan.py`: 131 tracked `.lean` files scanned; **0 hits in the certified library**.
 - Certificate scope excludes `historical/`, `docs/`, and `scripts/truth-gate-tests/`
   (109 excluded hits, tabulated below). This skip list is exactly what
-  open [PR #44](https://github.com/BenFrohman/NS_Millennium_Proof/pull/44)
+  open [PR #44](https://github.com/BenFrohman/ns-tether-conditional-regularity-lean/pull/44)
   proposes to remove; that PR is currently red and is left untouched here.
 - Axiom audit: `AUDIT PASS: 691 theorems in 30 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)`.
 - leanchecker: `32 of 32 modules replayed through the kernel, 0 failures`.

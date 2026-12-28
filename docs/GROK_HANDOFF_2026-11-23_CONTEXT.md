@@ -38,7 +38,7 @@ Comparison to the associated cubic/Riccati ODE + Beale–Kato–Majda continuati
 - Main theorems are conditional reductions (e.g. `clay_reduces_to_uniform_vorticity_envelope`).
 - Recent updates (~Nov 21, 2026): retargeting to classical periodic smooth solution class (`IsPeriodicSmoothSolution`); zero field is a classical solution but does not witness the rate or Clay (B)/(D).
 - Zero `sorry`, only standard axioms (propext, Classical.choice, Quot.sound).
-- Public repos: https://github.com/BenFrohman/NS_Millennium_Proof , https://github.com/BenFrohman/frohmanian-ns-symplectic-tether , standalone tracks with Zenodo DOIs (e.g. 10.5281/zenodo.23717084 for the main family; concept DOI 10.5281/zenodo.23627609).
+- Public repos: https://github.com/BenFrohman/ns-tether-conditional-regularity-lean , https://github.com/BenFrohman/frohmanian-ns-symplectic-tether , standalone tracks with Zenodo DOIs (e.g. 10.5281/zenodo.23717084 for the main family; concept DOI 10.5281/zenodo.23627609).
 - Authorship: Benjamin Stanley Frohman (mathematics and original constructions). Lean encoding compiled collaboratively with Grok/xAI from the paper proofs. Grok is not a coauthor. Apache-2.0.
 
 **Honest scope**: Active research program. Priority-preserving geometric construction. Does **not** claim a completed, kernel-closed solution of the Clay Navier–Stokes Millennium Problem. Analytic link to unmodified classical NS remains conjectural/open.
