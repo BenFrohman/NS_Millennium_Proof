@@ -60,7 +60,7 @@ jobs:
           set -o pipefail
           python3 certificates/tools/gen_audit.py /tmp/KernelCertificateAudit.lean cert-out/modules.txt
           lake env lean /tmp/KernelCertificateAudit.lean > cert-out/axioms.raw.txt 2>&1 || { cat cert-out/axioms.raw.txt; exit 1; }
-          lake env lean cert-out/KernelCertificateAuditNSFormB.lean > cert-out/axioms.raw.NSFormB.txt 2>&1 || { cat cert-out/axioms.raw.NSFormB.txt; exit 1; }
+          lake env lean /tmp/KernelCertificateAuditNSFormB.lean > cert-out/axioms.raw.NSFormB.txt 2>&1 || { cat cert-out/axioms.raw.NSFormB.txt; exit 1; }
           grep -q "NSFormB.global_of_formB_strain_kato_paper" cert-out/axioms.raw.NSFormB.txt
           grep -q "NSFormB.formB_perSolution_equivalence_paper" cert-out/axioms.raw.NSFormB.txt
           grep -q "NSFormB.formB_uniform_reduction_paper" cert-out/axioms.raw.NSFormB.txt
